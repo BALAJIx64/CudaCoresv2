@@ -9,11 +9,34 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-The default adapter uses the shared mock fixtures. It does not run SUMO or execute
+The default simulator adapter uses the shared mock fixtures. It does not run SUMO or execute
 commands. Mock events and perception warnings identify illustrative data, while
 run metrics are null. The mock scenario has only the sample demand and is not a
 network performance experiment. A completed mock run cannot be compared as a
 measured baseline or AI result.
+
+To process prerecorded traffic footage offline with the Member 1 pipeline, install
+its dependencies and the ByteTrack assignment package in the virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/perception/requirements.txt "lap>=0.5.12"
+.\.venv\Scripts\python.exe -m backend.perception.pipeline --video data/videos/pexels_3002736.mp4 --junction B --output data/processed/perception_actual.json --annotated-video data/processed/traffic_annotated.mp4 --weights models/perception/yolo11n.pt --device cuda:0 --frame-stride 3
+```
+
+Set the environment variable before starting the server to serve this output:
+
+```powershell
+$env:TRAFFICGRID_PERCEPTION_JSON = "data/processed/perception_actual.json"
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/docs or http://127.0.0.1:8000/api/perception.
+The returned `annotated_video_url`, when present, points to the associated
+recorded clip at `/api/perception/annotated-video`. The configured JSON and
+video must resolve inside `data/processed/`. An invalid or missing configured
+JSON returns an error. Unset `TRAFFICGRID_PERCEPTION_JSON` to use the
+explicitly labeled mock perception fixture. Directional flows require
+clip-specific line calibration and a verified network mapping.
 
 RunManager accepts a simulator factory for integration. The controller is created,
 started, stepped, queried, commanded and closed on a single worker thread. Its
@@ -21,7 +44,8 @@ factory must return the controller described in docs/API_CONTRACT.md. The manage
 assigns an external run ID to each run. Integrate Member 2's real controller and
 scenario catalogue before producing measurements. Integrate Member 1's validated
 perception outputs and a human-confirmed scenario adapter before using observations
-to configure demand. The current endpoint returns the supplied perception fixture.
+to configure demand. The perception endpoint loads an offline validated result
+when configured, or the supplied mock fixture when no result is configured.
 
 The in-memory run history and stream reset when the server restarts. Only one run
 can be active, including when paused. The WebSocket replays the run's messages in
