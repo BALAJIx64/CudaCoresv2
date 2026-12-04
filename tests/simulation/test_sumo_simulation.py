@@ -67,8 +67,8 @@ def test_network_topology_and_reachability(district_bundle: tuple[NetworkDefinit
     assert len(net.exit_gateways) == 8
 
     # Verify lorry restriction on narrow residential 1-way street
-    ok_car, _ = net.validate_route(["R_P5_M8_1W", "R_M8_M7"], VehicleClass.CAR)
-    ok_lorry, _ = net.validate_route(["R_P5_M8_1W", "R_M8_M7"], VehicleClass.LORRY)
+    ok_car, _ = net.validate_route(["R_P2_P5", "R_P5_M2"], VehicleClass.CAR)
+    ok_lorry, _ = net.validate_route(["R_P2_P5", "R_P5_M2"], VehicleClass.LORRY)
     assert ok_car is True
     assert ok_lorry is False
 

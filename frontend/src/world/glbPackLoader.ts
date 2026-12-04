@@ -165,3 +165,12 @@ export function loadAllVehicleGlbs(): Promise<Record<GlbVehicleModelKey, THREE.B
   }
   return vehicleCachePromise;
 }
+
+let grassCachePromise: Promise<THREE.BufferGeometry> | null = null;
+
+export function loadFlatGrassFieldGlb(): Promise<THREE.BufferGeometry> {
+  if (!grassCachePromise) {
+    grassCachePromise = loadMergedGlb("/models/terrain/flat_grass_field.glb");
+  }
+  return grassCachePromise;
+}
