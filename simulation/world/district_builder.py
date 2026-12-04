@@ -214,7 +214,6 @@ def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], lis
 
     # One-way relief / local streets
     edges.append(EdgeSpec("R_M5_P4_1W", "J_M5", "J_P4", 1, 11.11, True, tuple(NO_LORRY_CLASSES), _arc_points(pos["J_M5"], pos["J_P4"], -25.0), "commercial"))
-    edges.append(EdgeSpec("R_P5_M8_1W", "J_P5", "J_M8", 1, 8.33, True, tuple(LOCAL_LIGHT_CLASSES), _arc_points(pos["J_P5"], pos["J_M8"], -45.0), "residential"))
 
     return nodes, edges, entry_gateways, exit_gateways
 

@@ -4,6 +4,7 @@ import type { NetworkDefinition } from "../types/contracts";
 import {
   GLB_BUILDING_IDS,
   loadAllBuildingGlbs,
+  loadFlatGrassFieldGlb,
   type GlbBuildingId,
 } from "./glbPackLoader";
 
@@ -106,7 +107,9 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
   const lampsRef = useRef<THREE.InstancedMesh>(null);
 
   const grassTex = useMemo(() => createGrassTexture(), []);
+  const grassGridRef = useRef<THREE.InstancedMesh>(null);
   const [glbBuildings, setGlbBuildings] = useState<Record<GlbBuildingId, THREE.BufferGeometry> | null>(null);
+  const [flatGrassGeo, setFlatGrassGeo] = useState<THREE.BufferGeometry | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -116,6 +119,13 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
       })
       .catch(() => {
         // Ignore load errors
+      });
+    loadFlatGrassFieldGlb()
+      .then((geo) => {
+        if (active) setFlatGrassGeo(geo);
+      })
+      .catch(() => {
+        // Fallback to flat grass plane
       });
     return () => {
       active = false;
@@ -397,7 +407,23 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
       });
       lampsMesh.instanceMatrix.needsUpdate = true;
     }
-  }, [trees, pines, rocks, lamps, activeTreeCount, activePineCount, quality]);
+
+    const grassMesh = grassGridRef.current;
+    if (grassMesh && flatGrassGeo) {
+      let idx = 0;
+      for (let gx = -840; gx <= 840; gx += 120) {
+        for (let gz = -840; gz <= 840; gz += 120) {
+          dummy.position.set(gx, -0.04, gz);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.set(1, 1, 1);
+          dummy.updateMatrix();
+          grassMesh.setMatrixAt(idx++, dummy.matrix);
+        }
+      }
+      grassMesh.count = idx;
+      grassMesh.instanceMatrix.needsUpdate = true;
+    }
+  }, [trees, pines, rocks, lamps, activeTreeCount, activePineCount, quality, flatGrassGeo]);
 
   return (
     <group>
@@ -418,9 +444,19 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
         shadow-camera-far={1800}
       />
 
-      {/* Stylized Grass-Checker District Terrain */}
-      <mesh position={[0, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[2400, 2400]} />
+      {/* Tiled flat_grass_field.glb Terrain + Distant Base */}
+      {flatGrassGeo && (
+        <instancedMesh
+          ref={grassGridRef}
+          geometry={flatGrassGeo}
+          args={[flatGrassGeo, undefined, 225]}
+          receiveShadow
+        >
+          <meshStandardMaterial vertexColors roughness={0.92} />
+        </instancedMesh>
+      )}
+      <mesh position={[0, -0.1, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[2800, 2800]} />
         <meshStandardMaterial map={grassTex} roughness={0.95} />
       </mesh>
 

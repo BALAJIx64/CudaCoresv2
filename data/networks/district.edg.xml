@@ -50,5 +50,4 @@
   <edge id="R_M8_M2" from="J_M8" to="J_M2" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-410.00,-350.00 -391.75,-273.06 -377.62,-195.59 -367.62,-117.59 -361.75,-39.06 -360.00,40.00"/>
   <edge id="R_M2_M8" from="J_M2" to="J_M8" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-360.00,40.00 -361.75,-39.06 -367.62,-117.59 -377.62,-195.59 -391.75,-273.06 -410.00,-350.00"/>
   <edge id="R_M5_P4_1W" from="J_M5" to="J_P4" numLanes="1" speed="11.11" allow="passenger bus authority emergency" shape="410.00,-20.00 333.32,38.73 254.48,94.10 173.48,146.10 90.32,194.73 5.00,240.00"/>
-  <edge id="R_P5_M8_1W" from="J_P5" to="J_M8" numLanes="1" speed="8.33" allow="passenger authority emergency" shape="-320.00,210.00 -352.22,100.28 -377.33,-10.57 -395.33,-122.57 -406.22,-235.72 -410.00,-350.00"/>
 </edges>

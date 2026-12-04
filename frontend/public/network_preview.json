@@ -1140,10 +1140,10 @@
       "road_id": "R_G8_IN",
       "from_junction_id": "J_G8",
       "to_junction_id": "J_M8",
-      "length_m": 286.22,
+      "length_m": 283.28,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
-      "capacity_vehicles": 81,
+      "capacity_vehicles": 80,
       "is_one_way": false,
       "lanes": [
         {
@@ -1158,8 +1158,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -415.79,
-              "y_m": -345.77,
+              "x_m": -418.71,
+              "y_m": -346.08,
               "z_m": 0.0
             }
           ],
@@ -1183,8 +1183,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -415.46,
-              "y_m": -348.96,
+              "x_m": -418.38,
+              "y_m": -349.26,
               "z_m": 0.0
             }
           ],
@@ -1202,10 +1202,10 @@
       "road_id": "R_G8_OUT",
       "from_junction_id": "J_M8",
       "to_junction_id": "J_G8",
-      "length_m": 286.22,
+      "length_m": 283.28,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
-      "capacity_vehicles": 81,
+      "capacity_vehicles": 80,
       "is_one_way": false,
       "lanes": [
         {
@@ -1215,8 +1215,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -414.8,
-              "y_m": -355.32,
+              "x_m": -417.73,
+              "y_m": -355.62,
               "z_m": 0.0
             },
             {
@@ -1240,8 +1240,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -415.13,
-              "y_m": -352.14,
+              "x_m": -418.05,
+              "y_m": -352.44,
               "z_m": 0.0
             },
             {
@@ -2698,10 +2698,10 @@
       "road_id": "R_P2_P5",
       "from_junction_id": "J_P2",
       "to_junction_id": "J_P5",
-      "length_m": 182.43,
+      "length_m": 179.43,
       "speed_limit_mps": 8.33,
       "lane_count": 1,
-      "capacity_vehicles": 26,
+      "capacity_vehicles": 25,
       "is_one_way": false,
       "lanes": [
         {
@@ -2736,8 +2736,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -314.64,
-              "y_m": 208.44,
+              "x_m": -311.65,
+              "y_m": 208.46,
               "z_m": 0.0
             }
           ],
@@ -2754,7 +2754,7 @@
       "road_id": "R_P5_P2",
       "from_junction_id": "J_P5",
       "to_junction_id": "J_P2",
-      "length_m": 181.5,
+      "length_m": 178.51,
       "speed_limit_mps": 8.33,
       "lane_count": 1,
       "capacity_vehicles": 25,
@@ -2767,8 +2767,8 @@
           "speed_limit_mps": 8.33,
           "geometry": [
             {
-              "x_m": -314.67,
-              "y_m": 211.64,
+              "x_m": -311.67,
+              "y_m": 211.66,
               "z_m": 0.0
             },
             {
@@ -2810,7 +2810,7 @@
       "road_id": "R_P5_M2",
       "from_junction_id": "J_P5",
       "to_junction_id": "J_M2",
-      "length_m": 155.46,
+      "length_m": 156.92,
       "speed_limit_mps": 11.11,
       "lane_count": 2,
       "capacity_vehicles": 44,
@@ -2823,8 +2823,8 @@
           "speed_limit_mps": 11.11,
           "geometry": [
             {
-              "x_m": -317.31,
-              "y_m": 203.64,
+              "x_m": -316.83,
+              "y_m": 204.88,
               "z_m": 0.0
             },
             {
@@ -2867,8 +2867,8 @@
           "speed_limit_mps": 11.11,
           "geometry": [
             {
-              "x_m": -320.39,
-              "y_m": 204.55,
+              "x_m": -319.82,
+              "y_m": 206.03,
               "z_m": 0.0
             },
             {
@@ -2910,10 +2910,10 @@
       "road_id": "R_M2_P5",
       "from_junction_id": "J_M2",
       "to_junction_id": "J_P5",
-      "length_m": 156.7,
+      "length_m": 158.67,
       "speed_limit_mps": 11.11,
       "lane_count": 2,
-      "capacity_vehicles": 44,
+      "capacity_vehicles": 45,
       "is_one_way": false,
       "lanes": [
         {
@@ -2948,8 +2948,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -326.54,
-              "y_m": 206.37,
+              "x_m": -325.79,
+              "y_m": 208.33,
               "z_m": 0.0
             }
           ],
@@ -2992,8 +2992,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -323.46,
-              "y_m": 205.46,
+              "x_m": -322.8,
+              "y_m": 207.18,
               "z_m": 0.0
             }
           ],
@@ -4430,7 +4430,7 @@
       "road_id": "R_M7_M8",
       "from_junction_id": "J_M7",
       "to_junction_id": "J_M8",
-      "length_m": 359.9,
+      "length_m": 360.18,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
       "capacity_vehicles": 102,
@@ -4468,8 +4468,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -401.96,
-              "y_m": -357.57,
+              "x_m": -402.22,
+              "y_m": -357.49,
               "z_m": 0.0
             }
           ],
@@ -4513,8 +4513,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -400.99,
-              "y_m": -354.52,
+              "x_m": -401.26,
+              "y_m": -354.44,
               "z_m": 0.0
             }
           ],
@@ -4532,7 +4532,7 @@
       "road_id": "R_M8_M7",
       "from_junction_id": "J_M8",
       "to_junction_id": "J_M7",
-      "length_m": 358.71,
+      "length_m": 358.99,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
       "capacity_vehicles": 102,
@@ -4545,8 +4545,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -399.07,
-              "y_m": -348.42,
+              "x_m": -399.33,
+              "y_m": -348.33,
               "z_m": 0.0
             },
             {
@@ -4590,8 +4590,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -400.03,
-              "y_m": -351.47,
+              "x_m": -400.3,
+              "y_m": -351.38,
               "z_m": 0.0
             },
             {
@@ -4634,10 +4634,10 @@
       "road_id": "R_M8_M2",
       "from_junction_id": "J_M8",
       "to_junction_id": "J_M2",
-      "length_m": 328.23,
+      "length_m": 370.29,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
-      "capacity_vehicles": 93,
+      "capacity_vehicles": 105,
       "is_one_way": false,
       "lanes": [
         {
@@ -4647,8 +4647,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -402.73,
-              "y_m": -298.57,
+              "x_m": -412.44,
+              "y_m": -339.48,
               "z_m": 0.0
             },
             {
@@ -4692,8 +4692,8 @@
           "speed_limit_mps": 13.89,
           "geometry": [
             {
-              "x_m": -399.62,
-              "y_m": -299.31,
+              "x_m": -409.33,
+              "y_m": -340.22,
               "z_m": 0.0
             },
             {
@@ -4736,10 +4736,10 @@
       "road_id": "R_M2_M8",
       "from_junction_id": "J_M2",
       "to_junction_id": "J_M8",
-      "length_m": 329.58,
+      "length_m": 371.64,
       "speed_limit_mps": 13.89,
       "lane_count": 2,
-      "capacity_vehicles": 94,
+      "capacity_vehicles": 106,
       "is_one_way": false,
       "lanes": [
         {
@@ -4774,8 +4774,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -393.39,
-              "y_m": -300.78,
+              "x_m": -403.1,
+              "y_m": -341.7,
               "z_m": 0.0
             }
           ],
@@ -4819,8 +4819,8 @@
               "z_m": 0.0
             },
             {
-              "x_m": -396.51,
-              "y_m": -300.04,
+              "x_m": -406.21,
+              "y_m": -340.96,
               "z_m": 0.0
             }
           ],
@@ -4884,61 +4884,6 @@
           "allowed_classes": [
             "car",
             "bus",
-            "police",
-            "ambulance"
-          ]
-        }
-      ]
-    },
-    {
-      "road_id": "R_P5_M8_1W",
-      "from_junction_id": "J_P5",
-      "to_junction_id": "J_M8",
-      "length_m": 511.67,
-      "speed_limit_mps": 8.33,
-      "lane_count": 1,
-      "capacity_vehicles": 73,
-      "is_one_way": true,
-      "lanes": [
-        {
-          "lane_id": "R_P5_M8_1W_0",
-          "index": 0,
-          "width_m": 3.2,
-          "speed_limit_mps": 8.33,
-          "geometry": [
-            {
-              "x_m": -319.97,
-              "y_m": 204.42,
-              "z_m": 0.0
-            },
-            {
-              "x_m": -350.67,
-              "y_m": 99.88,
-              "z_m": 0.0
-            },
-            {
-              "x_m": -375.76,
-              "y_m": -10.87,
-              "z_m": 0.0
-            },
-            {
-              "x_m": -393.74,
-              "y_m": -122.77,
-              "z_m": 0.0
-            },
-            {
-              "x_m": -404.62,
-              "y_m": -235.82,
-              "z_m": 0.0
-            },
-            {
-              "x_m": -406.68,
-              "y_m": -298.04,
-              "z_m": 0.0
-            }
-          ],
-          "allowed_classes": [
-            "car",
             "police",
             "ambulance"
           ]
@@ -5361,12 +5306,12 @@
       ]
     },
     {
-      "movement_id": "M_R_G8_IN_0_TO_R_M8_M2_1",
+      "movement_id": "M_R_G8_IN_0_TO_R_M8_M2_0",
       "junction_id": "J_M8",
       "from_road_id": "R_G8_IN",
       "from_lane_id": "R_G8_IN_0",
       "to_road_id": "R_M8_M2",
-      "to_lane_id": "R_M8_M2_1",
+      "to_lane_id": "R_M8_M2_0",
       "allowed_classes": [
         "car",
         "bus",
@@ -6107,19 +6052,6 @@
       ]
     },
     {
-      "movement_id": "M_R_P2_P5_0_TO_R_P5_M8_1W_0",
-      "junction_id": "J_P5",
-      "from_road_id": "R_P2_P5",
-      "from_lane_id": "R_P2_P5_0",
-      "to_road_id": "R_P5_M8_1W",
-      "to_lane_id": "R_P5_M8_1W_0",
-      "allowed_classes": [
-        "car",
-        "police",
-        "ambulance"
-      ]
-    },
-    {
       "movement_id": "M_R_P2_P5_0_TO_R_P5_M2_0",
       "junction_id": "J_P5",
       "from_road_id": "R_P2_P5",
@@ -6227,19 +6159,6 @@
       "allowed_classes": [
         "car",
         "bus",
-        "police",
-        "ambulance"
-      ]
-    },
-    {
-      "movement_id": "M_R_M2_P5_1_TO_R_P5_M8_1W_0",
-      "junction_id": "J_P5",
-      "from_road_id": "R_M2_P5",
-      "from_lane_id": "R_M2_P5_1",
-      "to_road_id": "R_P5_M8_1W",
-      "to_lane_id": "R_P5_M8_1W_0",
-      "allowed_classes": [
-        "car",
         "police",
         "ambulance"
       ]
@@ -7135,45 +7054,6 @@
         "police",
         "ambulance"
       ]
-    },
-    {
-      "movement_id": "M_R_P5_M8_1W_0_TO_R_M8_M2_0",
-      "junction_id": "J_M8",
-      "from_road_id": "R_P5_M8_1W",
-      "from_lane_id": "R_P5_M8_1W_0",
-      "to_road_id": "R_M8_M2",
-      "to_lane_id": "R_M8_M2_0",
-      "allowed_classes": [
-        "car",
-        "police",
-        "ambulance"
-      ]
-    },
-    {
-      "movement_id": "M_R_P5_M8_1W_0_TO_R_M8_M7_1",
-      "junction_id": "J_M8",
-      "from_road_id": "R_P5_M8_1W",
-      "from_lane_id": "R_P5_M8_1W_0",
-      "to_road_id": "R_M8_M7",
-      "to_lane_id": "R_M8_M7_1",
-      "allowed_classes": [
-        "car",
-        "police",
-        "ambulance"
-      ]
-    },
-    {
-      "movement_id": "M_R_P5_M8_1W_0_TO_R_G8_OUT_1",
-      "junction_id": "J_M8",
-      "from_road_id": "R_P5_M8_1W",
-      "from_lane_id": "R_P5_M8_1W_0",
-      "to_road_id": "R_G8_OUT",
-      "to_lane_id": "R_G8_OUT_1",
-      "allowed_classes": [
-        "car",
-        "police",
-        "ambulance"
-      ]
     }
   ],
   "signal_groups": [
@@ -7777,7 +7657,7 @@
         {
           "phase_id": "J_M8_P0",
           "movement_ids": [
-            "M_R_G8_IN_0_TO_R_M8_M2_1",
+            "M_R_G8_IN_0_TO_R_M8_M2_0",
             "M_R_G8_IN_0_TO_R_M8_M7_0",
             "M_R_G8_IN_1_TO_R_M8_M7_1",
             "M_R_M7_M8_0_TO_R_G8_OUT_0",
@@ -7786,33 +7666,20 @@
           ],
           "min_green_s": 8.0,
           "max_green_s": 90.0,
-          "default_green_s": 24.0,
+          "default_green_s": 41.0,
           "yellow_s": 3.0,
           "all_red_s": 1.0
         },
         {
           "phase_id": "J_M8_P1",
           "movement_ids": [
-            "M_R_P5_M8_1W_0_TO_R_G8_OUT_1",
-            "M_R_P5_M8_1W_0_TO_R_M8_M2_0",
-            "M_R_P5_M8_1W_0_TO_R_M8_M7_1"
-          ],
-          "min_green_s": 8.0,
-          "max_green_s": 90.0,
-          "default_green_s": 25.0,
-          "yellow_s": 3.0,
-          "all_red_s": 1.0
-        },
-        {
-          "phase_id": "J_M8_P2",
-          "movement_ids": [
+            "M_R_G8_IN_0_TO_R_M8_M2_0",
             "M_R_M2_M8_0_TO_R_M8_M7_0",
-            "M_R_M2_M8_1_TO_R_G8_OUT_1",
-            "M_R_P5_M8_1W_0_TO_R_M8_M2_0"
+            "M_R_M2_M8_1_TO_R_G8_OUT_1"
           ],
           "min_green_s": 8.0,
           "max_green_s": 90.0,
-          "default_green_s": 25.0,
+          "default_green_s": 41.0,
           "yellow_s": 3.0,
           "all_red_s": 1.0
         }
@@ -7823,24 +7690,8 @@
           "to_phase_id": "J_M8_P1"
         },
         {
-          "from_phase_id": "J_M8_P0",
-          "to_phase_id": "J_M8_P2"
-        },
-        {
           "from_phase_id": "J_M8_P1",
           "to_phase_id": "J_M8_P0"
-        },
-        {
-          "from_phase_id": "J_M8_P1",
-          "to_phase_id": "J_M8_P2"
-        },
-        {
-          "from_phase_id": "J_M8_P2",
-          "to_phase_id": "J_M8_P0"
-        },
-        {
-          "from_phase_id": "J_M8_P2",
-          "to_phase_id": "J_M8_P1"
         }
       ]
     }
