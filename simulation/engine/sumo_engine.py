@@ -60,6 +60,10 @@ _EDGE_SUB_VARS = [
     tc.LAST_STEP_MEAN_SPEED,
     tc.LAST_STEP_VEHICLE_NUMBER,
 ]
+_LANE_SUB_VARS = [
+    tc.LANE_ALLOWED,
+    tc.LANE_DISALLOWED,
+]
 
 
 def _build_temp_net_from_def(network: NetworkDefinition, out_dir: Path) -> Path:
@@ -128,15 +132,27 @@ class SumoSimulatorEngine:
 
         self._commands: dict[str, CommandAcknowledgement] = {}
         self._pending_commands: dict[str, SimulatorCommand] = {}
+        self._scheduled_signal_cmds: dict[str, SetSignalTimingCommand] = {}
         self._rerouted_vehicles: set[str] = set()
         self._vehicle_routes: dict[str, list[str]] = {}
         self._vehicle_destinations: dict[str, str] = {}
         self._vehicle_classes: dict[str, VehicleClass] = {}
         self._prev_speeds: dict[str, float] = {}
+        self._prev_vehicle_lanes: dict[str, str] = {}
         self._subscribed_vehicles: set[str] = set()
+        self._subscribed_lanes: set[str] = set()
 
         self._spawned_count = 0
         self._completed_count = 0
+        self._completed_emergency_count = 0
+        self._arrived_vehicle_ids: set[str] = set()
+        self._arrived_emergency_ids: set[str] = set()
+        self._safety_violations_count = 0
+        self._safety_violations_measured = False
+        self._prev_colliding_ids: set[str] = set()
+        self._prev_blocked_lane_violators: set[str] = set()
+        self._last_observed_lanes: dict[str, bool] = {}
+        self._last_observed_lanes_seq = -1
         self._in_system_count = 0
         self.last_sumo_step_ms = 0.0
         self.last_telemetry_build_ms = 0.0
@@ -219,14 +235,26 @@ class SumoSimulatorEngine:
         self._mode_epoch = 0
         self._commands.clear()
         self._pending_commands.clear()
+        self._scheduled_signal_cmds.clear()
         self._rerouted_vehicles.clear()
         self._vehicle_routes.clear()
         self._vehicle_destinations.clear()
         self._vehicle_classes.clear()
         self._prev_speeds.clear()
+        self._prev_vehicle_lanes.clear()
         self._subscribed_vehicles.clear()
+        self._subscribed_lanes.clear()
         self._spawned_count = 0
         self._completed_count = 0
+        self._completed_emergency_count = 0
+        self._arrived_vehicle_ids.clear()
+        self._arrived_emergency_ids.clear()
+        self._safety_violations_count = 0
+        self._safety_violations_measured = False
+        self._prev_colliding_ids.clear()
+        self._prev_blocked_lane_violators.clear()
+        self._last_observed_lanes.clear()
+        self._last_observed_lanes_seq = -1
         self._in_system_count = 0
 
         self._signals = SafeSignalController(cfg.network, cfg.initial_signal_plan)
@@ -270,9 +298,14 @@ class SumoSimulatorEngine:
         traci.switch(self._traci_label)
         self._signals.bind_sumo_tls(traci)
 
-        # Subscribe to all edges once for zero-overhead telemetry extraction
+        # Subscribe to all edges and lanes once for zero-overhead telemetry extraction
+        existing_lanes = set(traci.lane.getIDList())
         for road in cfg.network.roads:
             traci.edge.subscribe(road.road_id, _EDGE_SUB_VARS)
+            for lane in road.lanes:
+                if lane.lane_id in existing_lanes:
+                    traci.lane.subscribe(lane.lane_id, _LANE_SUB_VARS)
+                    self._subscribed_lanes.add(lane.lane_id)
 
         self._last_snapshot = self._build_snapshot()
 
@@ -308,6 +341,17 @@ class SumoSimulatorEngine:
                             timestamp_s=self._sim_time_s,
                         )
                 self._pending_commands.clear()
+                for cmd_id, cmd in list(self._scheduled_signal_cmds.items()):
+                    ack = self._commands.get(cmd_id)
+                    if ack and not ack.is_terminal:
+                        self._commands[cmd_id] = CommandAcknowledgement(
+                            command_id=cmd_id,
+                            run_id=cmd.run_id,
+                            status=CommandStatus.CANCELLED,
+                            reason="Cancelled on switch to MANUAL mode",
+                            timestamp_s=self._sim_time_s,
+                        )
+                self._scheduled_signal_cmds.clear()
                 if self._signals is not None:
                     self._signals.restore_manual_plan()
         return self._mode_epoch
@@ -421,6 +465,21 @@ class SumoSimulatorEngine:
                 self._commands[command.command_id] = ack
                 return ack
 
+        if isinstance(command, SetSignalTimingCommand) and self._signals is not None:
+            ok, msg = self._signals.validate_phase_timing(
+                command.junction_id, command.phase_id, command.green_duration_s
+            )
+            if not ok:
+                ack = CommandAcknowledgement(
+                    command_id=command.command_id,
+                    run_id=command.run_id,
+                    status=CommandStatus.REJECTED,
+                    reason=msg,
+                    timestamp_s=self._sim_time_s,
+                )
+                self._commands[command.command_id] = ack
+                return ack
+
         ack = CommandAcknowledgement(
             command_id=command.command_id,
             run_id=command.run_id,
@@ -499,7 +558,10 @@ class SumoSimulatorEngine:
         self._sequence += 1
         self._sim_time_s = float(traci.simulation.getTime())
 
-        # Subscribe newly departed vehicles once; clean up arrived vehicles
+        # Reconcile scheduled signal commands only after signal controller and SUMO step advance
+        self._reconcile_scheduled_signal_commands()
+
+        # Subscribe newly departed vehicles once; clean up arrived vehicles without duplicate counting
         for vid in traci.simulation.getDepartedIDList():
             if vid not in self._subscribed_vehicles:
                 traci.vehicle.subscribe(vid, _VEH_SUB_VARS)
@@ -507,18 +569,33 @@ class SumoSimulatorEngine:
 
         arrived_ids = traci.simulation.getArrivedIDList()
         if arrived_ids:
-            self._completed_count += len(arrived_ids)
-            self._in_system_count = max(0, self._in_system_count - len(arrived_ids))
             for vid in arrived_ids:
+                if vid not in self._arrived_vehicle_ids:
+                    self._arrived_vehicle_ids.add(vid)
+                    self._completed_count += 1
+                    self._in_system_count = max(0, self._in_system_count - 1)
+                    if self._vehicle_classes.get(vid) in (VehicleClass.AMBULANCE, VehicleClass.POLICE):
+                        if vid not in self._arrived_emergency_ids:
+                            self._arrived_emergency_ids.add(vid)
+                            self._completed_emergency_count = len(self._arrived_emergency_ids)
                 self._subscribed_vehicles.discard(vid)
                 self._vehicle_routes.pop(vid, None)
                 self._vehicle_destinations.pop(vid, None)
                 self._vehicle_classes.pop(vid, None)
                 self._prev_speeds.pop(vid, None)
+                self._prev_vehicle_lanes.pop(vid, None)
+
+        # Measure observable safety violations from SUMO collision state & blocked-lane intrusions
+        colliding = set(traci.simulation.getCollidingVehiclesIDList())
+        new_collisions = colliding - self._prev_colliding_ids
+        if new_collisions:
+            self._safety_violations_count += len(new_collisions)
+        self._prev_colliding_ids = colliding
 
         t_tel0 = time.perf_counter()
         self._last_snapshot = self._build_snapshot()
         self.last_telemetry_build_ms = round((time.perf_counter() - t_tel0) * 1000.0, 2)
+        self._safety_violations_measured = True
         return self._last_snapshot
 
     def _apply_pending_commands(self, traci) -> None:
@@ -580,20 +657,26 @@ class SumoSimulatorEngine:
 
             elif isinstance(cmd, SetSignalTimingCommand):
                 if self._signals is None:
+                    self._commands[cmd_id] = CommandAcknowledgement(
+                        command_id=cmd_id,
+                        run_id=cmd.run_id,
+                        status=CommandStatus.FAILED,
+                        reason="Signal controller unavailable",
+                        timestamp_s=self._sim_time_s,
+                    )
+                    self._pending_commands.pop(cmd_id, None)
                     continue
                 ok, msg = self._signals.request_phase_timing(cmd.junction_id, cmd.phase_id, cmd.green_duration_s)
-                self._commands[cmd_id] = CommandAcknowledgement(
-                    command_id=cmd_id,
-                    run_id=cmd.run_id,
-                    status=CommandStatus.APPLIED if ok else CommandStatus.FAILED,
-                    applied_state=(
-                        {"junction_id": cmd.junction_id, "phase_id": cmd.phase_id, "green_duration_s": cmd.green_duration_s}
-                        if ok
-                        else None
-                    ),
-                    reason=msg,
-                    timestamp_s=self._sim_time_s,
-                )
+                if not ok:
+                    self._commands[cmd_id] = CommandAcknowledgement(
+                        command_id=cmd_id,
+                        run_id=cmd.run_id,
+                        status=CommandStatus.FAILED,
+                        reason=msg,
+                        timestamp_s=self._sim_time_s,
+                    )
+                else:
+                    self._scheduled_signal_cmds[cmd_id] = cmd
                 self._pending_commands.pop(cmd_id, None)
 
             elif isinstance(cmd, EmergencyPriorityCommand):
@@ -632,6 +715,55 @@ class SumoSimulatorEngine:
         veh_subs = traci.vehicle.getAllSubscriptionResults()
         edge_subs = traci.edge.getAllSubscriptionResults()
         tls_subs = traci.trafficlight.getAllSubscriptionResults()
+        lane_subs = traci.lane.getAllSubscriptionResults()
+        blocked_lanes = self._incidents.get_blocked_lane_ids() if self._incidents else set()
+
+        # Check active non-incident vehicles newly entering a disallowed blocked lane
+        if blocked_lanes:
+            violators: set[str] = set()
+            for vid, data in veh_subs.items():
+                if vid in stopped_incidents:
+                    continue
+                raw_lane = data.get(tc.VAR_LANE_ID, "")
+                prev_lane = self._prev_vehicle_lanes.get(vid)
+                if raw_lane in blocked_lanes and prev_lane is not None and prev_lane != raw_lane:
+                    violators.add(vid)
+            new_violators = violators - self._prev_blocked_lane_violators
+            if new_violators:
+                self._safety_violations_count += len(new_violators)
+            self._prev_blocked_lane_violators = violators
+        else:
+            self._prev_blocked_lane_violators.clear()
+
+        for vid, data in veh_subs.items():
+            raw_lane = data.get(tc.VAR_LANE_ID, "")
+            if raw_lane:
+                self._prev_vehicle_lanes[vid] = raw_lane
+
+        # Compute authoritative lane availability without inferring unmeasured lanes as open
+        obs_lanes: dict[str, bool] = {}
+        all_sumo_classes = {"passenger", "bus", "truck", "authority", "emergency"}
+        for road in cfg.network.roads:
+            for lane in road.lanes:
+                ldata = lane_subs.get(lane.lane_id)
+                if ldata is None:
+                    # Genuinely unknown if SUMO did not publish a lane observation for this step
+                    continue
+                disallowed = set(ldata.get(tc.LANE_DISALLOWED, ()))
+                allowed = set(ldata.get(tc.LANE_ALLOWED, ()))
+                expected = (
+                    {SUMO_VCLASS_MAP[vc] for vc in lane.allowed_classes if vc in SUMO_VCLASS_MAP}
+                    if lane.allowed_classes
+                    else all_sumo_classes
+                )
+                is_closed = (
+                    lane.lane_id in blocked_lanes
+                    or expected.issubset(disallowed)
+                    or (bool(allowed) and not (expected & allowed))
+                )
+                obs_lanes[lane.lane_id] = not is_closed
+        self._last_observed_lanes = obs_lanes
+        self._last_observed_lanes_seq = self._sequence
 
         vehicles: list[VehicleState] = []
         default_entry = cfg.network.entry_gateways[0]
@@ -726,12 +858,76 @@ class SumoSimulatorEngine:
             is_mock=False,
         )
 
+    def _reconcile_scheduled_signal_commands(self) -> None:
+        if not self._scheduled_signal_cmds:
+            return
+        for cmd_id, cmd in list(self._scheduled_signal_cmds.items()):
+            if self._signals is None:
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.FAILED,
+                    reason="Signal controller unavailable",
+                    timestamp_s=self._sim_time_s,
+                )
+                self._scheduled_signal_cmds.pop(cmd_id, None)
+                continue
+            applied, msg = self._signals.is_phase_timing_applied(
+                cmd.junction_id, cmd.phase_id, cmd.green_duration_s
+            )
+            if applied:
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.APPLIED,
+                    applied_state={
+                        "junction_id": cmd.junction_id,
+                        "phase_id": cmd.phase_id,
+                        "green_duration_s": cmd.green_duration_s,
+                    },
+                    reason=msg,
+                    timestamp_s=self._sim_time_s,
+                )
+                self._scheduled_signal_cmds.pop(cmd_id, None)
+            elif "signal failure" in msg:
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.FAILED,
+                    reason=msg,
+                    timestamp_s=self._sim_time_s,
+                )
+                self._scheduled_signal_cmds.pop(cmd_id, None)
+            elif cmd.expires_at_s <= self._sim_time_s:
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.EXPIRED,
+                    reason="Signal timing command expired before phase became active",
+                    timestamp_s=self._sim_time_s,
+                )
+                self._scheduled_signal_cmds.pop(cmd_id, None)
+
+    def observed_lanes(self, snapshot: TrafficSnapshot) -> dict[str, bool]:
+        """Return authoritative lane availability for the given snapshot without inferring open lanes."""
+        if (
+            self._config is None
+            or snapshot.run_id != self._config.run_id
+            or snapshot.sequence != self._last_observed_lanes_seq
+        ):
+            return {}
+        return dict(self._last_observed_lanes)
+
     def get_counters(self) -> dict[str, int]:
-        return {
+        counters: dict[str, int] = {
             "spawned_vehicles": self._spawned_count,
             "completed_trips": self._completed_count,
+            "completed_emergency_trips": self._completed_emergency_count,
             "rerouted_vehicles": len(self._rerouted_vehicles),
         }
+        if self._safety_violations_measured:
+            counters["safety_violations"] = self._safety_violations_count
+        return counters
 
     def list_active_incidents(self) -> list[IncidentGroundTruth]:
         return self._incidents.list_active() if self._incidents is not None else []

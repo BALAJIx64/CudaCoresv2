@@ -156,7 +156,7 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
         )
         assert eng.submit_command(cmd_exp).status == CommandStatus.EXPIRED
 
-        # Valid SetSignalTimingCommand scheduled -> applied
+        # Valid SetSignalTimingCommand stays SCHEDULED until signal controller activates target phase
         target_sg = net.signal_groups[0]
         target_phase = target_sg.phases[-1].phase_id
         cmd_sig = SetSignalTimingCommand(
@@ -173,16 +173,34 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
         )
         assert eng.submit_command(cmd_sig).status == CommandStatus.SCHEDULED
         snap = eng.step()
-        assert eng.get_command_status("cmd_sig_ok").status == CommandStatus.APPLIED
+        # Must NOT report APPLIED prematurely before yellow/all_red transition completes
+        assert eng.get_command_status("cmd_sig_ok").status == CommandStatus.SCHEDULED
 
-        # Safe transition check: never instantaneous conflicting green
+        # Safe transition check: never instantaneous conflicting green; APPLIED only once active
         seen_stages = set()
-        for _ in range(30):
+        applied_at_active = False
+        for _ in range(60):
             snap = eng.step()
             j1 = next(j for j in snap.junction_states if j.junction_id == target_sg.junction_id)
             if ":" in (j1.active_phase_id or ""):
                 seen_stages.add(j1.active_phase_id.split(":")[1])
+            if eng.get_command_status("cmd_sig_ok").status == CommandStatus.APPLIED:
+                assert j1.active_phase_id == target_phase
+                applied_at_active = True
+                break
         assert "yellow" in seen_stages or "all_red" in seen_stages
+        assert applied_at_active is True
+
+        # Invalid signal timing command rejected immediately
+        cmd_sig_bad = cmd_sig.model_copy(
+            update={
+                "command_id": "cmd_sig_bad_phase",
+                "expected_state_sequence": snap.sequence,
+                "expires_at_s": snap.simulation_time_s + 20.0,
+                "phase_id": "NON_EXISTENT_PHASE",
+            }
+        )
+        assert eng.submit_command(cmd_sig_bad).status == CommandStatus.REJECTED
 
         # 3. Vehicle reroute command & invalid route rejection
         if snap.vehicles:
@@ -248,13 +266,22 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
         for _ in range(20):
             snap = eng.step()
 
-        # Verify blocked road is unobservable and accident vehicle is stopped
+        # Verify blocked road is unobservable, observed_lanes reflects closure, and accident vehicle is stopped
         r_m1_m5 = next(r for r in snap.road_states if r.road_id == "R_M1_M5")
         assert r_m1_m5.observable is False
+        obs = eng.observed_lanes(snap)
+        m1_m5_lanes = [l.lane_id for l in next(r for r in net.roads if r.road_id == "R_M1_M5").lanes]
+        assert all(obs.get(lid) is False for lid in m1_m5_lanes)
+        assert eng.observed_lanes(snap.model_copy(update={"sequence": snap.sequence + 999})) == {}
         acc_v = next((v for v in snap.vehicles if v.vehicle_id == target_veh.vehicle_id), None)
         if acc_v is not None:
             assert acc_v.state == VehicleLifecycleState.STOPPED_INCIDENT
             assert acc_v.speed_mps == 0.0
+
+        # Verify counters expose measured safety_violations & completed_emergency_trips
+        counters = eng.get_counters()
+        assert "completed_emergency_trips" in counters and counters["completed_emergency_trips"] >= 0
+        assert "safety_violations" in counters and counters["safety_violations"] >= 0
 
         # Clear blockage and signal failure manually
         cleared_blk = eng.clear_incident(inc_blk.incident_id)
@@ -264,5 +291,7 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
         snap = eng.step()
         r_m1_m5_after = next(r for r in snap.road_states if r.road_id == "R_M1_M5")
         assert r_m1_m5_after.observable is True
+        obs_after = eng.observed_lanes(snap)
+        assert all(obs_after.get(lid) is True for lid in m1_m5_lanes)
     finally:
         eng.stop()
