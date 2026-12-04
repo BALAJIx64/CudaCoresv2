@@ -66,6 +66,24 @@ export function AnalyticsPage() {
   const [selected, select] = useState("");
   const [history, setHistory] = useState<Metrics[]>([]);
   const [comparisons, setComparisons] = useState<Comparison[]>([]);
+  const [scientific, setScientific] = useState<{
+    seeds: number[];
+    summary: Record<
+      string,
+      {
+        arms: Record<
+          string,
+          {
+            avg_speed_mps: { mean: number | null; std: number | null };
+            avg_waiting_time_s: { mean: number | null };
+            max_queue: { mean: number | null };
+            applied: { mean: number | null };
+            safety_violations_total: number;
+          }
+        >;
+      }
+    >;
+  } | null>(null);
   const [historyError, setHistoryError] = useState("");
   const active = session.data?.status.run_id;
 
@@ -322,6 +340,47 @@ export function AnalyticsPage() {
           </>
         ) : (
           <p>No offline ML evaluation manifest found yet. Run the offline SUMO ML pipeline to populate held-out metrics.</p>
+        )}
+      </article>
+
+      <article className="brain-panel">
+        <h2>Phase 9 Scientific Benchmark (5-Seed Matched SUMO)</h2>
+        {scientific ? (
+          <>
+            <p>
+              Offline matched-seed SUMO evaluation across seeds {scientific.seeds.join(", ")} (distinct from live telemetry).
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Arm</th>
+                  <th>Mean Speed (m/s)</th>
+                  <th>Mean Wait (s)</th>
+                  <th>Mean Max Queue</th>
+                  <th>Applied</th>
+                  <th>Safety Violations</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(scientific.summary).flatMap(([sc, data]) =>
+                  Object.entries(data.arms).map(([arm, st]) => (
+                    <tr key={`${sc}-${arm}`}>
+                      <td>{sc}</td>
+                      <td>{arm}</td>
+                      <td>{format(st.avg_speed_mps.mean, 3)} ± {format(st.avg_speed_mps.std, 3)}</td>
+                      <td>{format(st.avg_waiting_time_s.mean, 3)}</td>
+                      <td>{format(st.max_queue.mean, 1)}</td>
+                      <td>{format(st.applied.mean, 1)}</td>
+                      <td>{st.safety_violations_total}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </>
+        ) : (
+          <p>No Phase 9 scientific benchmark results generated yet.</p>
         )}
       </article>
 

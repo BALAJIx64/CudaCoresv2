@@ -16,7 +16,7 @@ from intelligence.ml.registry import DEFAULT_ARTIFACTS_DIR, ModelRegistry
 class SafeMLForecaster:
     """Loads verified 10s/30s/60s queue regressors and falls back cleanly on any failure."""
 
-    def __init__(self, artifacts_dir: Path = DEFAULT_ARTIFACTS_DIR, timeout_ms: float = 25.0) -> None:
+    def __init__(self, artifacts_dir: Path = DEFAULT_ARTIFACTS_DIR, timeout_ms: float = 120.0) -> None:
         self.registry = ModelRegistry(artifacts_dir)
         self.timeout_ms = timeout_ms
         self.models: dict[float, Any] = {}

@@ -335,6 +335,11 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def comparisons():
         return runtime().journal.comparisons()
 
+    @app.get("/api/v1/benchmark/scientific")
+    async def scientific_benchmark():
+        p = ROOT / "data/results/phase9_benchmark.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
     @app.get("/api/v1/console")
     async def console():
         rt = runtime()
