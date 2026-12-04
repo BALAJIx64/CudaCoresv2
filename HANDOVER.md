@@ -21,6 +21,15 @@ Brain is a SUMO-based traffic management simulation with eight specialized agent
 
 ## Verification
 
+## Phase 10A.2 pilot
+
+- Starting checkpoint c13e053. A separate 12-run, 240-second actual SUMO pilot is in data/ml/incident_v2_pilot, with per-run SHA-256 hashes and scenario specifications in its manifest. It contains 52,506 retained rows: 52,108 normal, 204 abnormal slowdown, and 194 ordinary congestion. The original 48 run files remain untouched.
+- The existing generator filters observations lacking valid road readings and requires complete 10/30/60-second future targets. Consequently road-blockage and multi-disruption pilot runs contain no road-closure labels and their last 60 seconds are omitted. This dataset cannot support complete closure/recovery evaluation. Preserve the pilot as diagnostic evidence.
+- The old event evaluator counts at most one event per road and run, and omits false alert episodes on roads with a true event. intelligence/ml/incident_events.py supplies a separately tested episode overlap matcher, but the training pipeline has not yet been migrated to it. Ground-truth incident IDs and actual activation/clearance times need to be retained offline for independent event evaluation.
+- train_incident.py previously selected raw versus hysteresis using test F1 and could overwrite the existing model. Candidate selection now uses validation F1 and training refuses an existing registry directory. A candidate registry is local to the new directory. Compare candidates against the current model on untouched independent runs before any production promotion.
+- SUMO reported rejected reroutes on junction-internal edges and disconnected movements during isolated AI pilot runs. Inspect coordinator and simulator acknowledgement traces before assigning cause. The simulator implementation belongs to Member 1.
+- No new model has been trained or promoted. Further incident-focused generation, fresh held-out comparison, live detection verification and recovery metrics remain pending.
+
 `.venv-ml\Scripts\python.exe -m pytest -q`
 
 `npm run build` from frontend.

@@ -89,6 +89,8 @@ def train_and_evaluate_incident(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     split = split_by_run(df)
     artifacts_dir.mkdir(parents=True, exist_ok=True)
+    if (artifacts_dir / "registry.json").exists():
+        raise FileExistsError("Select a new candidate artifact directory to preserve existing models")
     registry = ModelRegistry(artifacts_dir)
 
     X_tr = split.train[FEATURE_COLUMNS].to_numpy(dtype=float)
@@ -165,11 +167,15 @@ def train_and_evaluate_incident(
     iso_s = round(time.perf_counter() - t0, 3)
     candidates["isolation_forest"] = binary_metrics(y_te_bin, (iso.predict(X_te) == -1).astype(int)) | {"train_duration_s": iso_s}
 
-    best_name = max(
-        ("hist_gradient_boosting_raw", "hist_gradient_boosting_hysteresis"),
-        key=lambda n: candidates[n]["f1"],
-    )
-    promoted = candidates[best_name]["f1"] > candidates["statistical_baseline"]["f1"]
+    raw_val_f1 = precision_recall_fscore_support(
+        y_va_bin, (va_probs >= best_tau).astype(int), average="binary", zero_division=0
+    )[2]
+    baseline_val_f1 = precision_recall_fscore_support(
+        y_va_bin, _statistical_baseline_predict(split.val), average="binary", zero_division=0
+    )[2]
+    best_name = ("hist_gradient_boosting_hysteresis" if best_va_f1 > raw_val_f1
+                 else "hist_gradient_boosting_raw")
+    promoted = max(best_va_f1, raw_val_f1) > baseline_val_f1
     art_path = artifacts_dir / "incident_classifier.joblib"
     joblib.dump(hgbc_bin, art_path, compress=3)
     if promoted:
@@ -192,6 +198,8 @@ def train_and_evaluate_incident(
         "test_sim_hours": round(total_test_sim_hours, 3),
         "selected": best_name if promoted else "statistical_baseline",
         "promoted": promoted,
+        "selection_validation_f1": float(max(best_va_f1, raw_val_f1)),
+        "baseline_validation_f1": float(baseline_val_f1),
         "tuned_threshold": round(best_tau, 3),
         "candidates": candidates,
     }
