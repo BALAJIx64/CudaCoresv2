@@ -11,7 +11,8 @@ from backend.agents.coordinator import decide
 from backend.agents.safety import validate_command
 from backend.analytics.comparison import compare
 from backend.contracts import CommandResult, Decision, RunRequest, SimulationState
-from backend.core.mock_adapters import MockSimulator, perceptions, scenarios
+from backend.core.mock_adapters import MockSimulator, scenarios
+from backend.core.perception_adapter import load_perceptions
 
 
 class RunManager:
@@ -78,7 +79,7 @@ class RunManager:
         return scenarios()
 
     def _perception(self):
-        return perceptions()
+        return load_perceptions()
 
     def _start(self, request):
         request = RunRequest.model_validate(request)

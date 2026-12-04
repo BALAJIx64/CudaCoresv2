@@ -3,9 +3,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from backend.contracts import DecisionApproval, HealthResponse, RunRequest
 from backend.core.manager import RunManager
+from backend.core.perception_adapter import annotated_video_path, configured_path
 
 
 @asynccontextmanager
@@ -45,7 +47,21 @@ async def get_scenarios():
 
 @app.get('/api/perception')
 async def get_perception():
-    return await invoke('perception')
+    try:
+        return await invoke('perception')
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get('/api/perception/annotated-video')
+async def get_annotated_video():
+    if configured_path() is None:
+        raise HTTPException(status_code=404, detail='No processed video configured')
+    outputs = await get_perception()
+    path = annotated_video_path(outputs[0])
+    if path is None:
+        raise HTTPException(status_code=404, detail='Annotated video is unavailable')
+    return FileResponse(path, media_type='video/mp4')
 
 
 @app.post('/api/runs')
