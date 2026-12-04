@@ -151,7 +151,7 @@ class SafeSignalController:
             rt.active_durations = dict(rt.manual_durations)
             rt.pending_target_idx = None
 
-    def request_phase_timing(
+    def validate_phase_timing(
         self,
         junction_id: str,
         phase_id: str,
@@ -167,11 +167,45 @@ class SafeSignalController:
             return False, f"Unknown phase {phase_id} at {junction_id}"
         if not (p.min_green_s <= green_duration_s <= p.max_green_s):
             return False, f"Duration {green_duration_s}s outside [{p.min_green_s}, {p.max_green_s}]"
-
         cur_phase = rt.phases[rt.current_idx]
         if cur_phase.phase_id != phase_id:
             if rt.valid_transitions and (cur_phase.phase_id, phase_id) not in rt.valid_transitions:
                 return False, f"Transition {cur_phase.phase_id} -> {phase_id} is not permitted"
+        return True, "Valid signal timing request"
+
+    def is_phase_timing_applied(
+        self,
+        junction_id: str,
+        phase_id: str,
+        green_duration_s: float,
+    ) -> tuple[bool, str]:
+        rt = self._runtimes.get(junction_id)
+        if rt is None:
+            return False, f"Junction {junction_id} is not signalized"
+        if rt.stage == "failed":
+            return False, f"Junction {junction_id} entered signal failure"
+        cur_phase = rt.phases[rt.current_idx]
+        if (
+            rt.stage == "green"
+            and cur_phase.phase_id == phase_id
+            and rt.pending_target_idx is None
+            and abs(rt.active_durations.get(phase_id, -1.0) - green_duration_s) <= 1e-6
+        ):
+            return True, f"Confirmed {phase_id} active (green={green_duration_s:.1f}s) at {junction_id}"
+        return False, f"Waiting for {junction_id} transition to {phase_id} (stage={rt.stage})"
+
+    def request_phase_timing(
+        self,
+        junction_id: str,
+        phase_id: str,
+        green_duration_s: float,
+    ) -> tuple[bool, str]:
+        ok, msg = self.validate_phase_timing(junction_id, phase_id, green_duration_s)
+        if not ok:
+            return False, msg
+        rt = self._runtimes[junction_id]
+        cur_phase = rt.phases[rt.current_idx]
+        if cur_phase.phase_id != phase_id:
             target_idx = next(i for i, ph in enumerate(rt.phases) if ph.phase_id == phase_id)
             rt.pending_target_idx = target_idx
         rt.active_durations[phase_id] = green_duration_s
