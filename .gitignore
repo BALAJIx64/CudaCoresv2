@@ -9,6 +9,7 @@ venv/
 
 # Node / Frontend
 node_modules/
+frontend/dist/
 dist/
 build/
 *.tsbuildinfo
@@ -18,9 +19,13 @@ build/
 .env.local
 .env.*.local
 
-# Generated artifacts, logs & caches
+# Generated artifacts, logs, databases & results
+*.db
+*.sqlite3
 *.log
 logs/
 tmp/
+data/results/*.json
+data/results/*.csv
 .DS_Store
 Thumbs.db

@@ -1,0 +1,184 @@
+{
+  "synthetic_fixture": true,
+  "note": "SYNTHETIC CONTRACT FIXTURE ONLY — not actual simulation or measured traffic results.",
+  "network": {
+    "network_id": "synthetic-district-sample-v2",
+    "schema_version": "2.0.0",
+    "coordinate_system": "local_cartesian_meters_z_up",
+    "distance_unit": "m",
+    "speed_unit": "m/s",
+    "time_unit": "s",
+    "junctions": [
+      {"junction_id": "J_ENTRY_W", "name": "West Gateway", "junction_type": "gateway", "is_managed": false, "position": {"x_m": 0.0, "y_m": 0.0, "z_m": 0.0}, "has_signal": false},
+      {"junction_id": "J_1", "name": "Central Irregular Junction 1", "junction_type": "four_way", "is_managed": true, "position": {"x_m": 250.0, "y_m": 15.0, "z_m": 0.0}, "has_signal": true},
+      {"junction_id": "J_EXIT_E", "name": "East Gateway", "junction_type": "gateway", "is_managed": false, "position": {"x_m": 520.0, "y_m": 30.0, "z_m": 0.0}, "has_signal": false},
+      {"junction_id": "J_EXIT_N", "name": "North Hospital Access", "junction_type": "gateway", "is_managed": false, "position": {"x_m": 265.0, "y_m": 280.0, "z_m": 0.0}, "has_signal": false}
+    ],
+    "roads": [
+      {
+        "road_id": "R_W_TO_J1",
+        "from_junction_id": "J_ENTRY_W",
+        "to_junction_id": "J_1",
+        "length_m": 250.45,
+        "speed_limit_mps": 13.89,
+        "lane_count": 1,
+        "capacity_vehicles": 35,
+        "is_one_way": true,
+        "lanes": [{"lane_id": "R_W_TO_J1_0", "index": 0, "width_m": 3.5, "speed_limit_mps": 13.89, "geometry": [{"x_m": 0.0, "y_m": 0.0, "z_m": 0.0}, {"x_m": 250.0, "y_m": 15.0, "z_m": 0.0}], "allowed_classes": ["car", "bus", "lorry", "police", "ambulance"]}]
+      },
+      {
+        "road_id": "R_J1_TO_E",
+        "from_junction_id": "J_1",
+        "to_junction_id": "J_EXIT_E",
+        "length_m": 270.42,
+        "speed_limit_mps": 13.89,
+        "lane_count": 1,
+        "capacity_vehicles": 38,
+        "is_one_way": true,
+        "lanes": [{"lane_id": "R_J1_TO_E_0", "index": 0, "width_m": 3.5, "speed_limit_mps": 13.89, "geometry": [{"x_m": 250.0, "y_m": 15.0, "z_m": 0.0}, {"x_m": 520.0, "y_m": 30.0, "z_m": 0.0}], "allowed_classes": ["car", "bus", "lorry", "police", "ambulance"]}]
+      },
+      {
+        "road_id": "R_J1_TO_N",
+        "from_junction_id": "J_1",
+        "to_junction_id": "J_EXIT_N",
+        "length_m": 265.42,
+        "speed_limit_mps": 11.11,
+        "lane_count": 1,
+        "capacity_vehicles": 36,
+        "is_one_way": true,
+        "lanes": [{"lane_id": "R_J1_TO_N_0", "index": 0, "width_m": 3.5, "speed_limit_mps": 11.11, "geometry": [{"x_m": 250.0, "y_m": 15.0, "z_m": 0.0}, {"x_m": 265.0, "y_m": 280.0, "z_m": 0.0}], "allowed_classes": ["car", "bus", "police", "ambulance"]}]
+      }
+    ],
+    "permitted_turns": [
+      {"movement_id": "M_W_E", "junction_id": "J_1", "from_road_id": "R_W_TO_J1", "from_lane_id": "R_W_TO_J1_0", "to_road_id": "R_J1_TO_E", "to_lane_id": "R_J1_TO_E_0", "allowed_classes": ["car", "bus", "lorry", "police", "ambulance"]},
+      {"movement_id": "M_W_N", "junction_id": "J_1", "from_road_id": "R_W_TO_J1", "from_lane_id": "R_W_TO_J1_0", "to_road_id": "R_J1_TO_N", "to_lane_id": "R_J1_TO_N_0", "allowed_classes": ["car", "bus", "police", "ambulance"]}
+    ],
+    "signal_groups": [
+      {
+        "junction_id": "J_1",
+        "phases": [
+          {"phase_id": "p_main_ew", "movement_ids": ["M_W_E"], "min_green_s": 10.0, "max_green_s": 60.0, "default_green_s": 30.0, "yellow_s": 3.0, "all_red_s": 1.0},
+          {"phase_id": "p_hosp_n", "movement_ids": ["M_W_N"], "min_green_s": 8.0, "max_green_s": 45.0, "default_green_s": 20.0, "yellow_s": 3.0, "all_red_s": 1.0}
+        ],
+        "valid_transitions": [
+          {"from_phase_id": "p_main_ew", "to_phase_id": "p_hosp_n"},
+          {"from_phase_id": "p_hosp_n", "to_phase_id": "p_main_ew"}
+        ]
+      }
+    ],
+    "entry_gateways": ["R_W_TO_J1"],
+    "exit_gateways": ["R_J1_TO_E", "R_J1_TO_N"]
+  },
+  "signal_plan": {
+    "plan_id": "synthetic-manual-plan-1",
+    "network_id": "synthetic-district-sample-v2",
+    "entries": [{"junction_id": "J_1", "phase_id": "p_main_ew", "green_duration_s": 30.0}]
+  },
+  "vehicle_state": {
+    "vehicle_id": "veh_synth_01",
+    "vehicle_class": "car",
+    "position": {"x_m": 100.0, "y_m": 6.0, "z_m": 0.0},
+    "heading_deg": 86.5,
+    "speed_mps": 10.5,
+    "acceleration_mps2": 0.2,
+    "road_id": "R_W_TO_J1",
+    "lane_id": "R_W_TO_J1_0",
+    "destination_road_id": "R_J1_TO_E",
+    "remaining_route": ["R_W_TO_J1", "R_J1_TO_E"],
+    "state": "moving",
+    "simulation_time_s": 10.0
+  },
+  "traffic_snapshot": {
+    "run_id": "run_synth_01",
+    "network_id": "synthetic-district-sample-v2",
+    "schema_version": "2.0.0",
+    "sequence": 50,
+    "simulation_time_s": 10.0,
+    "management_mode": "AI_INJECTOR",
+    "mode_epoch": 1,
+    "vehicles": [],
+    "road_states": [
+      {"road_id": "R_W_TO_J1", "queue_length_vehicles": 6, "flow_veh_per_h": 720.0, "occupancy_ratio": 0.35, "avg_speed_mps": 9.2, "observable": true}
+    ],
+    "junction_states": [
+      {"junction_id": "J_1", "active_phase_id": "p_main_ew", "phase_elapsed_s": 10.0, "phase_remaining_s": 20.0}
+    ],
+    "signal_states": [
+      {"junction_id": "J_1", "phase_id": "p_main_ew", "state_string": "Gr"}
+    ],
+    "is_mock": true
+  },
+  "agent_observation": {
+    "observation_id": "obs_synth_01",
+    "agent_id": "agent_J_1",
+    "junction_id": "J_1",
+    "simulation_time_s": 10.0,
+    "local_road_states": [
+      {"road_id": "R_W_TO_J1", "queue_length_vehicles": 6, "flow_veh_per_h": 720.0, "occupancy_ratio": 0.35, "avg_speed_mps": 9.2, "observable": true}
+    ],
+    "abnormal_measurements": ["queue_growth_R_W_TO_J1"],
+    "observable_obstructions": [],
+    "network_context": {"synthetic_fixture": true}
+  },
+  "agent_message": {
+    "message_id": "msg_synth_01",
+    "sender_agent_id": "agent_J_1",
+    "recipient_id": "coordinator",
+    "message_type": "congestion_alert",
+    "simulation_time_s": 10.0,
+    "correlation_id": "corr_synth_01",
+    "payload": {"road_id": "R_W_TO_J1", "occupancy_ratio": 0.35},
+    "evidence_refs": ["obs_synth_01"]
+  },
+  "intervention_proposal": {
+    "proposal_id": "prop_synth_01",
+    "proposing_agent_id": "agent_J_1",
+    "affected_road_ids": ["R_W_TO_J1", "R_J1_TO_E"],
+    "affected_junction_ids": ["J_1"],
+    "action_type": "set_signal_timing",
+    "target_parameters": {"phase_id": "p_main_ew", "green_duration_s": 40.0},
+    "expected_benefit": "Reduce queue on R_W_TO_J1",
+    "estimated_downstream_impact": "Moderate load increase on R_J1_TO_E",
+    "safety_constraints": ["min_green_s >= 10.0", "max_green_s <= 60.0"],
+    "supporting_observation_ids": ["obs_synth_01"],
+    "expires_at_s": 30.0
+  },
+  "simulator_command": {
+    "command_id": "cmd_synth_01",
+    "run_id": "run_synth_01",
+    "mode_epoch": 1,
+    "issuing_component": "network_coordinator",
+    "expected_state_sequence": 50,
+    "expires_at_s": 30.0,
+    "authorization_status": "autonomous_approved",
+    "command_type": "set_signal_timing",
+    "junction_id": "J_1",
+    "phase_id": "p_main_ew",
+    "green_duration_s": 40.0
+  },
+  "command_acknowledgement": {
+    "command_id": "cmd_synth_01",
+    "run_id": "run_synth_01",
+    "status": "applied",
+    "applied_state": {"green_duration_s": 40.0},
+    "reason": "Synthetic fixture acknowledgement",
+    "timestamp_s": 10.2
+  },
+  "decision_record": {
+    "decision_id": "dec_synth_01",
+    "run_id": "run_synth_01",
+    "simulation_time_s": 10.0,
+    "agent_id": "agent_J_1",
+    "observation_ids": ["obs_synth_01"],
+    "forecasts": {"R_W_TO_J1_queue_60s": 9.5},
+    "candidate_alternatives": ["extend_p_main_ew_40s", "no_op"],
+    "evaluation_scores": {"extend_p_main_ew_40s": 0.82, "no_op": 0.4},
+    "rejected_alternatives": ["no_op"],
+    "rejection_reasons": {"no_op": "Queue growth exceeds threshold"},
+    "safety_checks": ["bounds_ok", "mode_epoch_ok"],
+    "authorization_status": "autonomous_approved",
+    "selected_intervention": "extend_p_main_ew_40s",
+    "command_id": "cmd_synth_01",
+    "outcome": "applied"
+  }
+}
