@@ -8,3 +8,4 @@ opencv-python>=4.10
 
 # YOLO11n + ByteTrack inference (installs torch if not already present)
 ultralytics>=8.3
+lap>=0.5.12

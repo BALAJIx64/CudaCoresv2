@@ -54,26 +54,47 @@ class AnalyticsParams:
         window_s = float(config.get("window_s", defaults.window_s))
         if window_s <= 0:
             raise ValueError("window_s must be positive")
+
+        stationary_displacement_px = float(
+            config.get("stationary_displacement_px", defaults.stationary_displacement_px)
+        )
+        if stationary_displacement_px < 0:
+            raise ValueError("stationary_displacement_px must be nonnegative")
+
+        stationary_min_duration_s = float(
+            config.get("stationary_min_duration_s", defaults.stationary_min_duration_s)
+        )
+        if stationary_min_duration_s <= 0:
+            raise ValueError("stationary_min_duration_s must be positive")
+
+        incident_min_stationary_vehicles = int(
+            config.get(
+                "incident_min_stationary_vehicles",
+                defaults.incident_min_stationary_vehicles,
+            )
+        )
+        if incident_min_stationary_vehicles < 1:
+            raise ValueError("incident_min_stationary_vehicles must be at least 1")
+
+        incident_min_stationary_ratio = float(
+            config.get("incident_min_stationary_ratio", defaults.incident_min_stationary_ratio)
+        )
+        if not 0.0 <= incident_min_stationary_ratio <= 1.0:
+            raise ValueError("incident_min_stationary_ratio must be between 0 and 1")
+
+        incident_min_duration_s = float(
+            config.get("incident_min_duration_s", defaults.incident_min_duration_s)
+        )
+        if incident_min_duration_s < 0:
+            raise ValueError("incident_min_duration_s must be nonnegative")
+
         return cls(
             window_s=window_s,
-            stationary_displacement_px=float(
-                config.get("stationary_displacement_px", defaults.stationary_displacement_px)
-            ),
-            stationary_min_duration_s=float(
-                config.get("stationary_min_duration_s", defaults.stationary_min_duration_s)
-            ),
-            incident_min_stationary_vehicles=int(
-                config.get(
-                    "incident_min_stationary_vehicles",
-                    defaults.incident_min_stationary_vehicles,
-                )
-            ),
-            incident_min_stationary_ratio=float(
-                config.get("incident_min_stationary_ratio", defaults.incident_min_stationary_ratio)
-            ),
-            incident_min_duration_s=float(
-                config.get("incident_min_duration_s", defaults.incident_min_duration_s)
-            ),
+            stationary_displacement_px=stationary_displacement_px,
+            stationary_min_duration_s=stationary_min_duration_s,
+            incident_min_stationary_vehicles=incident_min_stationary_vehicles,
+            incident_min_stationary_ratio=incident_min_stationary_ratio,
+            incident_min_duration_s=incident_min_duration_s,
         )
 
 
@@ -106,6 +127,7 @@ def _build_window_observation(
     *,
     window_start_s: float,
     window_end_s: float,
+    has_frames: bool,
     active_track_ids: set[int],
     stationary_durations: dict[int, float],
     crossings: list[CrossingEvent],
@@ -115,6 +137,24 @@ def _build_window_observation(
     params: AnalyticsParams,
 ) -> tuple[dict[str, Any], bool]:
     effective_window_s = max(window_end_s - window_start_s, 1e-6)
+    if not has_frames:
+        directional_flows = [
+            {"edge_id": edge_id, "vehicles_per_min": None}
+            for edge_id in mapped_edge_ids
+        ]
+        observation = {
+            "timestamp_s": round(window_end_s, 3),
+            "window_s": round(effective_window_s, 3),
+            "vehicle_count": None,
+            "stationary_vehicles": None,
+            "incoming_vehicles_per_min": None,
+            "outgoing_vehicles_per_min": None,
+            "directional_flows": directional_flows,
+            "incident_suspected": False,
+            "incident_reason": None,
+        }
+        return observation, False
+
     vehicle_count = len(active_track_ids)
 
     stationary_tracks = [
@@ -125,8 +165,19 @@ def _build_window_observation(
     stationary_vehicles = len(stationary_tracks)
     max_stationary_s = max(stationary_tracks, default=0.0)
 
-    incoming_crossings = sum(1 for c in crossings if c.direction == "incoming")
-    outgoing_crossings = sum(1 for c in crossings if c.direction == "outgoing")
+    # Deduplicate multi-lane crossings mapped to the same directional edge_id per track
+    seen_incoming: set[tuple[int, str]] = set()
+    seen_outgoing: set[tuple[int, str]] = set()
+    incoming_crossings = 0
+    outgoing_crossings = 0
+    for c in crossings:
+        flow_key = (c.track_id, c.edge_id if c.edge_id is not None else c.line_id)
+        if c.direction == "incoming" and flow_key not in seen_incoming:
+            seen_incoming.add(flow_key)
+            incoming_crossings += 1
+        elif c.direction == "outgoing" and flow_key not in seen_outgoing:
+            seen_outgoing.add(flow_key)
+            outgoing_crossings += 1
 
     incoming_rate = (
         round((incoming_crossings / effective_window_s) * 60.0, 2)
@@ -139,15 +190,15 @@ def _build_window_observation(
         else None
     )
 
-    edge_counts: dict[str, int] = {edge_id: 0 for edge_id in mapped_edge_ids}
+    edge_tracks: dict[str, set[int]] = {edge_id: set() for edge_id in mapped_edge_ids}
     for event in crossings:
-        if event.edge_id is not None and event.edge_id in edge_counts:
-            edge_counts[event.edge_id] += 1
+        if event.edge_id is not None and event.edge_id in edge_tracks:
+            edge_tracks[event.edge_id].add(event.track_id)
 
     directional_flows = [
         {
             "edge_id": edge_id,
-            "vehicles_per_min": round((edge_counts[edge_id] / effective_window_s) * 60.0, 2),
+            "vehicles_per_min": round((len(edge_tracks[edge_id]) / effective_window_s) * 60.0, 2),
         }
         for edge_id in mapped_edge_ids
     ]
@@ -228,14 +279,17 @@ def analyze_track_sequence(
     window_crossings: list[CrossingEvent] = []
     latest_active_ids: set[int] = set()
     latest_stationary_durations: dict[int, float] = {}
+    window_has_frames = False
     any_frames = False
+    empty_window_count = 0
     any_incident_suspected = False
 
     def flush_window(end_s: float) -> None:
-        nonlocal window_start_s, next_window_end_s, window_crossings, any_incident_suspected
+        nonlocal window_start_s, next_window_end_s, window_crossings, latest_active_ids, latest_stationary_durations, window_has_frames, empty_window_count, any_incident_suspected
         obs, suspected = _build_window_observation(
             window_start_s=window_start_s,
             window_end_s=end_s,
+            has_frames=window_has_frames,
             active_track_ids=latest_active_ids,
             stationary_durations=latest_stationary_durations,
             crossings=window_crossings,
@@ -245,9 +299,14 @@ def analyze_track_sequence(
             params=params,
         )
         observations.append(obs)
+        if not window_has_frames:
+            empty_window_count += 1
         if suspected:
             any_incident_suspected = True
         window_crossings = []
+        latest_active_ids = set()
+        latest_stationary_durations = {}
+        window_has_frames = False
         window_start_s = end_s
         next_window_end_s = min(window_start_s + params.window_s, duration_s)
 
@@ -257,6 +316,7 @@ def analyze_track_sequence(
         while ts > next_window_end_s + 1e-6 and window_start_s < duration_s:
             flush_window(next_window_end_s)
 
+        window_has_frames = True
         current_ids: set[int] = set()
         current_durations: dict[int, float] = {}
         for det in frame.detections:
@@ -270,29 +330,18 @@ def analyze_track_sequence(
         latest_active_ids = current_ids
         latest_stationary_durations = current_durations
 
-    if not any_frames:
-        warnings.append("No video frames were processed; measurements are unavailable.")
-        return PerceptionOutput.model_validate({
-            "junction_id": junction_id,
-            "source": "recorded_video",
-            "duration_s": duration_s,
-            "observations": [{
-                "timestamp_s": duration_s,
-                "window_s": duration_s,
-                "vehicle_count": None,
-                "stationary_vehicles": None,
-                "incoming_vehicles_per_min": None,
-                "outgoing_vehicles_per_min": None,
-                "directional_flows": [],
-                "incident_suspected": False,
-                "incident_reason": None,
-            }],
-            "annotated_video_path": annotated_video_path,
-            "warnings": warnings,
-        }).model_dump(mode="json")
+    while window_start_s < duration_s - 1e-6 or not observations:
+        flush_window(next_window_end_s)
 
-    if window_start_s < duration_s - 1e-6 or not observations:
-        flush_window(duration_s)
+    if not any_frames:
+        warnings.append(
+            "No video frames were processed; unavailable measurements are reported as null."
+        )
+    elif empty_window_count > 0:
+        warnings.append(
+            f"{empty_window_count} observation window(s) contained no processed frames; "
+            "unavailable measurements in those windows are reported as null."
+        )
 
     if any_incident_suspected:
         warnings.append(

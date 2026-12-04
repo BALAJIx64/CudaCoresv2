@@ -8,7 +8,12 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from backend.contracts.topology import JUNCTION_COORDINATES
-from backend.perception.analytics import FrameTracks, TrackDetection, analyze_track_sequence
+from backend.perception.analytics import (
+    AnalyticsParams,
+    FrameTracks,
+    TrackDetection,
+    analyze_track_sequence,
+)
 from backend.perception.detector import DEFAULT_VEHICLE_CLASSES, VehicleTracker
 from backend.perception.geometry import DirectionalLine, parse_directional_lines
 
@@ -91,6 +96,14 @@ def analyze_video(
         )
 
     cfg = dict(config or {})
+    AnalyticsParams.from_config(cfg)
+    max_duration_s = cfg.get("max_duration_s")
+    max_duration_val: float | None = None
+    if max_duration_s is not None:
+        max_duration_val = float(max_duration_s)
+        if max_duration_val <= 0:
+            raise ValueError("max_duration_s must be positive")
+
     source_path = Path(video_path)
     if not source_path.is_file():
         raise FileNotFoundError(f"Video file not found: {video_path}")
@@ -124,8 +137,6 @@ def analyze_video(
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
 
         frame_stride = max(1, int(cfg.get("frame_stride", 1)))
-        max_duration_s = cfg.get("max_duration_s")
-        max_duration_val = float(max_duration_s) if max_duration_s is not None else None
 
         active_tracker = tracker
         if active_tracker is None:
@@ -138,49 +149,59 @@ def analyze_video(
             )
         extra_warnings.extend(getattr(active_tracker, "device_warnings", []))
 
-        lines, _ = parse_directional_lines(
-            config=cfg,
-            junction_id=junction_id,
-            frame_width=max(frame_width, 1),
-            frame_height=max(frame_height, 1),
-        )
-
-        if annotated_out:
-            out_path = Path(annotated_out)
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-            out_fps = max(1.0, fps / frame_stride)
-            writer = cv2.VideoWriter(
-                str(out_path),
-                fourcc,
-                out_fps,
-                (max(frame_width, 1), max(frame_height, 1)),
-            )
-            if not writer.isOpened():
-                extra_warnings.append(
-                    f"Could not open VideoWriter for {annotated_out}; skipping annotated video."
-                )
-                writer = None
-                annotated_out = None
-            else:
-                annotated_out = str(out_path)
+        lines: list[DirectionalLine] = []
+        writer_initialized = False
 
         frames_data: list[FrameTracks] = []
         frame_idx = 0
         last_timestamp_s = 0.0
 
+        stopped_by_max_duration = False
         while True:
             ok, frame = cap.read()
-            if not ok:
+            if not ok or frame is None or getattr(frame, "size", 0) == 0:
                 break
 
             timestamp_s = frame_idx / fps
             if max_duration_val is not None and timestamp_s > max_duration_val:
+                stopped_by_max_duration = True
                 break
 
             if frame_idx % frame_stride == 0:
-                if frame_width <= 0 or frame_height <= 0:
-                    frame_height, frame_width = frame.shape[:2]
+                actual_h, actual_w = frame.shape[:2]
+                if not lines and (frame_width <= 0 or frame_height <= 0 or (actual_w, actual_h) != (frame_width, frame_height)):
+                    frame_width, frame_height = actual_w, actual_h
+                elif frame_width <= 0 or frame_height <= 0:
+                    frame_width, frame_height = actual_w, actual_h
+
+                if not writer_initialized:
+                    lines, _ = parse_directional_lines(
+                        config=cfg,
+                        junction_id=junction_id,
+                        frame_width=actual_w,
+                        frame_height=actual_h,
+                    )
+                    if annotated_out:
+                        out_path = Path(annotated_out)
+                        out_path.parent.mkdir(parents=True, exist_ok=True)
+                        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+                        out_fps = max(1.0, fps / frame_stride)
+                        writer = cv2.VideoWriter(
+                            str(out_path),
+                            fourcc,
+                            out_fps,
+                            (actual_w, actual_h),
+                        )
+                        if not writer.isOpened():
+                            extra_warnings.append(
+                                f"Could not open VideoWriter for {annotated_out}; skipping annotated video."
+                            )
+                            writer = None
+                            annotated_out = None
+                        else:
+                            annotated_out = str(out_path)
+                    writer_initialized = True
+
                 detections = active_tracker.track_frame(frame)
                 frames_data.append(FrameTracks(timestamp_s=timestamp_s, detections=detections))
                 last_timestamp_s = timestamp_s
@@ -192,7 +213,24 @@ def analyze_video(
 
             frame_idx += 1
 
+        if annotated_out and not writer_initialized:
+            extra_warnings.append(
+                f"Skipped annotated video {annotated_out} because 0 frames were decoded."
+            )
+            annotated_out = None
+
         metadata_duration_s = (total_frames / fps) if total_frames > 0 else 0.0
+        if total_frames > 0 and not stopped_by_max_duration:
+            if frame_idx == 0:
+                extra_warnings.append(
+                    f"Video reported {total_frames} frames ({metadata_duration_s:.2f}s) "
+                    "but 0 frames could be decoded."
+                )
+            elif frame_idx < total_frames:
+                extra_warnings.append(
+                    f"Video decoding stopped early at frame {frame_idx} of {total_frames}; "
+                    "remaining frames could not be read."
+                )
         duration_s = max(metadata_duration_s, last_timestamp_s)
         if max_duration_val is not None:
             duration_s = min(duration_s, max_duration_val)
@@ -228,9 +266,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--config", help="Optional JSON file with perception config and lines.")
     parser.add_argument("--annotated-video", help="Optional local path for annotated MP4 output.")
     parser.add_argument("--weights", help="Optional YOLO11n weights path (default: yolo11n.pt).")
-    parser.add_argument("--device", default="auto", help="Inference device: auto, cpu, or cuda.")
-    parser.add_argument("--window-s", type=float, default=60.0, help="Observation window seconds.")
-    parser.add_argument("--frame-stride", type=int, default=1, help="Process every Nth frame.")
+    parser.add_argument("--device", default=None, help="Inference device: auto, cpu, or cuda (default: auto).")
+    parser.add_argument("--window-s", type=float, default=None, help="Observation window seconds (default: 60.0).")
+    parser.add_argument("--frame-stride", type=int, default=None, help="Process every Nth frame (default: 1).")
     parser.add_argument("--max-duration-s", type=float, help="Optional clip duration cap in seconds.")
     return parser.parse_args(argv)
 
@@ -241,9 +279,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.config:
         config = json.loads(Path(args.config).read_text(encoding="utf-8"))
 
-    config.setdefault("window_s", args.window_s)
-    config.setdefault("frame_stride", args.frame_stride)
-    config.setdefault("device", args.device)
+    if args.window_s is not None:
+        config["window_s"] = args.window_s
+    else:
+        config.setdefault("window_s", 60.0)
+
+    if args.frame_stride is not None:
+        config["frame_stride"] = args.frame_stride
+    else:
+        config.setdefault("frame_stride", 1)
+
+    if args.device is not None:
+        config["device"] = args.device
+    else:
+        config.setdefault("device", "auto")
     if args.weights:
         config["weights_path"] = args.weights
     if args.annotated_video:
