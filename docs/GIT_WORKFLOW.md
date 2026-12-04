@@ -1,9 +1,7 @@
 # Git workflow
-M4 creates initial commit with docs, contracts, fixtures and folder placeholders, then pushes main to a private GitHub repository and invites collaborators. Each member clones and switches to their assigned remote branch. Do not create independent repositories.
-```powershell
-git clone <repository-url>
-cd TrafficGrid-AI
-git fetch origin
-git switch --track origin/feature/perception
-```
-Replace branch for your role. If already local, use git switch branch. Before committing: git status; git diff; run tests; stage only owned folder (`git add backend/perception` for M1). Commit descriptive message and `git push -u origin HEAD`. Open PR to main. M4 reviews scope, tests, contracts and merges. Synchronize via `git fetch origin` and `git merge origin/main` on own branch; ask M4 if conflicts involve shared files. No force push, reset --hard, secrets, generated data or direct main commits by M1–3. M4 may use main for initial scaffold only; subsequent work through PR. Separate directories reduce conflicts but contracts prevent integration mismatches. Use module-local dependency files. M4 coordinates any shared contract revision and distributes updated fixtures before further implementation.
+
+Follow the full workflow and ownership rules in [CONTRIBUTING.md](../CONTRIBUTING.md). Each member clones the shared repository and switches to their assigned branch. Work on that branch, synchronize with `origin/main`, and stop if a conflict involves a protected or unowned file. Contact Member 4 for those conflicts.
+
+Review the diff, run relevant tests, and stage only owned paths. Use conventional commit messages and push to the assigned feature branch. Submit a pull request to `main`. Member 4 reviews other members' pull requests, and another member reviews Member 4's pull requests. Changes enter main through reviewed pull requests.
+
+Do not force-push, rewrite published history, modify remotes, or commit secrets or large generated data. AI agents request approval before committing or pushing. Member 4 coordinates shared contract changes and distributes updated fixtures.
