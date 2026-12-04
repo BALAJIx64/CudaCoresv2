@@ -8,11 +8,6 @@ Brain is an intelligent, collaborative, adaptive, and explainable multi-agent tr
 
 Brain operates inside a **fully autonomous, synthetic 3D urban traffic environment**. The simulation serves as the testing environment; the multi-agent intelligence system is the core product. There is no CCTV or computer vision dependency.
 
-## Team Structure
-
-- **LEGION** — Project lead, intelligence, backend, and integration.
-- **LOQ** — 3D environment, traffic simulation, and frontend.
-
 ## Current Status
 
 **Architectural Reset:** This repository has been reset to a clean baseline. **No new implementation has started yet.** Technology selection and detailed architecture will be decided in the next phase.
