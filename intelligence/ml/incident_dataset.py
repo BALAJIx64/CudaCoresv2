@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from intelligence.ml.dataset import build_default_scenarios, run_single_scenario
+from intelligence.ml.dataset import DEFAULT_NETWORK_PATH, build_default_scenarios, run_single_scenario
+from shared.contracts import NetworkDefinition
 
 
 def generate(out_dir: Path, runs: int, workers: int, seed_offset: int):
@@ -19,6 +20,18 @@ def generate(out_dir: Path, runs: int, workers: int, seed_offset: int):
                      incidents=tuple(dict(inc, at_s=70.0+(i % 4)*10,
                                           dur_s=45.0+(i % 3)*10) for inc in s.incidents))
              for i, s in enumerate(specs)]
+    net = NetworkDefinition.model_validate_json(DEFAULT_NETWORK_PATH.read_text(encoding="utf-8"))
+    interior = sorted(r.road_id for r in net.roads if r.road_id not in set(net.entry_gateways + net.exit_gateways))
+    updated = []
+    for i, spec in enumerate(specs):
+        if spec.scenario_type == "multi_disruption":
+            first = spec.incidents[0]
+            alternatives = [road for road in interior if road != first["road_id"]]
+            second = dict(first, type="lane_obstruction", road_id=alternatives[i % len(alternatives)],
+                          at_s=first["at_s"] + 10)
+            spec = replace(spec, incidents=(first, second))
+        updated.append(spec)
+    specs = updated
     manifest_path = out_dir / "manifest.json"
     if manifest_path.exists():
         raise FileExistsError(f"Dataset manifest already exists: {manifest_path}")

@@ -18,7 +18,7 @@ from sklearn.pipeline import Pipeline
 from intelligence.ml.features import FEATURE_COLUMNS
 from intelligence.ml.registry import DEFAULT_ARTIFACTS_DIR, ModelRegistry
 from intelligence.ml.splits import split_by_run
-from intelligence.ml.incident_events import evaluate_episodes
+from intelligence.ml.incident_events import evaluate_episodes, evaluate_identified_events
 
 
 def _statistical_baseline_predict(df: pd.DataFrame) -> np.ndarray:
@@ -48,10 +48,14 @@ def _apply_hysteresis(df: pd.DataFrame, raw_pred: np.ndarray, confirm_k: int = 2
 
 def _event_level_metrics(df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray, sim_hours: float) -> dict[str, Any]:
     """Evaluate distinct incident episodes (run_id, road_id) rather than only per-row counts."""
-    rows = df[["run_id", "road_id", "simulation_time_s"]].copy()
+    columns = ["run_id", "road_id", "simulation_time_s"]
+    if "event_ids" in df.columns:
+        columns.append("event_ids")
+    rows = df[columns].copy()
     rows["truth"] = y_true.astype(bool)
     rows["alert"] = y_pred.astype(bool)
-    result = evaluate_episodes(rows.to_dict("records"))
+    result = (evaluate_identified_events(rows.to_dict("records")) if "event_ids" in rows
+              else evaluate_episodes(rows.to_dict("records")))
     result["false_alarm_events_per_sim_hour"] = result["false_alert_episodes"] / sim_hours if sim_hours > 0 else None
     result["true_incident_events"] = result["true_events"]
     result["detected_incident_events"] = result["detected_events"]

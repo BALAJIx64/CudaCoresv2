@@ -28,6 +28,11 @@ DEFAULT_NETWORK_PATH = Path("data/networks/urban_district_v2.network.json")
 DEFAULT_ML_DIR = Path("data/ml")
 
 
+def incident_observation_eligible(features: dict[str, float]) -> bool:
+    """Include observed road readings and known closures; unknown coverage is missing."""
+    return features["observation_valid"] >= 0.5 or features["road_open_flag"] == 0
+
+
 @dataclass(frozen=True)
 class ScenarioSpec:
     scenario_id: str
@@ -247,7 +252,7 @@ def run_single_scenario(spec: ScenarioSpec, out_dir: Path, sample_interval_s: fl
             continue
         if incident_only:
             for rid, feat in feats_map.items():
-                if feat["observation_valid"] < 0.5 and feat["road_open_flag"] != 0:
+                if not incident_observation_eligible(feat):
                     continue
                 rows.append({
                     "run_id": spec.scenario_id, "scenario_type": spec.scenario_type,
