@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import Field
 
 from backend.runtime.owner import Runtime
 from backend.storage.journal import Journal
@@ -28,6 +29,10 @@ class ModeRequest(StrictModel):
 
 class ApprovalRequest(StrictModel):
     approved: bool
+
+
+class TargetVehiclesRequest(StrictModel):
+    target_active_vehicles: int = Field(ge=1, le=2000)
 
 
 def fixture_network():
@@ -102,7 +107,12 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
 
     @app.get("/api/v1/network")
     async def network():
-        return observed().world.network
+        rt = runtime()
+        if rt.world:
+            return rt.world.network
+        if default_network is not None:
+            return default_network()
+        raise HTTPException(409, "No telemetry received")
 
     @app.post("/api/v1/simulation/start")
     async def start(config: SimulationConfig | None=None):
@@ -119,6 +129,31 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     @app.put("/api/v1/simulation/signal-plan")
     async def plan(body: SignalPlan):
         return runtime().manual_plan(body)
+
+    @app.post("/api/v1/simulation/signal-plan/reset")
+    async def reset_signal_plan():
+        rt = runtime()
+        rt.require("running", "paused")
+        if rt.mode_transfer or rt.world.snapshot.management_mode != ManagementMode.MANUAL:
+            raise HTTPException(409, "Signal plan reset requires confirmed MANUAL mode")
+        if not hasattr(rt.engine, "_signals") or rt.engine._signals is None:
+            raise HTTPException(409, "Active engine does not expose a manual signal plan reset")
+        rt.engine._signals.restore_manual_plan()
+        return {"status": "reset"}
+
+    @app.post("/api/v1/simulation/step")
+    async def simulation_step():
+        runtime().step()
+        return _packet()
+
+    @app.post("/api/v1/simulation/target-vehicles")
+    async def set_target_vehicles(body: TargetVehiclesRequest):
+        rt = runtime()
+        rt.require("running", "paused")
+        if not hasattr(rt.engine, "_target_active_vehicles"):
+            raise HTTPException(409, "Active engine does not support dynamic target_active_vehicles")
+        rt.engine._target_active_vehicles = body.target_active_vehicles
+        return {"target_active_vehicles": rt.engine._target_active_vehicles}
 
     @app.post("/api/v1/simulation/{action}")
     async def lifecycle(action: str):
@@ -147,6 +182,57 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     @app.get("/api/v1/telemetry")
     async def telemetry():
         return observed().world.snapshot
+
+    def _packet():
+        rt = observed()
+        get_counters = getattr(rt.engine, "get_counters", None)
+        counters = get_counters() if get_counters else {
+            "spawned_vehicles": 0,
+            "completed_trips": 0,
+            "rerouted_vehicles": 0,
+        }
+        list_incidents = getattr(rt.engine, "list_active_incidents", None)
+        incidents = [
+            {
+                "incident_id": inc.incident_id,
+                "incident_type": inc.incident_type.value,
+                "affected_road_ids": inc.affected_road_ids,
+                "affected_lane_ids": inc.affected_lane_ids,
+                "affected_junction_ids": inc.affected_junction_ids,
+                "activated_at_s": inc.activated_at_s,
+                "severity": inc.severity.value,
+                "status": inc.status.value,
+                "resolved_at_s": inc.resolved_at_s,
+                "cause_label": "redacted",
+            }
+            for inc in (list_incidents() if list_incidents else [])
+        ]
+        return {
+            "type": "telemetry",
+            "snapshot": rt.world.snapshot.model_dump(mode="json"),
+            "counters": {
+                "spawned_vehicles": counters.get("spawned_vehicles", 0),
+                "completed_trips": counters.get("completed_trips", 0),
+                "rerouted_vehicles": counters.get("rerouted_vehicles", 0),
+            },
+            "incidents": incidents,
+            "step_ms": 0.0,
+        }
+
+    @app.get("/api/v1/world-metadata")
+    async def world_metadata():
+        meta_path = ROOT / "data/networks/urban_district_v2.metadata.json"
+        if not meta_path.is_file():
+            raise HTTPException(404, "World metadata unavailable")
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        rt = runtime()
+        if rt.world and rt.world.network.network_id != meta.get("network_id"):
+            raise HTTPException(404, "World metadata unavailable for active network")
+        return meta
+
+    @app.get("/api/v1/snapshot")
+    async def snapshot_packet():
+        return _packet()
 
     @app.get("/api/v1/matrices")
     async def matrices():
@@ -223,10 +309,35 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         status = rt.status()
         status["default_start"] = default_network is not None
         if not rt.world or not rt.world.snapshot:
-            return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[])
+            return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[],
+                        network=None, matrices=None)
+        net = rt.world.network
+        net_summary = {
+            "network_id": net.network_id,
+            "junctions": [
+                {
+                    "junction_id": j.junction_id,
+                    "name": j.name,
+                    "is_managed": j.is_managed,
+                    "x_m": j.position.x_m,
+                    "y_m": j.position.y_m,
+                }
+                for j in net.junctions
+            ],
+            "roads": [
+                {
+                    "road_id": r.road_id,
+                    "from_junction_id": r.from_junction_id,
+                    "to_junction_id": r.to_junction_id,
+                    "capacity_vehicles": r.capacity_vehicles,
+                }
+                for r in net.roads
+            ],
+        }
         return dict(status=status, agents=await agents(), messages=list(rt.control.messages)[-64:],
                     decisions=await traces(), metrics=rt.measure.report,
-                    samples=rt.journal.samples(rt.config.run_id,120))
+                    samples=rt.journal.samples(rt.config.run_id,120),
+                    network=net_summary, matrices=await matrices())
 
     @app.websocket("/ws/v1/{channel}")
     async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None):

@@ -44,7 +44,13 @@ def signal_option(world, junction, peer_load=None):
         v.road_id in active_inputs and v.vehicle_class in ("ambulance", "police") and v.state != "arrived"
         for v in s.vehicles
     )
-    if downstream_congested and not emergency_on_active and len(group.phases) > 1:
+    upstream_has_headroom = all(
+        world.readings[r].occupancy is not None
+        and world.readings[r].occupancy < 0.85
+        and world.readings[r].residual >= 3
+        for r in active_inputs
+    )
+    if downstream_congested and not emergency_on_active and upstream_has_headroom and len(group.phases) > 1:
         floor_green = max(phase.min_green_s, phase.default_green_s - 5.0)
         metered_duration = max(floor_green, current - 5.0)
         if metered_duration <= current - 1.0:
@@ -71,6 +77,27 @@ def signal_option(world, junction, peer_load=None):
            or world.readings[t.to_road_id].residual < 3
            for t in turns):
         return None
+    if current < phase.default_green_s - 0.5 and not downstream_congested:
+        restored = min(phase.default_green_s, phase.max_green_s, current + 5.0)
+        if restored >= current + 1.0:
+            slots = {rid: ceil(restored - current) * len({t.from_lane_id for t in turns if t.to_road_id == rid})
+                     for rid in downstream}
+            if not any(world.readings[r].residual <= needed for r, needed in slots.items()):
+                return dict(
+                    intent="signal_restoration",
+                    junction_id=junction,
+                    phase_id=phase.phase_id,
+                    green_duration_s=restored,
+                    previous_duration_s=current,
+                    min_green_s=phase.min_green_s,
+                    max_green_s=phase.max_green_s,
+                    default_green_s=phase.default_green_s,
+                    pressure_vehicles=max(1, round(restored - current)),
+                    downstream=downstream,
+                    receiving_slots=slots,
+                    approach_roads=sorted({t.from_road_id for t in turns}),
+                    cycle_s=sum(p.max_green_s + p.yellow_s + p.all_red_s for p in group.phases),
+                )
     rival = max((v for k, v in pressures.items() if k != phase.phase_id), default=0)
     advantage = pressures[phase.phase_id] - rival
     # Limit extra wait on every other phase to five seconds per unmodified cycle.
