@@ -271,7 +271,25 @@ def analyze_track_sequence(
         latest_stationary_durations = current_durations
 
     if not any_frames:
-        warnings.append("No video frames were processed; counts may be unrepresentative.")
+        warnings.append("No video frames were processed; measurements are unavailable.")
+        return PerceptionOutput.model_validate({
+            "junction_id": junction_id,
+            "source": "recorded_video",
+            "duration_s": duration_s,
+            "observations": [{
+                "timestamp_s": duration_s,
+                "window_s": duration_s,
+                "vehicle_count": None,
+                "stationary_vehicles": None,
+                "incoming_vehicles_per_min": None,
+                "outgoing_vehicles_per_min": None,
+                "directional_flows": [],
+                "incident_suspected": False,
+                "incident_reason": None,
+            }],
+            "annotated_video_path": annotated_video_path,
+            "warnings": warnings,
+        }).model_dump(mode="json")
 
     if window_start_s < duration_s - 1e-6 or not observations:
         flush_window(duration_s)

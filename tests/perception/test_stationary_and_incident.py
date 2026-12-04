@@ -7,6 +7,31 @@ from backend.perception.analytics import FrameTracks, TrackDetection, analyze_tr
 
 
 class StationaryAndIncidentTests(unittest.TestCase):
+    def test_no_frames_have_unknown_measurements(self):
+        result = analyze_track_sequence([], junction_id="B", duration_s=60,
+                                        frame_width=400, frame_height=200,
+                                        config={"directional_lines": [{
+                                            "line_id": "in", "p1": [100, 0], "p2": [100, 200],
+                                            "direction": "incoming", "edge_id": "A_B"}]})
+        obs = result["observations"][0]
+        self.assertIsNone(obs["vehicle_count"])
+        self.assertIsNone(obs["stationary_vehicles"])
+        self.assertIsNone(obs["incoming_vehicles_per_min"])
+        self.assertIsNone(obs["outgoing_vehicles_per_min"])
+        self.assertEqual(obs["directional_flows"], [])
+        self.assertFalse(obs["incident_suspected"])
+        self.assertIsNone(obs["incident_reason"])
+        PerceptionOutput.model_validate(result)
+
+    def test_decoded_empty_frame_has_zero_counts(self):
+        result = analyze_track_sequence([FrameTracks(timestamp_s=0, detections=[])],
+                                        junction_id="B", duration_s=60,
+                                        frame_width=400, frame_height=200)
+        obs = result["observations"][0]
+        self.assertEqual(obs["vehicle_count"], 0)
+        self.assertEqual(obs["stationary_vehicles"], 0)
+        self.assertIsNone(obs["incoming_vehicles_per_min"])
+
     def test_moving_and_briefly_stopped_vehicles_do_not_trigger_incident(self):
         # 4 vehicles: 2 moving across the frame, 2 stopped for only 3s (< stationary_min_duration_s=5s)
         frames = []
