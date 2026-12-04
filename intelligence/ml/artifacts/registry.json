@@ -261,9 +261,9 @@
     },
     "incident_classifier": {
       "model_id": "brain-incident-hgbc",
-      "model_version": "1.0.0",
+      "model_version": "1.1.0",
       "task": "incident_detection",
-      "model_type": "hist_gradient_boosting_binary",
+      "model_type": "hist_gradient_boosting_raw",
       "dataset_id": "sumo_urban_v2_48runs",
       "feature_schema_version": "1.0.0",
       "feature_columns": [
@@ -310,32 +310,44 @@
       ],
       "training_seed": 42,
       "metrics": {
-        "precision": 0.4121,
-        "recall": 0.3866,
-        "f1": 0.3989,
+        "precision": 0.8409,
+        "recall": 0.3814,
+        "f1": 0.5248,
         "confusion_matrix": [
           [
-            27768,
-            107
+            27861,
+            14
           ],
           [
-            119,
-            75
+            120,
+            74
           ]
         ],
-        "false_alarms_per_sim_hour": 356.67,
-        "missed_disruption_rows": 119,
-        "train_duration_s": 1.609
+        "false_alarms_per_sim_hour": 46.67,
+        "missed_disruption_rows": 120,
+        "event_metrics": {
+          "true_incident_events": 7,
+          "detected_incident_events": 3,
+          "missed_incident_events": 4,
+          "event_recall": 0.4286,
+          "false_alarm_events_per_sim_hour": 16.67,
+          "mean_detection_latency_s": 0.67
+        },
+        "train_duration_s": 1.709,
+        "threshold": 0.85
       },
-      "preprocessing": {},
+      "preprocessing": {
+        "threshold": 0.85,
+        "confirm_k": 1
+      },
       "artifact_path": "intelligence/ml/artifacts/incident_classifier.joblib",
-      "artifact_sha256": "fe2e1770ca0d3c60748526d040d478964fb2b52c8b53af7bd0a68b009c596e66",
-      "artifact_size_bytes": 217695,
+      "artifact_sha256": "a6a49029af881f6e25a6460e418a60ade0b40b8df49b9f9ee23dd543117d62ec",
+      "artifact_size_bytes": 282645,
       "inference_requirements": [
         "scikit-learn",
         "numpy"
       ],
-      "created_at": "2026-12-04T19:57:08.892518+00:00"
+      "created_at": "2026-12-04T20:20:56.285036+00:00"
     }
   }
 }

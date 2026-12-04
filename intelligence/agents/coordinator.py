@@ -239,29 +239,37 @@ class CoordinatorAgent(BaseSpecializedAgent):
                 self.end_cycle(t0, "active")
                 return
 
-            forecasts = self.prediction_agent.storage_ratio_map()
+            forecasts = self.prediction_agent.storage_ratio_map(10.0)
+            forecasts_30s = self.prediction_agent.storage_ratio_map(30.0)
+            forecasts_60s = self.prediction_agent.storage_ratio_map(60.0)
             risks = self.incident_agent.risk_map()
             reserved = self.reservations()
 
             em_props, em_msgs = self.emergency_agent.propose(self.world, self.caps, forecasts, risks, reserved)
-            sig_props, sig_msgs = self.signal_agent.propose(self.world, self.caps, forecasts, reserved)
+            sig_props, sig_msgs = self.signal_agent.propose(
+                self.world, self.caps, forecasts, reserved, forecasts_30s=forecasts_30s, forecasts_60s=forecasts_60s
+            )
             rt_props, rt_msgs = self.routing_agent.propose(
-                self.world, self.caps, forecasts, risks, reserved, self.reroute_cooldowns
+                self.world, self.caps, forecasts, risks, reserved, self.reroute_cooldowns,
+                forecasts_30s=forecasts_30s, forecasts_60s=forecasts_60s,
             )
             for msg in em_msgs + sig_msgs + rt_msgs:
                 self.deliver(msg)
 
             candidates = em_props + sig_props + rt_props
 
-            def priority(item: tuple[Any, float]) -> tuple[bool, bool, float, float, str]:
+            def collaborative_utility(item: tuple[Any, float]) -> tuple[bool, bool, float, float, str]:
                 proposal, score = item
                 params = proposal.target_parameters
                 is_emergency = proposal.action_type == "emergency_priority" or proposal.proposing_agent_id == "emergency_agent"
                 is_blocked = bool(params.get("closed_incumbent_roads"))
-                return (not is_emergency, not is_blocked, -score, params.get("cost_s", 0.0), proposal.proposal_id)
+                urgency_bonus = 15.0 * max((risks.get(r, 0.0) for r in proposal.affected_road_ids), default=0.0)
+                spill_penalty = 20.0 if any(forecasts_30s.get(r, 0.0) >= 0.85 for r in proposal.affected_road_ids) else 0.0
+                utility = score + urgency_bonus - spill_penalty
+                return (not is_emergency, not is_blocked, -utility, params.get("cost_s", 0.0), proposal.proposal_id)
 
             seen_resources: set[tuple[str, str]] = set()
-            for proposal, score in sorted(candidates, key=priority):
+            for proposal, score in sorted(candidates, key=collaborative_utility):
                 res_key, _ = self.resource(proposal)
                 if res_key in seen_resources:
                     self.deliver(

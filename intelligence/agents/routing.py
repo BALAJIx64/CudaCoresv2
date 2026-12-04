@@ -51,6 +51,8 @@ class RoutingAgent(BaseSpecializedAgent):
         risks: dict[str, float],
         reserved: dict[str, int],
         reroute_cooldowns: dict[str, float],
+        forecasts_30s: dict[str, float] | None = None,
+        forecasts_60s: dict[str, float] | None = None,
     ) -> tuple[list[tuple[InterventionProposal, float]], list]:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
@@ -74,7 +76,13 @@ class RoutingAgent(BaseSpecializedAgent):
                 self.end_cycle(t0, "active")
                 return proposals, messages
 
-            evaluator = RouteEvaluator(world, forecasts, risks)
+            f30 = forecasts_30s or {}
+            f60 = forecasts_60s or {}
+            blended_forecasts = {
+                r: round(0.50 * forecasts.get(r, 0.0) + 0.35 * f30.get(r, 0.0) + 0.15 * f60.get(r, 0.0), 4)
+                for r in set(forecasts) | set(f30) | set(f60)
+            }
+            evaluator = RouteEvaluator(world, blended_forecasts, risks)
             candidates: list[tuple[InterventionProposal, float]] = []
             for v in s.vehicles:
                 if v.state == "arrived" or ("vehicle", v.vehicle_id) in self.active_targets:

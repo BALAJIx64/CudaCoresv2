@@ -48,6 +48,8 @@ class SignalAgent(BaseSpecializedAgent):
         capabilities: Any,
         forecasts: dict[str, float],
         reserved: dict[str, int],
+        forecasts_30s: dict[str, float] | None = None,
+        forecasts_60s: dict[str, float] | None = None,
     ) -> tuple[list[tuple[InterventionProposal, float]], list]:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
@@ -73,14 +75,21 @@ class SignalAgent(BaseSpecializedAgent):
                 self.end_cycle(t0, "active")
                 return proposals, messages
 
+            f30 = forecasts_30s or {}
+            f60 = forecasts_60s or {}
+            blended_load = {
+                r: max(forecasts.get(r, 0.0), 0.85 * f30.get(r, 0.0), 0.70 * f60.get(r, 0.0))
+                for r in set(forecasts) | set(f30) | set(f60)
+            }
             for jid in signal_junctions:
                 if ("signal", jid) in self.active_targets:
                     continue
-                choice = signal_option(world, jid, peer_load=forecasts)
+                choice = signal_option(world, jid, peer_load=blended_load)
                 if not choice:
                     continue
+                choice["horizon_used_s"] = 30.0 if any(f30.get(r, 0.0) >= 0.55 for r in choice["downstream"]) else 10.0
                 if choice.get("intent") != "upstream_metering" and any(
-                    forecasts.get(r, 0.0) >= 0.9 for r in choice["downstream"]
+                    blended_load.get(r, 0.0) >= 0.9 for r in choice["downstream"]
                 ):
                     continue
                 delta = abs(choice["green_duration_s"] - choice["previous_duration_s"])
