@@ -9,18 +9,17 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@react-three/fiber": "^8.17.10",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.1.0",
-    "reactflow": "^11.11.4",
+    "three": "^0.172.0",
+    "@react-three/fiber": "^8.17.10",
     "recharts": "^2.15.1",
-    "three": "^0.172.0"
+    "reactflow": "^11.11.4"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
-    "@types/three": "^0.172.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.3",
