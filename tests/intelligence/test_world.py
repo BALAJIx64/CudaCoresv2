@@ -75,7 +75,7 @@ def test_agents_communicate_and_record_real_mock_acks():
     c.cycle()
     assert len(c.agents) == 8
     assert any(m.payload["kind"] == "capacity_response" for m in c.messages)
-    assert c.agents["fork"].peer_load["slow"] > 0
+    assert c.prediction_agent.storage_ratio_map()["slow"] > 0
     assert {r.command.command_type for r in c.pending.values()} == {"reroute_vehicle","set_signal_timing"}
     assert c.applied == 0
     s = e.step()
@@ -121,8 +121,8 @@ def test_simultaneous_slowdowns_and_normal_red_queue():
                 row.queue_length_vehicles,row.occupancy_ratio,row.avg_speed_mps = 14,.8,1
         w.ingest(s,e.observed_lanes(s))
         c.cycle()
-    assert c.agents["fork"].approaches["in"].hypothesis
-    assert c.agents["merge"].approaches["slow"].hypothesis
-    assert c.agents["merge"].approaches["bypass"].hypothesis is None
-    alerts = [m for m in c.messages if m.payload["kind"]=="slowdown_hypothesis"]
+    assert c.incident_agent.trackers["in"].hypothesis
+    assert c.incident_agent.trackers["slow"].hypothesis
+    assert c.incident_agent.trackers["bypass"].hypothesis is None
+    alerts = [m for m in c.messages if m.payload["kind"] == "incident_alert" and m.payload.get("stage") == "persistent_disruption"]
     assert {m.payload["road_id"] for m in alerts}=={"slow","in"}
