@@ -303,9 +303,23 @@ class RunManager:
     def _list_runs(self):
         return [{k: run[k] for k in ("run_id", "status", "config", "mock")} for run in self.runs.values()]
 
+    def _run_summary(self, run_id):
+        run = self._get(run_id)
+        return {
+            "run_id": run["run_id"],
+            "status": run["status"],
+            "config": run["config"],
+            "state": run["state"],
+            "events": run["events"],
+            "decisions": run["decisions"],
+            "mock": run["mock"],
+            "geometry_available": run.get("geometry") is not None,
+        }
+
     def _renderer(self, run_id):
         run = self._get(run_id)
-        return {**prepare_renderer_snapshot(run["state"], "four-junction-v1"),
+        network_id = run["config"].get("network_id", "four-junction-v1")
+        return {**prepare_renderer_snapshot(run["state"], network_id, telemetry=run["telemetry"]),
                 **run["telemetry"], "simulator_source": "development" if run["mock"] else "sumo"}
 
     def _analysis(self, baseline_id, ai_id):

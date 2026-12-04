@@ -26,9 +26,10 @@ async def lifespan(app):
         app.state.manager = RunManager(simulator_factory=RemoteSumo if mode == "remote" else SumoAdapter,
                                        scenario_provider=app.state.catalog.scenarios, archive=STORE / "runs")
     elif mode == "test":
-        app.state.manager = RunManager(simulator_factory=lambda: DeterministicTestController(start_s=5, end_s=90))
+        app.state.manager = RunManager(simulator_factory=lambda: DeterministicTestController(start_s=5, end_s=90),
+                                       scenario_provider=app.state.catalog.scenarios)
     elif mode == "mock":
-        app.state.manager = RunManager()
+        app.state.manager = RunManager(scenario_provider=app.state.catalog.scenarios)
     else:
         raise RuntimeError("TRAFFICGRID_SIMULATOR must be sumo, remote, mock or test")
     yield
@@ -168,10 +169,22 @@ def readiness(scenario_id: str = "incident_b"):
             simulator.close()
     jobs = [videos.read(p) for p in app.state.videos.root.glob("*/job.json")]
     related = [j for j in jobs if j.get("config", {}).get("scenario_id") == scenario_id]
+    statuses = [j.get("status") for j in related]
+    if "processing" in statuses:
+        video_status = "processing"
+    elif "queued" in statuses:
+        video_status = "queued"
+    elif "completed" in statuses:
+        video_status = "completed"
+    elif "failed" in statuses:
+        video_status = "failed"
+    else:
+        video_status = "idle"
     return {"simulation_mode": mode, "sumo_available": bool(versions), "sumo_versions": versions,
             "simulator_error": error, "network_id": catalog.NETWORK, "network_available": scenario_id in app.state.catalog.ids(),
             "scenario_validated": scenario_id == "incident_b" or bool(record and record.get("config")),
             "intelligence_available": True, "video_jobs": related,
+            "video_processing_status": video_status,
             "perception_available": any(j["status"] == "completed" for j in related),
             "calibration_available": any(j["config"].get("calibration_reference") for j in related if j["status"] == "completed")}
 
@@ -179,6 +192,11 @@ def readiness(scenario_id: str = "incident_b"):
 @app.get('/api/runs')
 async def list_runs():
     return await invoke("list_runs")
+
+
+@app.get('/api/runs/{run_id}')
+async def get_run(run_id: str):
+    return await invoke("run_summary", run_id)
 
 
 @app.get('/api/experiments/comparison')

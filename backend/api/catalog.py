@@ -18,8 +18,16 @@ NETWORK = "four-junction-v1"
 
 class Draft(Input):
     name: str = Field(min_length=1, max_length=120)
-    network_mode: Literal["benchmark", "manual"]
-    network_id: Literal["four-junction-v1"] = NETWORK
+    network_mode: Literal["benchmark", "manual", "imported"]
+    network_id: str = Field(default=NETWORK, min_length=1, max_length=80)
+
+    @model_validator(mode="after")
+    def check_network(self):
+        if self.network_mode in ("benchmark", "manual") and self.network_id != NETWORK:
+            raise ValueError(f"Supported benchmark/manual network_id is {NETWORK}")
+        if self.network_mode == "imported":
+            raise ValueError("No imported geographical network is loaded; select benchmark or manual mode")
+        return self
 
 
 class RoadView(Input):
@@ -136,14 +144,40 @@ def confirm(sid: UUID, review: Review, request: Request):
         if record["network_mode"] == "manual" and not (review.video_id and review.visible_roads):
             raise HTTPException(422, "Manual mode requires a processed video and visible lane geometry")
         demand = []
+        demand_provenance = []
+        calibration_ref = job["config"].get("calibration_reference") if review.video_id else None
         for item in review.demand:
             rate = rates.get(item.origin_edge) if item.source == "measured" else item.vehicles_per_min
             if rate is None or rate > 120:
                 raise HTTPException(422, "Usable calibrated incoming rate unavailable for the selected origin")
             demand.append(dict(origin_edge=item.origin_edge, destination_edge=item.destination_edge, vehicles_per_min=rate))
+            demand_provenance.append({
+                "origin_edge": item.origin_edge,
+                "destination_edge": item.destination_edge,
+                "source": item.source,
+                "vehicles_per_min": rate,
+                "reason": item.reason,
+                "video_id": str(review.video_id) if item.source == "measured" else None,
+                "observation_index": review.observation_index if item.source == "measured" else None,
+                "calibration_reference": calibration_ref if item.source == "measured" else None,
+            })
+        provenance = {
+            "network_mode": record["network_mode"],
+            "network_id": record["network_id"],
+            "demand": demand_provenance,
+            "visible_roads": [
+                {"edge_id": r.edge_id, "lane_index": r.lane_index, "source": "operator_configured"}
+                for r in review.visible_roads
+            ],
+            "incidents": {
+                "source": "operator_configured",
+                "count": len(review.incidents),
+                "review": review.incident_review,
+            },
+        }
         config = ScenarioConfig(scenario_id=str(sid), mode="baseline", seed=review.seed, duration_s=review.duration_s,
                                 demand=demand, incidents=review.incidents)
         record.update(status="confirmed", review=review.model_dump(mode="json"), observation=observation,
-                      config=config.model_dump(mode="json"), incident_source="operator")
+                      config=config.model_dump(mode="json"), provenance=provenance, incident_source="operator")
         store.write(record)
         return record

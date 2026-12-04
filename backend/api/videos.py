@@ -44,6 +44,7 @@ class VideoConfig(Input):
     directional_lines: list[Line] = Field(default_factory=list, max_length=32)
     frame_stride: int = Field(default=1, ge=1, le=60)
     window_s: float = Field(default=30, gt=0, le=600)
+    max_duration_s: float | None = Field(default=None, gt=0, le=3600)
 
     @model_validator(mode="after")
     def check_mapping(self):
@@ -77,7 +78,10 @@ class Videos:
             if not torch.cuda.is_available() or not REPO_WEIGHTS_PATH.is_file():
                 raise RuntimeError("CUDA and local yolo11n.pt are required")
             config = job["config"]
-            job.update(status="processing", processed_frames=0, device="cuda:0")
+            total_frames = job.get("total_frames") or 0
+            stride = max(1, int(config.get("frame_stride", 1)))
+            expected_frames = max(1, (total_frames + stride - 1) // stride) if total_frames else None
+            job.update(status="processing", processed_frames=0, progress_pct=0.0, device="cuda:0")
             record = directory / "job.json"
             save(record, job)
 
@@ -85,6 +89,8 @@ class Videos:
                 def track_frame(self, frame):
                     detections = super().track_frame(frame)
                     job["processed_frames"] += 1
+                    if expected_frames:
+                        job["progress_pct"] = round(min(99.0, 100.0 * job["processed_frames"] / expected_frames), 1)
                     if job["processed_frames"] % 10 == 1:
                         save(record, job)
                     return detections
@@ -97,7 +103,8 @@ class Videos:
             if not job["processed_frames"]:
                 raise ValueError("Video has no decodable frames")
             save(directory / "result.json", validated.model_dump(mode="json"))
-            job.update(status="completed", annotated=bool(validated.annotated_video_path and annotation.is_file()))
+            job.update(status="completed", progress_pct=100.0,
+                       annotated=bool(validated.annotated_video_path and annotation.is_file()))
         except Exception as exc:
             job.update(status="failed", error=str(exc))
         save(directory / "job.json", job)
@@ -112,31 +119,74 @@ def job_path(request, video_id):
 
 @router.post("", status_code=201)
 async def upload(request: Request):
-    suffix = FORMATS.get(request.headers.get("content-type", "").split(";")[0].lower())
-    if not suffix:
-        raise HTTPException(415, "Send MP4, MOV or AVI as the raw video body")
+    content_type = request.headers.get("content-type", "").split(";")[0].lower()
+    is_multipart = content_type == "multipart/form-data"
+    suffix = FORMATS.get(content_type)
+    if not suffix and not is_multipart:
+        raise HTTPException(415, "Send MP4, MOV or AVI as the raw video body or multipart/form-data")
     video_id = str(uuid4())
     directory = request.app.state.videos.root / video_id
     directory.mkdir(parents=True)
-    source = "source" + suffix
     size = 0
     try:
-        with (directory / source).open("xb") as output:
+        if is_multipart:
+            raw_ct = request.headers.get("content-type", "")
+            raw_body = bytearray()
             async for chunk in request.stream():
-                size += len(chunk)
-                if size > LIMIT:
+                raw_body.extend(chunk)
+                if len(raw_body) > LIMIT + 1024 * 1024:
                     raise HTTPException(413, "Video exceeds 256 MiB")
-                await run_in_threadpool(output.write, chunk)
+            from email.parser import BytesParser
+            from email.policy import default as email_default
+            msg = BytesParser(policy=email_default).parsebytes(
+                f"Content-Type: {raw_ct}\r\nMIME-Version: 1.0\r\n\r\n".encode("utf-8") + bytes(raw_body)
+            )
+            file_part = next(
+                (part for part in msg.iter_parts() if part.get_param("name", header="Content-Disposition") == "file"),
+                None,
+            )
+            if file_part is None:
+                raise HTTPException(422, "Multipart upload requires a 'file' field")
+            file_ct = (file_part.get_content_type() or "").lower()
+            suffix = FORMATS.get(file_ct)
+            if not suffix:
+                name = (file_part.get_filename() or "").lower()
+                for ext in (".mp4", ".mov", ".avi"):
+                    if name.endswith(ext):
+                        suffix = ext
+                        break
+            if not suffix:
+                raise HTTPException(415, "Send MP4, MOV or AVI video")
+            payload = file_part.get_payload(decode=True) or b""
+            size = len(payload)
+            if size > LIMIT:
+                raise HTTPException(413, "Video exceeds 256 MiB")
+            source = "source" + suffix
+            await run_in_threadpool((directory / source).write_bytes, payload)
+        else:
+            source = "source" + suffix
+            with (directory / source).open("xb") as output:
+                async for chunk in request.stream():
+                    size += len(chunk)
+                    if size > LIMIT:
+                        raise HTTPException(413, "Video exceeds 256 MiB")
+                    await run_in_threadpool(output.write, chunk)
         import cv2
         def probe():
             cap = cv2.VideoCapture(str(directory / source))
             try:
-                return cap.isOpened() and cap.read()[0]
+                if not cap.isOpened() or not cap.read()[0]:
+                    return None
+                total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+                fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+                return {"total_frames": total_frames, "fps": round(fps, 3) if fps > 0 else None}
             finally:
                 cap.release()
-        if not size or not await run_in_threadpool(probe):
+        meta = await run_in_threadpool(probe) if size else None
+        if not size or meta is None:
             raise HTTPException(422, "Unable to decode this video")
-        job = dict(video_id=video_id, status="uploaded", source=source, bytes=size)
+        job = dict(video_id=video_id, status="uploaded", source=source, bytes=size,
+                   total_frames=meta["total_frames"], fps=meta["fps"], processed_frames=0, progress_pct=0.0)
         save(directory / "job.json", job)
         return job
     except BaseException:

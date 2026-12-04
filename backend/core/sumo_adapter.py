@@ -34,7 +34,16 @@ class SumoAdapter:
         self.configure()
         versions = {}
         for name in ("sumo", "netconvert"):
-            result = subprocess.run([_binary(name), "--version"], check=True, capture_output=True, text=True, timeout=4)
+            try:
+                result = subprocess.run([_binary(name), "--version"], check=True, capture_output=True, text=True, timeout=4)
+            except OSError as exc:
+                if getattr(exc, "winerror", None) == 4551:
+                    raise OSError(
+                        f"Windows Application Control blocked {_binary(name)} (WinError 4551). "
+                        "Install signed Eclipse SUMO or allowlist sumo.exe/netconvert.exe, "
+                        "or run with TRAFFICGRID_SIMULATOR=remote and BRAIN_SSH_HOST / BRAIN_SUMO_URL."
+                    ) from exc
+                raise
             versions[name] = result.stdout.splitlines()[0]
         return versions
 
