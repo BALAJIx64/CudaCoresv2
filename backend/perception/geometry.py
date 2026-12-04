@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Any, Literal
 
 from backend.contracts.topology import EDGE_ENDPOINTS
@@ -126,6 +127,12 @@ def parse_directional_lines(
             p1 = (p1[0] * frame_width, p1[1] * frame_height)
             p2 = (p2[0] * frame_width, p2[1] * frame_height)
 
+        if math.hypot(p2[0] - p1[0], p2[1] - p1[1]) <= _EPS:
+            warnings.append(
+                f"Ignored directional line {line_id!r}: p1 and p2 are identical (zero-length line)."
+            )
+            continue
+
         raw_direction = item.get("direction")
         direction: DirectionKind | None = None
         if raw_direction in ("incoming", "outgoing"):
@@ -187,37 +194,49 @@ class CrossingTracker:
     def __init__(self, lines: list[DirectionalLine]) -> None:
         self._lines = lines
         self._last_point: dict[int, Point] = {}
+        self._last_nonzero_side: dict[tuple[int, str], int] = {}
         self._counted: set[tuple[int, str]] = set()
 
     def update(self, track_id: int, centroid: Point, timestamp_s: float) -> list[CrossingEvent]:
         """Update track position and return any new deduplicated crossing events."""
         prev = self._last_point.get(track_id)
         self._last_point[track_id] = centroid
-        if prev is None or not self._lines:
+        if not self._lines:
+            return []
+
+        if prev is None:
+            for line in self._lines:
+                side = signed_side(centroid, line.p1, line.p2)
+                if side != 0:
+                    self._last_nonzero_side[(track_id, line.line_id)] = side
             return []
 
         events: list[CrossingEvent] = []
         for line in self._lines:
             key = (track_id, line.line_id)
-            if key in self._counted:
-                continue
-            if not segments_intersect(prev, centroid, line.p1, line.p2):
-                continue
+            curr_side = signed_side(centroid, line.p1, line.p2)
+            prev_nz = self._last_nonzero_side.get(key)
 
-            if line.expected_side_sign is not None:
-                prev_side = signed_side(prev, line.p1, line.p2)
-                curr_side = signed_side(centroid, line.p1, line.p2)
-                if curr_side != line.expected_side_sign or prev_side == line.expected_side_sign:
-                    continue
+            if key not in self._counted and segments_intersect(prev, centroid, line.p1, line.p2):
+                # Require a prior non-zero side opposite to curr_side so tracks originating
+                # directly on the line or stepping onto and back off it do not count.
+                if (
+                    prev_nz is not None
+                    and curr_side != 0
+                    and curr_side != prev_nz
+                    and (line.expected_side_sign is None or curr_side == line.expected_side_sign)
+                ):
+                    self._counted.add(key)
+                    events.append(
+                        CrossingEvent(
+                            timestamp_s=timestamp_s,
+                            track_id=track_id,
+                            line_id=line.line_id,
+                            direction=line.direction,
+                            edge_id=line.edge_id,
+                        )
+                    )
 
-            self._counted.add(key)
-            events.append(
-                CrossingEvent(
-                    timestamp_s=timestamp_s,
-                    track_id=track_id,
-                    line_id=line.line_id,
-                    direction=line.direction,
-                    edge_id=line.edge_id,
-                )
-            )
+            if curr_side != 0:
+                self._last_nonzero_side[key] = curr_side
         return events
