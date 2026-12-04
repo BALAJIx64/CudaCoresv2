@@ -16,10 +16,12 @@ from backend.core.perception_adapter import load_perceptions
 
 
 class RunManager:
-    def __init__(self, simulator_factory=MockSimulator, tick_interval=1.0, policy=DEFAULT_POLICY):
+    def __init__(self, simulator_factory=MockSimulator, tick_interval=1.0, policy=DEFAULT_POLICY,
+                 scenario_provider=scenarios):
         self.simulator_factory = simulator_factory
         self.tick_interval = tick_interval
         self.policy = policy
+        self.scenario_provider = scenario_provider
         self.requests = queue.Queue()
         self.runs = {}
         self.active = None
@@ -81,7 +83,7 @@ class RunManager:
         return self.runs[run_id]
 
     def _scenarios(self):
-        return scenarios()
+        return self.scenario_provider()
 
     def _perception(self):
         return load_perceptions()
@@ -90,7 +92,7 @@ class RunManager:
         request = RunRequest.model_validate(request)
         if self.active:
             raise ValueError("Another simulation is active")
-        config = next((item for item in scenarios() if item["scenario_id"] == request.scenario_id), None)
+        config = next((item for item in self.scenario_provider() if item["scenario_id"] == request.scenario_id), None)
         if config is None:
             raise KeyError("Scenario not found")
         config.update(mode=request.mode, seed=request.seed)

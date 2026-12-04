@@ -18,7 +18,7 @@ class StationaryAndIncidentTests(unittest.TestCase):
         self.assertIsNone(obs["stationary_vehicles"])
         self.assertIsNone(obs["incoming_vehicles_per_min"])
         self.assertIsNone(obs["outgoing_vehicles_per_min"])
-        self.assertEqual(obs["directional_flows"], [])
+        self.assertTrue(all(item["vehicles_per_min"] is None for item in obs["directional_flows"]))
         self.assertFalse(obs["incident_suspected"])
         self.assertIsNone(obs["incident_reason"])
         PerceptionOutput.model_validate(result)

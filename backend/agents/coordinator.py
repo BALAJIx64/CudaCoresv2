@@ -105,18 +105,20 @@ def decide(state: dict, policy=DEFAULT_POLICY) -> dict:
         assessment, reason = assess_phase(state, option, policy)
         if assessment is None:
             continue
-        minimum = max(option.min_green_s, round(option.max_green_s * policy.min_green_fraction))
+        minimum = max(option.min_green_s, round(option.current_green_s * policy.min_green_fraction))
         reduction = max(1, int(option.current_green_s * policy.max_reduction_fraction))
         duration = max(minimum, option.current_green_s - reduction)
         if duration >= option.current_green_s:
             continue
         affected = assessment['affected']
+        affected_junctions = {EDGE_ENDPOINTS[edge][1] for edge in affected}
+        downstream = [item.edge_id for item in active if item.junction_id in affected_junctions]
         target_pressure = max(
             max(edges[e].queue_length, edges[e].vehicle_count,
                 forecast(edges[e].queue_length, edges[e].incoming_flow_per_min,
                          edges[e].outgoing_flow_per_min, policy.horizon_s))
             / edges[e].storage_capacity_vehicles
-            for e in affected
+            for e in affected + downstream
         )
         score = target_pressure - assessment['risk']
         if score < 0:

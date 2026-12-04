@@ -10,20 +10,25 @@ from backend.contracts import DecisionApproval, HealthResponse, RunRequest
 from backend.core.manager import RunManager
 from backend.core.perception_adapter import annotated_video_path, configured_path
 from backend.core.test_controller import DeterministicTestController
+from backend.core.sumo_adapter import SumoAdapter, sumo_scenarios
 
 
 @asynccontextmanager
 async def lifespan(app):
-    mode = os.environ.get("TRAFFICGRID_SIMULATOR", "mock")
-    if mode not in ("mock", "test"):
-        raise RuntimeError("TRAFFICGRID_SIMULATOR must be mock or test")
-    factory = (lambda: DeterministicTestController(start_s=5, end_s=90)) if mode == "test" else None
-    app.state.manager = RunManager(simulator_factory=factory) if factory else RunManager()
+    mode = os.environ.get("TRAFFICGRID_SIMULATOR", "sumo")
+    if mode == "sumo":
+        app.state.manager = RunManager(simulator_factory=SumoAdapter, scenario_provider=sumo_scenarios)
+    elif mode == "test":
+        app.state.manager = RunManager(simulator_factory=lambda: DeterministicTestController(start_s=5, end_s=90))
+    elif mode == "mock":
+        app.state.manager = RunManager()
+    else:
+        raise RuntimeError("TRAFFICGRID_SIMULATOR must be sumo, mock or test")
     yield
     await asyncio.to_thread(app.state.manager.call, 'shutdown')
 
 
-app = FastAPI(title='TrafficGrid AI', lifespan=lifespan)
+app = FastAPI(title='Brain', lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'],
@@ -39,6 +44,8 @@ async def invoke(action, *args):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(status_code=503, detail=f"Simulator unavailable: {exc}") from exc
 
 
 @app.get('/api/health')

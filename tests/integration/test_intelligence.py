@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
@@ -124,6 +125,7 @@ class IntelligenceTests(unittest.TestCase):
         finally:
             manager.call("shutdown")
 
+    @patch.dict("os.environ", {"TRAFFICGRID_SIMULATOR": "mock"})
     def test_api_lifecycle_and_websocket(self):
         with TestClient(app) as client:
             self.assertEqual(client.get("/api/health").json(), {"status": "ok"})

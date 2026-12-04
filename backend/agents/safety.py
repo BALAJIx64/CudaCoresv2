@@ -35,7 +35,7 @@ def validate_command(command: dict, state: dict, proposed_at: int, last_command_
         assessment, reason = assess_phase(state, option, policy)
         if assessment is None:
             return False, reason
-        minimum = max(option.min_green_s, round(option.max_green_s * policy.min_green_fraction))
+        minimum = max(option.min_green_s, round(option.current_green_s * policy.min_green_fraction))
         max_drop = max(1, int(option.current_green_s * policy.max_reduction_fraction))
         if command.duration_s < minimum or not 0 < option.current_green_s - command.duration_s <= max_drop:
             return False, "Requested reduction exceeds starvation or step limits"

@@ -9,11 +9,13 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-The default simulator adapter uses the shared mock fixtures. It does not run SUMO or execute
-commands. Mock events and perception warnings identify illustrative data, while
-run metrics are null. The mock scenario has only the sample demand and is not a
-network performance experiment. A completed mock run cannot be compared as a
-measured baseline or AI result.
+The default simulator is Member 2's SUMO controller. Install SUMO and the
+matching TraCI libraries as described in `backend/simulation/README.md`.
+The SUMO and netconvert programs must be allowed to run by the operating
+system. The official Python package can provide a local `SUMO_HOME`.
+Set `TRAFFICGRID_SIMULATOR=mock` to select the fixture controller explicitly.
+Mock events and perception warnings identify illustrative data, while run metrics
+are null. A completed mock run cannot be compared as a measured result.
 
 To process prerecorded traffic footage offline with the Member 1 pipeline, install
 its dependencies and the ByteTrack assignment package in the virtual environment:
@@ -65,7 +67,8 @@ $env:TRAFFICGRID_SIMULATOR = "test"
 This controller generates synthetic queue and phase data and provides explicit
 command execution feedback. It is not SUMO and its values are not traffic
 measurements. Run events identify it as mock data and metrics remain null.
-Unset the variable to use the fixture-backed mock controller.
+Set the variable to `mock` to use the fixture-backed mock controller, or unset
+it to use SUMO.
 
 The rule-based policy uses the shared topology to identify upstream phases at
 all four junctions. It ranks candidate phases using downstream pressure and
@@ -76,4 +79,6 @@ are configured with `backend.agents.coordinator.Policy`. Higher-risk proposals
 require approval and are revalidated at submission. Simulator acceptance is
 distinct from execution, and only explicit command-ID feedback can mark a
 decision applied. A real SUMO controller must supply that feedback separately
-if application tracking is required.
+if application tracking is required. The SUMO adapter observes a transition to
+the active phase with the requested applied duration before reporting that a
+scheduled command was applied. It rejects another pending command for that phase.
