@@ -122,7 +122,7 @@ def _derive_incident_label(
     return "normal"
 
 
-def run_single_scenario(spec: ScenarioSpec, out_dir: Path, sample_interval_s: float = 2.0) -> Path:
+def run_single_scenario(spec: ScenarioSpec, out_dir: Path, sample_interval_s: float = 2.0, incident_only: bool = False) -> Path:
     """Execute one isolated SUMO run and write aligned feature-target Parquet rows."""
     runs_dir = out_dir / "runs"
     runs_dir.mkdir(parents=True, exist_ok=True)
@@ -212,6 +212,12 @@ def run_single_scenario(spec: ScenarioSpec, out_dir: Path, sample_interval_s: fl
                     occ_val = f["occupancy_ratio"]
                     spill = 1.0 if (not math.isnan(occ_val) and not math.isnan(f["queue_length_vehicles"]) and f["queue_length_vehicles"] > 0 and (occ_val >= 0.85 or (not math.isnan(ds_occ) and ds_occ >= 0.85))) else 0.0
                     obs_meta[rid] = {
+                        "event_ids": sorted(gt.incident_id for gt in active_gts
+                            if gt.incident_type in (IncidentType.BREAKDOWN, IncidentType.ACCIDENT,
+                                                    IncidentType.LANE_OBSTRUCTION, IncidentType.ROAD_BLOCKAGE)
+                            and rid in gt.affected_road_ids or
+                            gt.incident_type == IncidentType.SIGNAL_FAILURE
+                            and road_def.to_junction_id in gt.affected_junction_ids),
                         "queue": f["queue_length_vehicles"],
                         "travel_time": float(rd.cost) if (rd and rd.cost is not None) else np.nan,
                         "pressure": f["congestion_pressure"],
@@ -238,6 +244,18 @@ def run_single_scenario(spec: ScenarioSpec, out_dir: Path, sample_interval_s: fl
     times = [f[0] for f in frames]
     for i, (t0, feats_map, meta_map) in enumerate(frames):
         if t0 < 10.0:
+            continue
+        if incident_only:
+            for rid, feat in feats_map.items():
+                if feat["observation_valid"] < 0.5 and feat["road_open_flag"] != 0:
+                    continue
+                rows.append({
+                    "run_id": spec.scenario_id, "scenario_type": spec.scenario_type,
+                    "seed": spec.seed, "mode": spec.mode.value, "road_id": rid,
+                    "simulation_time_s": t0, **feat,
+                    "incident_label": meta_map[rid]["incident_label"],
+                    "event_ids": json.dumps(meta_map[rid]["event_ids"]),
+                })
             continue
         idx_map: dict[float, int] = {}
         for h in horizons:

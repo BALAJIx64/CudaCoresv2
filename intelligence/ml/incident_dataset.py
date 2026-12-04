@@ -26,7 +26,7 @@ def generate(out_dir: Path, runs: int, workers: int, seed_offset: int):
         raise FileExistsError("Output run directory is not empty; select a new versioned directory")
     results, errors = [], []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        pending = {pool.submit(run_single_scenario, spec, out_dir): spec for spec in specs}
+        pending = {pool.submit(run_single_scenario, spec, out_dir, 2.0, True): spec for spec in specs}
         for future in as_completed(pending):
             spec = pending[future]
             try:
@@ -40,7 +40,9 @@ def generate(out_dir: Path, runs: int, workers: int, seed_offset: int):
             except Exception as exc:
                 errors.append({"run_id": spec.scenario_id, "error": str(exc)})
                 print(f"Failed {spec.scenario_id}: {exc}", flush=True)
-    manifest_path.write_text(json.dumps({"dataset_id": "incident_v2", "duration_s": 240,
+    manifest_path.write_text(json.dumps({"dataset_id": "incident_v3", "schema_version": "3.0.0",
+                                        "eligibility": "Current valid road reading or observed closure; no future targets required",
+                                        "duration_s": 240,
                                         "runs": sorted(results, key=lambda r: r["run_id"]),
                                         "failures": errors}, indent=2), encoding="utf-8")
     return results, errors

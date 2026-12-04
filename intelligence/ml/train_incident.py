@@ -18,6 +18,7 @@ from sklearn.pipeline import Pipeline
 from intelligence.ml.features import FEATURE_COLUMNS
 from intelligence.ml.registry import DEFAULT_ARTIFACTS_DIR, ModelRegistry
 from intelligence.ml.splits import split_by_run
+from intelligence.ml.incident_events import evaluate_episodes
 
 
 def _statistical_baseline_predict(df: pd.DataFrame) -> np.ndarray:
@@ -47,37 +48,17 @@ def _apply_hysteresis(df: pd.DataFrame, raw_pred: np.ndarray, confirm_k: int = 2
 
 def _event_level_metrics(df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray, sim_hours: float) -> dict[str, Any]:
     """Evaluate distinct incident episodes (run_id, road_id) rather than only per-row counts."""
-    work = df[["run_id", "road_id", "simulation_time_s"]].copy()
-    work["yt"] = y_true
-    work["yp"] = y_pred
-    true_events = 0
-    detected_events = 0
-    false_alarm_events = 0
-    latencies: list[float] = []
-
-    for (_, _), grp in work.groupby(["run_id", "road_id"], sort=False):
-        grp = grp.sort_values("simulation_time_s")
-        yt = grp["yt"].to_numpy()
-        yp = grp["yp"].to_numpy()
-        ts = grp["simulation_time_s"].to_numpy()
-        if yt.sum() > 0:
-            true_events += 1
-            t_onset = ts[np.argmax(yt == 1)]
-            if yp[yt == 1].sum() > 0:
-                detected_events += 1
-                t_det = ts[(yt == 1) & (yp == 1)][0]
-                latencies.append(max(0.0, float(t_det - t_onset)))
-        elif yp.sum() > 0:
-            false_alarm_events += 1
-
-    return {
-        "true_incident_events": true_events,
-        "detected_incident_events": detected_events,
-        "missed_incident_events": true_events - detected_events,
-        "event_recall": round(detected_events / max(1, true_events), 4),
-        "false_alarm_events_per_sim_hour": round(false_alarm_events / max(1e-3, sim_hours), 2),
-        "mean_detection_latency_s": round(float(np.mean(latencies)), 2) if latencies else None,
-    }
+    rows = df[["run_id", "road_id", "simulation_time_s"]].copy()
+    rows["truth"] = y_true.astype(bool)
+    rows["alert"] = y_pred.astype(bool)
+    result = evaluate_episodes(rows.to_dict("records"))
+    result["false_alarm_events_per_sim_hour"] = result["false_alert_episodes"] / sim_hours if sim_hours > 0 else None
+    result["true_incident_events"] = result["true_events"]
+    result["detected_incident_events"] = result["detected_events"]
+    result["missed_incident_events"] = result["missed_events"]
+    result["event_recall"] = result["recall"]
+    result["mean_detection_latency_s"] = float(np.mean(result["latencies_s"])) if result["latencies_s"] else None
+    return result
 
 
 def train_and_evaluate_incident(

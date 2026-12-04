@@ -23,6 +23,14 @@ Brain is a SUMO-based traffic management simulation with eight specialized agent
 
 ## Phase 10A.2 pilot
 
+## Phase 10A.2 continuation
+
+- The version 3 incident-only dataset path retains current valid readings and explicitly observed closures without requiring future forecast targets. It includes the final 60 seconds. The existing forecast path retains its original eligibility rules. Ground-truth incident IDs are stored only in offline dataset metadata, outside FEATURE_COLUMNS.
+- Corrected 12-run SUMO pilot at data/ml/incident_v3_pilot contains 70,992 rows, including 66 closure rows, 204 abnormal slowdown rows and 303 ordinary-congestion rows. The dedicated road-blockage run contained 33 known-closed samples and 53 later normal samples on the same road. Individual scenario files and manifest include checksums.
+- Episode matching now feeds the training report and counts separate sampled road episodes and false alerts on incident-affected roads. It does not yet match distinct overlapping ground-truth IDs or report recovery. Its metrics therefore must not be presented as independent incident-event metrics.
+- The multi-disruption template combines a road blockage and a demand surge, giving only one labeled incident event. It does not validate distinct simultaneous incident episodes. Before scaling, add scenarios with distinct and repeated actual incidents and validate identity-aware matching, unknown observations and recovery semantics.
+- No new classifier has been trained or promoted. Training currently filters inference scores on observation_valid, so closed-road model output also requires review. Capture command IDs and telemetry around failed SUMO reroutes before attributing their root cause.
+
 - Starting checkpoint c13e053. A separate 12-run, 240-second actual SUMO pilot is in data/ml/incident_v2_pilot, with per-run SHA-256 hashes and scenario specifications in its manifest. It contains 52,506 retained rows: 52,108 normal, 204 abnormal slowdown, and 194 ordinary congestion. The original 48 run files remain untouched.
 - The existing generator filters observations lacking valid road readings and requires complete 10/30/60-second future targets. Consequently road-blockage and multi-disruption pilot runs contain no road-closure labels and their last 60 seconds are omitted. This dataset cannot support complete closure/recovery evaluation. Preserve the pilot as diagnostic evidence.
 - The old event evaluator counts at most one event per road and run, and omits false alert episodes on roads with a true event. intelligence/ml/incident_events.py supplies a separately tested episode overlap matcher, but the training pipeline has not yet been migrated to it. Ground-truth incident IDs and actual activation/clearance times need to be retained offline for independent event evaluation.

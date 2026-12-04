@@ -32,7 +32,7 @@ def evaluate_episodes(rows, max_gap_s=3.0):
         matched_alerts = set()
         for onset, end, _ in truth:
             match = next((i for i, (start, finish, _) in enumerate(alerts)
-                          if i not in matched_alerts and start <= end and finish >= onset), None)
+                          if i not in matched_alerts and onset <= start <= end), None)
             if match is not None:
                 matched_alerts.add(match)
                 detected += 1
