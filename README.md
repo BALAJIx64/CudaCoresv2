@@ -61,7 +61,8 @@ BRAIN addresses this with a **simulation-first architecture** built around:
 | **Real-Time Telemetry & WebSockets** | **Implemented & Browser-Verified** | FastAPI REST API + coalesced `/ws/v1/telemetry` and replayable `/ws/v1/events` WebSockets backed by SQLite persistence (`data/brain.sqlite3`). |
 | **Intelligence Monitoring & Decision Tracking (`/agents`)** | **Implemented & Browser-Verified (Mock)** | Displays agent connectivity topology, per-agent inspection, explainable `DecisionRecord` history, and filterable inter-agent message timelines. |
 | **Performance Analytics (`/analytics`)** | **Implemented & Browser-Verified** | Displays current/historical run KPIs, queue/speed trend charts, telemetry samples, and matched-seed `MANUAL` vs. `AI_INJECTOR` baseline comparisons. |
-| **Role-Based 8-Agent Architecture & Predictive ML** | **Planned (Next Phase)** | Finalized architectural blueprint replacing the current 8 junction-bound agents with 8 network-wide specialized agents and trained ML forecasting/incident models. |
+| **Specialized 8-Agent Role Architecture** | **Implemented & Live-Verified** | Eight network-wide specialized agents (`Perception`, `Incident`, `Prediction`, `Signal`, `Routing`, `Emergency`, `Safety`, `Coordinator`) decoupled from junction count, with `/api/v1/ml/records` feature export. |
+| **Trained Predictive ML Models** | **Planned (Next Phase)** | Statistical linear + conservation baselines and `PredictorProtocol` are active; trained ML regressors/classifiers are planned for the next phase. |
 
 ---
 
@@ -97,8 +98,8 @@ flowchart LR
 
 ### Current vs. Target Intelligence Architecture
 
-- **Current Implemented Architecture:** `Coordinator` ([control.py](intelligence/coordinator/control.py)) instantiates **8 `JunctionAgent` instances** ([junction.py](intelligence/agents/junction.py))—one per managed junction (`len(junctions) == 8`). Each agent observes local approaches, runs `Approach` forecasting, exchanges `capacity_request` / `capacity_response` messages with graph neighbors, and proposes signal or reroute interventions.
-- **Finalized Upcoming Architecture:** Replaces junction-coupled agents with **8 network-wide specialized role-based agents**, decoupling agent count from the number of junctions.
+- **Current Implemented Architecture:** `CoordinatorAgent` ([coordinator.py](intelligence/agents/coordinator.py), exported as `Coordinator` in [control.py](intelligence/coordinator/control.py)) orchestrates **8 specialized, network-wide agents** ([intelligence/agents/](intelligence/agents/__init__.py))—`PerceptionAgent`, `IncidentAgent`, `PredictionAgent`, `SignalAgent`, `RoutingAgent`, `EmergencyAgent`, `SafetyAgent`, and `CoordinatorAgent`—completely decoupled from the number of junctions (tested across 2, 4, 6, 8, and the 22-junction `urban_district_v2` network).
+- **Upcoming ML Phase:** Builds on `WorldModel.export_ml_records()` and `PredictorProtocol` to train and benchmark supervised ML models against the current statistical linear + conservation baselines.
 
 ---
 

@@ -11,23 +11,69 @@ import type {
 } from "../types/contracts";
 import "./console.css";
 
-export interface Approach {
-  forecast: { queue_vehicles: number; horizon_s: number; predicted_storage_ratio: number; samples: number } | null;
-  hypothesis: { kind: string; detected_at_s: number; evidence_score: number } | null;
-  lifecycle_stage?: "normal" | "emerging_abnormality" | "persistent_disruption" | "active_intervention" | "recovery";
-  queue_mae_vehicles: number | null;
-  recoveries: { road_id: string; detected_at_s: number; recovered_at_s: number }[];
-}
-
 export interface Agent {
   agent_id: string;
-  junction_id: string;
-  neighbors: string[];
+  role: string;
+  responsibility: string;
+  status: string;
+  last_run_s: number | null;
+  last_latency_ms: number | null;
+  last_error: string | null;
   observation: AgentObservation | null;
-  approaches: Record<string, Approach>;
+  network_entities: string[];
+  recent_inputs: Record<string, unknown>;
+  recent_outputs: Record<string, unknown>;
   received?: string[];
   sent?: string[];
   feedback?: { decision_id: string; status: string }[];
+}
+
+export interface JunctionObservation {
+  junction_id: string;
+  name: string;
+  is_managed: boolean;
+  junction_type: string;
+  incoming_road_ids: string[];
+  outgoing_road_ids: string[];
+  lane_ids: string[];
+  permitted_movements: string[];
+  vehicle_count: number;
+  arrival_count: number;
+  departure_count: number;
+  rolling_arrival_rate_veh_h: number | null;
+  rolling_departure_rate_veh_h: number | null;
+  queue_length_vehicles: number | null;
+  avg_speed_mps: number | null;
+  occupancy_ratio: number | null;
+  waiting_time_s: number | null;
+  active_phase_id: string | null;
+  phase_elapsed_s: number | null;
+  phase_remaining_s: number | null;
+  signal_state: string | null;
+  downstream_capacity_vehicles: number | null;
+  emergency_vehicles_present: string[];
+  simulation_time_s: number;
+  valid: boolean;
+}
+
+export interface ObservedIncident {
+  road_id: string;
+  lifecycle_stage: string;
+  hypothesis: {
+    kind: string;
+    detected_at_s: number;
+    severity_ratio: number;
+    evidence_score: number;
+    uncertainty?: number;
+  } | null;
+  recoveries: { road_id: string; detected_at_s: number; recovered_at_s: number }[];
+}
+
+export interface HorizonAccuracy {
+  mae_vehicles: number | null;
+  rmse_vehicles: number | null;
+  persistence_mae_vehicles: number | null;
+  samples: number;
 }
 
 export interface Decision {
@@ -95,6 +141,9 @@ export interface ConsoleData {
   samples: Metrics[];
   network?: NetworkSummary | null;
   matrices?: MatricesSummary | null;
+  junction_observations?: JunctionObservation[];
+  incidents_observed?: ObservedIncident[];
+  prediction_accuracy?: Record<string, HorizonAccuracy>;
 }
 
 const host =

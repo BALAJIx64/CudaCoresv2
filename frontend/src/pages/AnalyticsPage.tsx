@@ -227,28 +227,26 @@ export function AnalyticsPage() {
               </tr>
             </thead>
             <tbody>
-              {session.data?.agents.flatMap((a) =>
-                Object.entries(a.approaches).flatMap(([road, ap]) => [
-                  ...ap.recoveries.map((r) => (
-                    <tr key={road + r.detected_at_s}>
-                      <td>{road}</td>
-                      <td>resolved</td>
-                      <td>{format(r.detected_at_s)} s</td>
-                      <td>{format(r.recovered_at_s)} s</td>
-                    </tr>
-                  )),
-                  ...(ap.hypothesis
-                    ? [
-                        <tr key={road}>
-                          <td>{road}</td>
-                          <td>{(ap.lifecycle_stage ?? "persistent_disruption").replace(/_/g, " ")}</td>
-                          <td>{format(ap.hypothesis.detected_at_s)} s</td>
-                          <td>Active</td>
-                        </tr>,
-                      ]
-                    : []),
-                ])
-              )}
+              {(session.data?.incidents_observed ?? []).flatMap((inc) => [
+                ...inc.recoveries.map((r) => (
+                  <tr key={inc.road_id + r.detected_at_s}>
+                    <td>{inc.road_id}</td>
+                    <td>resolved</td>
+                    <td>{format(r.detected_at_s)} s</td>
+                    <td>{format(r.recovered_at_s)} s</td>
+                  </tr>
+                )),
+                ...(inc.hypothesis
+                  ? [
+                      <tr key={inc.road_id}>
+                        <td>{inc.road_id}</td>
+                        <td>{inc.lifecycle_stage.replace(/_/g, " ")}</td>
+                        <td>{format(inc.hypothesis.detected_at_s)} s</td>
+                        <td>Active</td>
+                      </tr>,
+                    ]
+                  : []),
+              ])}
             </tbody>
           </table>
         </article>
