@@ -1,7 +1,11 @@
-import { memo, useEffect, useMemo, useRef } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { NetworkDefinition } from "../types/contracts";
-import { createBuildingGeometries, type BuildingArchetype } from "./lowPolyModels";
+import {
+  GLB_BUILDING_IDS,
+  loadAllBuildingGlbs,
+  type GlbBuildingId,
+} from "./glbPackLoader";
 
 export type GraphicsQuality = "low" | "medium" | "high";
 
@@ -65,36 +69,34 @@ function mulberry32(seed: number) {
 interface PlacedBuilding {
   x: number;
   z: number;
-  sx: number;
-  sy: number;
-  sz: number;
+  scale: number;
+  plotSize: number;
   rotY: number;
   color: string;
 }
 
-const ARCHETYPES: BuildingArchetype[] = [
-  "house",
-  "townhouse",
-  "apartment",
-  "shop",
-  "mall",
-  "office",
-  "factory",
-];
+const ARCHETYPES: GlbBuildingId[] = GLB_BUILDING_IDS;
 
 export const CityEnvironment = memo(function CityEnvironment({ network, quality }: CityEnvironmentProps) {
   const shadows = quality !== "low";
   const shadowSize = quality === "high" ? 2048 : 1024;
   const vegRatio = quality === "low" ? 0.45 : quality === "medium" ? 0.75 : 1.0;
 
-  const meshRefs = useRef<Record<BuildingArchetype, THREE.InstancedMesh | null>>({
-    house: null,
-    townhouse: null,
-    apartment: null,
-    shop: null,
-    mall: null,
-    office: null,
-    factory: null,
+  const meshRefs = useRef<Record<GlbBuildingId, THREE.InstancedMesh | null>>({
+    house_small_01: null,
+    house_small_02: null,
+    house_small_03: null,
+    medium_01: null,
+    medium_02: null,
+    medium_03: null,
+    medium_04: null,
+    large_01: null,
+    large_02: null,
+    large_03: null,
+    large_04: null,
+    large_05: null,
+    skyscraper_01: null,
+    skyscraper_02: null,
   });
   const plotsRef = useRef<THREE.InstancedMesh>(null);
   const trunksRef = useRef<THREE.InstancedMesh>(null);
@@ -104,7 +106,21 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
   const lampsRef = useRef<THREE.InstancedMesh>(null);
 
   const grassTex = useMemo(() => createGrassTexture(), []);
-  const buildingGeos = useMemo(() => createBuildingGeometries(), []);
+  const [glbBuildings, setGlbBuildings] = useState<Record<GlbBuildingId, THREE.BufferGeometry> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadAllBuildingGlbs()
+      .then((geos) => {
+        if (active) setGlbBuildings(geos);
+      })
+      .catch(() => {
+        // Ignore load errors
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const { byArchetype, trees, pines, rocks, lamps } = useMemo(() => {
     const rng = mulberry32(2026);
@@ -132,116 +148,91 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
       return true;
     };
 
-    const grouped: Record<BuildingArchetype, PlacedBuilding[]> = {
-      house: [],
-      townhouse: [],
-      apartment: [],
-      shop: [],
-      mall: [],
-      office: [],
-      factory: [],
+    const grouped: Record<GlbBuildingId, PlacedBuilding[]> = {
+      house_small_01: [],
+      house_small_02: [],
+      house_small_03: [],
+      medium_01: [],
+      medium_02: [],
+      medium_03: [],
+      medium_04: [],
+      large_01: [],
+      large_02: [],
+      large_03: [],
+      large_04: [],
+      large_05: [],
+      skyscraper_01: [],
+      skyscraper_02: [],
     };
 
-    for (let gx = -640; gx <= 640; gx += 52) {
-      for (let gy = -640; gy <= 640; gy += 52) {
-        const x = gx + (rng() - 0.5) * 14;
-        const y = gy + (rng() - 0.5) * 14;
-        if (!isClearOfRoads(x, y, 27)) continue;
-        if (rng() < 0.16) continue;
+    const pick = <T,>(arr: T[]): T => arr[Math.floor(rng() * arr.length)];
+    const SMALL_IDS: GlbBuildingId[] = ["house_small_01", "house_small_02", "house_small_03"];
+    const MED_IDS: GlbBuildingId[] = ["medium_01", "medium_02", "medium_03", "medium_04"];
+    const LARGE_IDS: GlbBuildingId[] = ["large_01", "large_02", "large_03", "large_04", "large_05"];
+    const SKY_IDS: GlbBuildingId[] = ["skyscraper_01", "skyscraper_02"];
+    const IND_IDS: GlbBuildingId[] = ["large_01", "large_04", "large_05", "medium_02", "medium_03"];
+
+    // Dense 24m urban block grid (road layout untouched)
+    for (let gx = -650; gx <= 650; gx += 24) {
+      for (let gy = -650; gy <= 650; gy += 24) {
+        const x = gx + (rng() - 0.5) * 6;
+        const y = gy + (rng() - 0.5) * 6;
+        if (!isClearOfRoads(x, y, 14.5)) continue;
+        if (rng() < 0.05) continue;
 
         const rotY = Math.floor(rng() * 4) * (Math.PI / 2);
         const distCenter = Math.hypot(x, y);
 
         if (distCenter < 250) {
-          // Commercial Core: Office towers, Shopping complexes, Shops
+          // Downtown Commercial Core: Skyscrapers, Large Corporate/Hotel, Medium Commercial
           const r = rng();
-          if (r < 0.36) {
-            grouped.office.push({
-              x,
-              z: -y,
-              sx: 18 + rng() * 8,
-              sy: 16 + rng() * 14,
-              sz: 18 + rng() * 8,
-              rotY,
-              color: rng() > 0.5 ? "#7dd3fc" : "#a5f3fc",
-            });
-          } else if (r < 0.68) {
-            grouped.mall.push({
-              x,
-              z: -y,
-              sx: 24 + rng() * 10,
-              sy: 16 + rng() * 8,
-              sz: 22 + rng() * 8,
-              rotY,
-              color: rng() > 0.5 ? "#fde047" : "#fbcfe8",
-            });
-          } else {
-            grouped.shop.push({
-              x,
-              z: -y,
-              sx: 16 + rng() * 6,
-              sy: 14 + rng() * 6,
-              sz: 16 + rng() * 6,
-              rotY,
-              color: rng() > 0.5 ? "#fed7aa" : "#c4b5fd",
-            });
+          if (r < 0.22 && isClearOfRoads(x, y, 21.0)) {
+            const id = pick(SKY_IDS);
+            const scale = 0.85 + rng() * 0.28;
+            grouped[id].push({ x, z: -y, scale, plotSize: 23 * scale, rotY, color: "#ffffff" });
+          } else if (r < 0.68 && isClearOfRoads(x, y, 20.0)) {
+            const id = pick(LARGE_IDS);
+            const scale = 0.95 + rng() * 0.25;
+            grouped[id].push({ x, z: -y, scale, plotSize: 22 * scale, rotY, color: "#ffffff" });
+          } else if (isClearOfRoads(x, y, 17.0)) {
+            const id = pick(MED_IDS);
+            const scale = 1.05 + rng() * 0.25;
+            grouped[id].push({ x, z: -y, scale, plotSize: 18 * scale, rotY, color: "#ffffff" });
           }
         } else if (x > 160 && y < -140) {
-          // SE Industrial District: Warehouses & Factories
-          grouped.factory.push({
-            x,
-            z: -y,
-            sx: 26 + rng() * 12,
-            sy: 16 + rng() * 8,
-            sz: 20 + rng() * 10,
-            rotY,
-            color: rng() > 0.5 ? "#cbd5e1" : "#fed7aa",
-          });
-        } else if (x > 150 && Math.abs(y) <= 180) {
-          // East Market Commercial District
-          const arch = rng() < 0.5 ? "shop" : "apartment";
-          grouped[arch].push({
-            x,
-            z: -y,
-            sx: 17 + rng() * 7,
-            sy: 14 + rng() * 8,
-            sz: 16 + rng() * 6,
-            rotY,
-            color: rng() > 0.5 ? "#bae6fd" : "#fde68a",
-          });
-        } else {
-          // Residential & Civic Districts (NW, SW, North)
+          // SE Industrial & Logistics District
+          if (isClearOfRoads(x, y, 19.0)) {
+            const id = pick(IND_IDS);
+            const scale = 1.0 + rng() * 0.25;
+            grouped[id].push({ x, z: -y, scale, plotSize: 21 * scale, rotY, color: "#ffffff" });
+          }
+        } else if (distCenter < 420 || (x > 140 && Math.abs(y) <= 220)) {
+          // Mid-Rise Commercial & Urban Apartments
           const r = rng();
-          if (r < 0.45) {
-            grouped.house.push({
-              x,
-              z: -y,
-              sx: 13 + rng() * 5,
-              sy: 10 + rng() * 3,
-              sz: 13 + rng() * 5,
-              rotY,
-              color: rng() < 0.33 ? "#fef3c7" : rng() < 0.66 ? "#fecdd3" : "#bbf7d0",
-            });
-          } else if (r < 0.75) {
-            grouped.townhouse.push({
-              x,
-              z: -y,
-              sx: 16 + rng() * 6,
-              sy: 12 + rng() * 4,
-              sz: 14 + rng() * 4,
-              rotY,
-              color: rng() > 0.5 ? "#fde68a" : "#e2e8f0",
-            });
+          if (r < 0.24 && isClearOfRoads(x, y, 20.0)) {
+            const id = pick(LARGE_IDS);
+            const scale = 0.95 + rng() * 0.22;
+            grouped[id].push({ x, z: -y, scale, plotSize: 21 * scale, rotY, color: "#ffffff" });
+          } else if (r < 0.82 && isClearOfRoads(x, y, 17.0)) {
+            const id = pick(MED_IDS);
+            const scale = 1.0 + rng() * 0.25;
+            grouped[id].push({ x, z: -y, scale, plotSize: 18 * scale, rotY, color: "#ffffff" });
           } else {
-            grouped.apartment.push({
-              x,
-              z: -y,
-              sx: 18 + rng() * 6,
-              sy: 14 + rng() * 7,
-              sz: 16 + rng() * 6,
-              rotY,
-              color: rng() > 0.5 ? "#e0f2fe" : "#fce7f3",
-            });
+            const id = pick(SMALL_IDS);
+            const scale = 1.2 + rng() * 0.3;
+            grouped[id].push({ x, z: -y, scale, plotSize: 14 * scale, rotY, color: "#ffffff" });
+          }
+        } else {
+          // Dense Residential Neighborhoods
+          const r = rng();
+          if (r < 0.26 && isClearOfRoads(x, y, 17.5)) {
+            const id = rng() < 0.5 ? "medium_04" : "medium_01";
+            const scale = 1.0 + rng() * 0.2;
+            grouped[id].push({ x, z: -y, scale, plotSize: 17 * scale, rotY, color: "#ffffff" });
+          } else {
+            const id = pick(SMALL_IDS);
+            const scale = 1.2 + rng() * 0.32;
+            grouped[id].push({ x, z: -y, scale, plotSize: 14 * scale, rotY, color: "#ffffff" });
           }
         }
       }
@@ -314,7 +305,7 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
         const b = list[i];
         dummy.position.set(b.x, 0.08, b.z);
         dummy.rotation.set(0, b.rotY, 0);
-        dummy.scale.set(b.sx, b.sy, b.sz);
+        dummy.scale.set(b.scale, b.scale, b.scale);
         dummy.updateMatrix();
         mesh.setMatrixAt(i, dummy.matrix);
         col.set(b.color);
@@ -331,13 +322,13 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
         const b = allFlatBuildings[i];
         dummy.position.set(b.x, 0.05, b.z);
         dummy.rotation.set(0, b.rotY, 0);
-        dummy.scale.set(b.sx * 1.28, 0.1, b.sz * 1.28);
+        dummy.scale.set(b.plotSize, 0.1, b.plotSize);
         dummy.updateMatrix();
         plots.setMatrixAt(i, dummy.matrix);
       }
       plots.instanceMatrix.needsUpdate = true;
     }
-  }, [byArchetype, allFlatBuildings]);
+  }, [byArchetype, allFlatBuildings, glbBuildings]);
 
   const activeTreeCount = Math.floor(trees.length * vegRatio);
   const activePineCount = Math.floor(pines.length * vegRatio);
@@ -598,24 +589,25 @@ export const CityEnvironment = memo(function CityEnvironment({ network, quality 
         <meshStandardMaterial color="#94a3b8" roughness={0.92} />
       </instancedMesh>
 
-      {/* 7 Varied Stylized Low-Poly Building Archetypes (7 draw calls total!) */}
-      {ARCHETYPES.map((arch) => {
-        const count = Math.max(1, byArchetype[arch].length);
-        return (
-          <instancedMesh
-            key={arch}
-            ref={(el) => {
-              meshRefs.current[arch] = el;
-            }}
-            geometry={buildingGeos[arch]}
-            args={[buildingGeos[arch], undefined, count]}
-            castShadow={shadows}
-            receiveShadow
-          >
-            <meshStandardMaterial vertexColors roughness={0.62} metalness={0.08} />
-          </instancedMesh>
-        );
-      })}
+      {/* 14 GLB Building Archetypes from Urban City Asset Pack (14 draw calls total!) */}
+      {glbBuildings &&
+        ARCHETYPES.map((arch) => {
+          const count = Math.max(1, byArchetype[arch].length);
+          return (
+            <instancedMesh
+              key={arch}
+              ref={(el) => {
+                meshRefs.current[arch] = el;
+              }}
+              geometry={glbBuildings[arch]}
+              args={[glbBuildings[arch], undefined, count]}
+              castShadow={shadows}
+              receiveShadow
+            >
+              <meshStandardMaterial vertexColors roughness={0.62} metalness={0.08} />
+            </instancedMesh>
+          );
+        })}
 
       {/* Vegetation, Rocks & Streetlights */}
       <instancedMesh ref={trunksRef} args={[undefined, undefined, trees.length]} castShadow={shadows}>
