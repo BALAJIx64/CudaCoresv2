@@ -85,6 +85,7 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def missing(request: Request, exc: KeyError):
         return JSONResponse(status_code=404,content={"detail":str(exc)})
 
+    @app.exception_handler(OSError)
     @app.exception_handler(ConnectionError)
     @app.exception_handler(TimeoutError)
     async def unavailable(request: Request, exc: OSError):

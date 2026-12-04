@@ -76,6 +76,7 @@ class Runtime:
                     sequence=s.sequence if s else None,simulation_time_s=s.simulation_time_s if s else None,
                     mode=s.management_mode if s else None,mode_epoch=s.mode_epoch if s else None,
                     requested_mode=self.mode_transfer[1] if self.mode_transfer else None,
+                    lane_availability_configured=self.availability is not None,
                     engine=self.engine.get_capabilities())
 
     def consume(self, snapshot):

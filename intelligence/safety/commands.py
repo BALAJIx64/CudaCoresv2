@@ -24,4 +24,15 @@ def validate_envelope(command, snapshot, capabilities, pending):
         if vehicle.vehicle_class in ("police","ambulance") and command.authorization_status != Auth.HUMAN_APPROVED:
             return "Emergency itinerary requires human approval"
         return None
+    if command.command_type == "emergency_priority" and capabilities.supports_emergency_priority:
+        vehicle = next((v for v in snapshot.vehicles if v.vehicle_id == command.vehicle_id), None)
+        if vehicle is None or vehicle.state == "arrived":
+            return "Emergency vehicle is not active"
+        if vehicle.vehicle_class not in ("police", "ambulance"):
+            return "Emergency priority requires an emergency vehicle class"
+        if command.authorization_status != Auth.HUMAN_APPROVED:
+            return "Emergency priority requires human approval"
+        if not set(command.corridor_junction_ids) <= set(command.target_phase_ids):
+            return "Emergency corridor junctions lack target phases"
+        return None
     return "Unsupported command"

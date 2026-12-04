@@ -26,10 +26,12 @@ export interface Metrics {
 }
 interface ConsoleData {
   status: { engine: EngineCapabilities; state: string; mode: ManagementMode | null; run_id: string | null;
-    default_start: boolean; simulation_time_s: number | null; error: string | null };
+    default_start: boolean; simulation_time_s: number | null; error: string | null;
+    lane_availability_configured?: boolean };
   agents: Agent[]; messages: AgentMessage[]; decisions: Decision[]; metrics: Metrics | null; samples: Metrics[];
 }
 const host = (import.meta as ImportMeta & {env?: {VITE_API_BASE?: string}}).env?.VITE_API_BASE ?? `${location.protocol}//${location.hostname}:8000`;
+const wsHost = host.replace(/^http/, "ws");
 export async function read<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(host + "/api/v1/" + path, init);
   if (!response.ok) {
@@ -43,6 +45,7 @@ export function useConsole() {
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [wsState, setWsState] = useState<"connecting" | "live" | "reconnecting">("connecting");
   useEffect(() => {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
@@ -59,6 +62,47 @@ export function useConsole() {
     void refresh();
     return () => { controller.abort(); clearTimeout(timer); };
   }, []);
+  const activeRunId = data?.status.run_id ?? null;
+  useEffect(() => {
+    if (!activeRunId) return;
+    let disposed = false;
+    let cursor = 0;
+    let delay = 500;
+    let socket: WebSocket | null = null;
+    let retryTimer: ReturnType<typeof setTimeout>;
+    const connect = () => {
+      if (disposed) return;
+      setWsState(cursor > 0 ? "reconnecting" : "connecting");
+      socket = new WebSocket(`${wsHost}/ws/v1/events?run_id=${encodeURIComponent(activeRunId)}&after=${cursor}`);
+      socket.onopen = () => {
+        if (disposed) return;
+        delay = 500;
+        setWsState("live");
+      };
+      socket.onmessage = (event) => {
+        if (disposed) return;
+        try {
+          const parsed = JSON.parse(event.data) as { cursor?: number };
+          if (typeof parsed.cursor === "number") cursor = Math.max(cursor, parsed.cursor);
+        } catch {
+          /* ignore non-JSON frame */
+        }
+      };
+      socket.onclose = () => {
+        if (disposed) return;
+        setWsState("reconnecting");
+        retryTimer = setTimeout(connect, delay);
+        delay = Math.min(8000, delay * 2);
+      };
+      socket.onerror = () => { socket?.close(); };
+    };
+    connect();
+    return () => {
+      disposed = true;
+      clearTimeout(retryTimer);
+      socket?.close();
+    };
+  }, [activeRunId]);
   const act = useCallback(async (path: string, body?: unknown) => {
     setBusy(true); setActionError("");
     try {
@@ -66,7 +110,7 @@ export function useConsole() {
       setData(await read<ConsoleData>("console"));
     } catch (e) { setActionError(String(e)); } finally { setBusy(false); }
   }, []);
-  return {data, error: actionError || error, busy, act};
+  return {data, error: actionError || error, busy, act, wsState};
 }
 export function format(value: number | undefined | null, digits = 1) {
   return value == null ? "Unavailable" : value.toLocaleString(undefined, {maximumFractionDigits: digits});
@@ -75,7 +119,7 @@ export function RunHeader({title, session}: {title: string; session: ReturnType<
   const status = session.data?.status;
   return <header className="brain-head"><div><h1>{title}</h1><p>{status ?
     <>{status.engine.is_mock ? "Synthetic telemetry" : status.engine.engine_name} · {status.state}
-    {status.mode && ` · ${status.mode} · ${format(status.simulation_time_s)} s`}</> : "Connecting to Brain…"}</p></div>
+    {status.mode && ` · ${status.mode} · ${format(status.simulation_time_s)} s`} · stream {session.wsState}</> : "Connecting to Brain…"}</p></div>
     {status && <div className="brain-tools">{(status.state === "idle" || status.state === "stopped") && status.default_start &&
       <button disabled={session.busy} onClick={() => session.act("simulation/start")}>Start {status.engine.is_mock ? "synthetic run" : "run"}</button>}
       {["running","paused"].includes(status.state) && <>
