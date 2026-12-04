@@ -16,4 +16,11 @@ Read `README.md`, `CONTRIBUTING.md`, `docs/PROBLEM_STATEMENT.md`, and `docs/PROJ
 5. **No unsafe or unauthorized interventions:** Every proposed intervention must be validated against safety regulations, legal road movements, and operational constraints, distinguishing autonomous actions from those requiring human approval.
 6. **No architectural decisions without justification:** Do not introduce frameworks, engines, or dependencies without documented technical justification and team agreement.
 7. **Actual execution and validation required:** Verify implemented behaviour against actual running code and tests before claiming completion.
-8. **Git discipline:** Work on feature branches, never force-push or rewrite published history, and never commit secrets, virtual environments, or large generated artifacts.
+## Git & Branching Rules
+
+- `main` is the stable integration branch.
+- New development happens only on `feature/brain-intelligence` and `feature/brain-simulation`.
+- Historical branches (`archive/pre-pivot`, `feature/perception`, `feature/simulation`, `feature/frontend`, `feature/intelligence`) must not be used for new development.
+- Shared API contracts must be agreed upon before implementation, and cross-branch changes must be coordinated.
+- Integrate via reviewed pull requests, synchronize with `main` regularly, and never force-push or rewrite published history.
+- Never commit secrets, virtual environments, or large generated artifacts.
