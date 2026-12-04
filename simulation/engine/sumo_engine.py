@@ -1,0 +1,683 @@
+"""Authoritative Eclipse SUMO + TraCI implementation of SimulatorEngine."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+from uuid import uuid4
+
+from shared.constants import (
+    AuthorizationStatus,
+    CommandStatus,
+    ManagementMode,
+    VehicleClass,
+    VehicleLifecycleState,
+)
+from shared.contracts import (
+    CommandAcknowledgement,
+    EmergencyPriorityCommand,
+    IncidentGroundTruth,
+    IncidentRequest,
+    NetworkDefinition,
+    Point3D,
+    RerouteVehicleCommand,
+    RoadState,
+    SetSignalTimingCommand,
+    SignalPlan,
+    SimulatorCommand,
+    TrafficSnapshot,
+    VehicleState,
+)
+from simulation.control.signal_controller import SafeSignalController
+from simulation.incidents.incident_manager import IncidentManager
+from simulation.interface import EngineCapabilities, SimulationConfig
+from simulation.traffic.demand_generator import DemandGenerator, VTYPE_DEFINITIONS
+from simulation.world.district_builder import SUMO_VCLASS_MAP
+
+SUMO_HOME = os.environ.get("SUMO_HOME", r"C:\Program Files\SUMO")
+os.environ.setdefault("SUMO_HOME", SUMO_HOME)
+SUMO_EXE = str(Path(SUMO_HOME) / "bin" / "sumo.exe")
+NETCONVERT_EXE = str(Path(SUMO_HOME) / "bin" / "netconvert.exe")
+
+DEFAULT_DISTRICT_NET = Path("data/networks/urban_district_v2.net.xml")
+
+_SUMO_TO_VCLASS = {v: k for k, v in SUMO_VCLASS_MAP.items()}
+
+
+def _build_temp_net_from_def(network: NetworkDefinition, out_dir: Path) -> Path:
+    """Compile any NetworkDefinition into a SUMO .net.xml (LHT) for engine execution."""
+    nod_path = out_dir / "custom.nod.xml"
+    edg_path = out_dir / "custom.edg.xml"
+    net_path = out_dir / "custom.net.xml"
+
+    nod_lines = ["<nodes>"]
+    for j in network.junctions:
+        ntype = "traffic_light" if j.has_signal else "priority"
+        nod_lines.append(f'  <node id="{j.junction_id}" x="{j.position.x_m:.2f}" y="{j.position.y_m:.2f}" type="{ntype}"/>')
+    nod_lines.append("</nodes>")
+    nod_path.write_text("\n".join(nod_lines), encoding="utf-8")
+
+    edg_lines = ["<edges>"]
+    for r in network.roads:
+        allow = " ".join(SUMO_VCLASS_MAP[c] for c in r.lanes[0].allowed_classes)
+        shape_pts = r.lanes[0].geometry
+        shape_attr = ""
+        if len(shape_pts) >= 2:
+            shape_str = " ".join(f"{p.x_m:.2f},{p.y_m:.2f}" for p in shape_pts)
+            shape_attr = f' shape="{shape_str}"'
+        edg_lines.append(
+            f'  <edge id="{r.road_id}" from="{r.from_junction_id}" to="{r.to_junction_id}" '
+            f'numLanes="{r.lane_count}" speed="{r.speed_limit_mps:.2f}" allow="{allow}"{shape_attr}/>'
+        )
+    edg_lines.append("</edges>")
+    edg_path.write_text("\n".join(edg_lines), encoding="utf-8")
+
+    subprocess.run(
+        [
+            NETCONVERT_EXE,
+            "-n", str(nod_path),
+            "-e", str(edg_path),
+            "-o", str(net_path),
+            "--lefthand", "true",
+            "--no-turnarounds", "true",
+            "--tls.yellow.time", "3",
+            "--tls.allred.time", "1",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return net_path
+
+
+class SumoSimulatorEngine:
+    """Single-owner authoritative SUMO/TraCI simulator implementing SimulatorEngine."""
+
+    def __init__(self, target_active_vehicles: int = 180) -> None:
+        self._target_active_vehicles = target_active_vehicles
+        self._config: SimulationConfig | None = None
+        self._running = False
+        self._paused = False
+        self._sequence = 0
+        self._sim_time_s = 0.0
+        self._mode = ManagementMode.MANUAL
+        self._mode_epoch = 0
+
+        self._signals: SafeSignalController | None = None
+        self._demand: DemandGenerator | None = None
+        self._incidents: IncidentManager | None = None
+
+        self._commands: dict[str, CommandAcknowledgement] = {}
+        self._pending_commands: dict[str, SimulatorCommand] = {}
+        self._rerouted_vehicles: set[str] = set()
+        self._vehicle_destinations: dict[str, str] = {}
+        self._vehicle_classes: dict[str, VehicleClass] = {}
+        self._prev_speeds: dict[str, float] = {}
+        self._spawned_count = 0
+        self._completed_count = 0
+
+        self._tmp_dir: tempfile.TemporaryDirectory[str] | None = None
+        self._traci_label: str | None = None
+        self._traci = None
+        self._last_snapshot: TrafficSnapshot | None = None
+
+    def get_capabilities(self) -> EngineCapabilities:
+        return EngineCapabilities(
+            engine_name="eclipse-sumo-traci",
+            engine_version="1.29.0",
+            is_mock=False,
+            supports_vehicle_rerouting=True,
+            supports_signal_timing=True,
+            supports_emergency_priority=True,
+            supports_incidents=True,
+            supports_live_pause_resume=True,
+        )
+
+    def _require_config(self) -> SimulationConfig:
+        if self._config is None:
+            raise RuntimeError("SumoSimulatorEngine is not initialized")
+        return self._config
+
+    def _close_traci(self) -> None:
+        if self._traci is not None and self._traci_label is not None:
+            try:
+                self._traci.switch(self._traci_label)
+                self._traci.close()
+            except Exception:
+                pass
+        self._traci_label = None
+        if self._tmp_dir is not None:
+            try:
+                self._tmp_dir.cleanup()
+            except Exception:
+                pass
+            self._tmp_dir = None
+
+    def initialize(self, config: SimulationConfig) -> None:
+        self._close_traci()
+        self._config = config
+        self._mode = config.initial_mode
+        self._mode_epoch = 0
+        self.reset()
+
+    def start(self) -> None:
+        self._require_config()
+        self._running = True
+        self._paused = False
+
+    def pause(self) -> None:
+        self._require_config()
+        if not self._running:
+            raise RuntimeError("Simulator is not running")
+        self._paused = True
+
+    def resume(self) -> None:
+        self._require_config()
+        if not self._running:
+            raise RuntimeError("Simulator is not running")
+        self._paused = False
+
+    def stop(self) -> None:
+        self._running = False
+        self._paused = False
+        self._close_traci()
+
+    def reset(self) -> None:
+        cfg = self._require_config()
+        self._close_traci()
+
+        self._running = False
+        self._paused = False
+        self._sequence = 0
+        self._sim_time_s = 0.0
+        self._mode = cfg.initial_mode
+        self._mode_epoch = 0
+        self._commands.clear()
+        self._pending_commands.clear()
+        self._rerouted_vehicles.clear()
+        self._vehicle_destinations.clear()
+        self._vehicle_classes.clear()
+        self._prev_speeds.clear()
+        self._spawned_count = 0
+        self._completed_count = 0
+
+        self._signals = SafeSignalController(cfg.network, cfg.initial_signal_plan)
+        self._demand = DemandGenerator(cfg.network, seed=cfg.seed, target_active_vehicles=self._target_active_vehicles)
+        self._incidents = IncidentManager(cfg.network, self._signals, self._demand)
+
+        self._tmp_dir = tempfile.TemporaryDirectory(prefix="brain_sumo_")
+        tmp_path = Path(self._tmp_dir.name)
+        if cfg.network.network_id == "brain-urban-district-v2" and DEFAULT_DISTRICT_NET.exists():
+            net_path = DEFAULT_DISTRICT_NET.resolve()
+        else:
+            net_path = _build_temp_net_from_def(cfg.network, tmp_path)
+
+        rou_path = tmp_path / "initial.rou.xml"
+        rou_path.write_text(f"<routes>\n{VTYPE_DEFINITIONS}\n</routes>\n", encoding="utf-8")
+
+        cfg_path = tmp_path / "brain.sumocfg"
+        cfg_path.write_text(
+            f'<configuration>\n'
+            f'  <input><net-file value="{net_path}"/><route-files value="{rou_path}"/></input>\n'
+            f'  <time><begin value="0"/><step-length value="{cfg.step_duration_s}"/></time>\n'
+            f'  <processing><time-to-teleport value="-1"/></processing>\n'
+            f'</configuration>\n',
+            encoding="utf-8",
+        )
+
+        import traci
+
+        self._traci = traci
+        self._traci_label = f"brain_{cfg.run_id}_{uuid4().hex[:6]}"
+        traci.start(
+            [
+                SUMO_EXE,
+                "-c", str(cfg_path),
+                "--seed", str(cfg.seed),
+                "--no-step-log", "true",
+                "--no-warnings", "true",
+            ],
+            label=self._traci_label,
+        )
+        traci.switch(self._traci_label)
+        self._signals.bind_sumo_tls(traci)
+        self._last_snapshot = self._build_snapshot()
+
+    def _switch_traci(self):
+        if self._traci is None or self._traci_label is None:
+            raise RuntimeError("SUMO TraCI session is not active")
+        self._traci.switch(self._traci_label)
+        return self._traci
+
+    def get_network(self) -> NetworkDefinition:
+        return self._require_config().network
+
+    def get_snapshot(self) -> TrafficSnapshot:
+        self._require_config()
+        if self._last_snapshot is None:
+            self._last_snapshot = self._build_snapshot()
+        return self._last_snapshot
+
+    def set_management_mode(self, mode: ManagementMode) -> int:
+        self._require_config()
+        if mode != self._mode:
+            self._mode = mode
+            self._mode_epoch += 1
+            if mode == ManagementMode.MANUAL:
+                for cmd_id, cmd in list(self._pending_commands.items()):
+                    ack = self._commands.get(cmd_id)
+                    if ack and not ack.is_terminal:
+                        self._commands[cmd_id] = CommandAcknowledgement(
+                            command_id=cmd_id,
+                            run_id=cmd.run_id,
+                            status=CommandStatus.CANCELLED,
+                            reason="Cancelled on switch to MANUAL mode",
+                            timestamp_s=self._sim_time_s,
+                        )
+                self._pending_commands.clear()
+                if self._signals is not None:
+                    self._signals.restore_manual_plan()
+        return self._mode_epoch
+
+    def set_manual_signal_plan(self, plan: SignalPlan) -> None:
+        self._require_config()
+        if self._signals is None:
+            raise RuntimeError("Signal controller unavailable")
+        self._signals.set_manual_plan(plan)
+
+    def submit_command(self, command: SimulatorCommand) -> CommandAcknowledgement:
+        cfg = self._require_config()
+        if command.command_id in self._commands:
+            return CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason="Duplicate command_id",
+                timestamp_s=self._sim_time_s,
+            )
+
+        if command.run_id != cfg.run_id:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason="Mismatched run_id",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if self._mode != ManagementMode.AI_INJECTOR:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason="Simulator is in MANUAL mode",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if command.mode_epoch != self._mode_epoch:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason=f"Stale mode_epoch {command.mode_epoch} != {self._mode_epoch}",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if command.expires_at_s <= self._sim_time_s:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.EXPIRED,
+                reason="Command already expired at submission",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if self._sequence - command.expected_state_sequence > 15:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason=f"Stale expected_state_sequence {command.expected_state_sequence} vs {self._sequence}",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if command.authorization_status == AuthorizationStatus.HUMAN_REJECTED:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.REJECTED,
+                reason="Command rejected by human operator",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            return ack
+
+        if command.authorization_status == AuthorizationStatus.PENDING_APPROVAL:
+            ack = CommandAcknowledgement(
+                command_id=command.command_id,
+                run_id=command.run_id,
+                status=CommandStatus.ACCEPTED,
+                reason="Accepted pending human approval",
+                timestamp_s=self._sim_time_s,
+            )
+            self._commands[command.command_id] = ack
+            self._pending_commands[command.command_id] = command
+            return ack
+
+        # Validate domain legality before scheduling
+        if isinstance(command, RerouteVehicleCommand):
+            vclass = self._vehicle_classes.get(command.vehicle_id)
+            ok, msg = cfg.network.validate_route(command.new_route_road_ids, vclass)
+            if not ok:
+                ack = CommandAcknowledgement(
+                    command_id=command.command_id,
+                    run_id=command.run_id,
+                    status=CommandStatus.REJECTED,
+                    reason=msg,
+                    timestamp_s=self._sim_time_s,
+                )
+                self._commands[command.command_id] = ack
+                return ack
+
+        ack = CommandAcknowledgement(
+            command_id=command.command_id,
+            run_id=command.run_id,
+            status=CommandStatus.SCHEDULED,
+            reason="Validated and scheduled for next simulation step",
+            timestamp_s=self._sim_time_s,
+        )
+        self._commands[command.command_id] = ack
+        self._pending_commands[command.command_id] = command
+        return ack
+
+    def get_command_status(self, command_id: str) -> CommandAcknowledgement | None:
+        return self._commands.get(command_id)
+
+    def create_incident(self, request: IncidentRequest) -> IncidentGroundTruth:
+        self._require_config()
+        if self._incidents is None:
+            raise RuntimeError("Incident manager unavailable")
+        traci = self._switch_traci()
+        return self._incidents.create_incident(request, self._sim_time_s, traci)
+
+    def clear_incident(self, incident_id: str) -> IncidentGroundTruth:
+        self._require_config()
+        if self._incidents is None:
+            raise RuntimeError("Incident manager unavailable")
+        traci = self._switch_traci()
+        return self._incidents.clear_incident(incident_id, self._sim_time_s, traci)
+
+    def step(self) -> TrafficSnapshot:
+        cfg = self._require_config()
+        if not self._running:
+            raise RuntimeError("Simulator is not running")
+        if self._paused:
+            return self.get_snapshot()
+
+        traci = self._switch_traci()
+
+        # 1. Process scheduled commands
+        self._apply_pending_commands(traci)
+
+        # 2. Spawn continuous deterministic OD vehicles
+        active_ids = list(traci.vehicle.getIDList())
+        if self._demand is not None:
+            batch = self._demand.next_vehicle_batch(len(active_ids))
+            for vid, trip in batch:
+                route_id = f"rt_{vid}"
+                try:
+                    traci.route.add(route_id, list(trip.route_road_ids))
+                    traci.vehicle.add(
+                        vid,
+                        route_id,
+                        typeID=trip.vehicle_class.value,
+                        depart="now",
+                        departLane="best",
+                        departSpeed="max",
+                    )
+                    self._vehicle_destinations[vid] = trip.destination_road_id
+                    self._vehicle_classes[vid] = trip.vehicle_class
+                    self._spawned_count += 1
+                except Exception:
+                    continue
+
+        # 3. Step incidents and safe signal controller
+        if self._incidents is not None:
+            self._incidents.step(self._sim_time_s, traci)
+        if self._signals is not None:
+            self._signals.step(cfg.step_duration_s, traci)
+
+        # 4. Advance SUMO physics
+        traci.simulationStep()
+        self._sequence += 1
+        self._sim_time_s = float(traci.simulation.getTime())
+        self._completed_count += int(traci.simulation.getArrivedNumber())
+
+        self._last_snapshot = self._build_snapshot()
+        return self._last_snapshot
+
+    def _apply_pending_commands(self, traci) -> None:
+        if not self._pending_commands:
+            return
+        active_ids = set(traci.vehicle.getIDList())
+        for cmd_id, cmd in list(self._pending_commands.items()):
+            if cmd.expires_at_s <= self._sim_time_s:
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.EXPIRED,
+                    reason="Command expired before execution",
+                    timestamp_s=self._sim_time_s,
+                )
+                self._pending_commands.pop(cmd_id, None)
+                continue
+
+            if cmd.authorization_status == AuthorizationStatus.PENDING_APPROVAL:
+                continue
+
+            if isinstance(cmd, RerouteVehicleCommand):
+                if cmd.vehicle_id not in active_ids:
+                    self._commands[cmd_id] = CommandAcknowledgement(
+                        command_id=cmd_id,
+                        run_id=cmd.run_id,
+                        status=CommandStatus.FAILED,
+                        reason=f"Vehicle {cmd.vehicle_id} is not active",
+                        timestamp_s=self._sim_time_s,
+                    )
+                    self._pending_commands.pop(cmd_id, None)
+                    continue
+                try:
+                    cur_road = traci.vehicle.getRoadID(cmd.vehicle_id)
+                    new_route = list(cmd.new_route_road_ids)
+                    if cur_road and not cur_road.startswith(":") and new_route[0] != cur_road:
+                        new_route = [cur_road] + new_route
+                    traci.vehicle.setRoute(cmd.vehicle_id, new_route)
+                    self._vehicle_destinations[cmd.vehicle_id] = new_route[-1]
+                    self._rerouted_vehicles.add(cmd.vehicle_id)
+                    self._commands[cmd_id] = CommandAcknowledgement(
+                        command_id=cmd_id,
+                        run_id=cmd.run_id,
+                        status=CommandStatus.APPLIED,
+                        applied_state={"vehicle_id": cmd.vehicle_id, "route": new_route},
+                        reason="Vehicle route updated in SUMO",
+                        timestamp_s=self._sim_time_s,
+                    )
+                except Exception as exc:
+                    self._commands[cmd_id] = CommandAcknowledgement(
+                        command_id=cmd_id,
+                        run_id=cmd.run_id,
+                        status=CommandStatus.FAILED,
+                        reason=f"SUMO setRoute failed: {exc}",
+                        timestamp_s=self._sim_time_s,
+                    )
+                self._pending_commands.pop(cmd_id, None)
+
+            elif isinstance(cmd, SetSignalTimingCommand):
+                if self._signals is None:
+                    continue
+                ok, msg = self._signals.request_phase_timing(cmd.junction_id, cmd.phase_id, cmd.green_duration_s)
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.APPLIED if ok else CommandStatus.FAILED,
+                    applied_state=(
+                        {"junction_id": cmd.junction_id, "phase_id": cmd.phase_id, "green_duration_s": cmd.green_duration_s}
+                        if ok
+                        else None
+                    ),
+                    reason=msg,
+                    timestamp_s=self._sim_time_s,
+                )
+                self._pending_commands.pop(cmd_id, None)
+
+            elif isinstance(cmd, EmergencyPriorityCommand):
+                if self._signals is None:
+                    continue
+                results: dict[str, str] = {}
+                all_ok = True
+                for jid in cmd.corridor_junction_ids:
+                    pid = cmd.target_phase_ids.get(jid)
+                    if not pid:
+                        all_ok = False
+                        results[jid] = "missing target phase"
+                        continue
+                    ok, msg = self._signals.request_phase_timing(jid, pid, 25.0)
+                    if not ok:
+                        all_ok = False
+                    results[jid] = msg
+                self._commands[cmd_id] = CommandAcknowledgement(
+                    command_id=cmd_id,
+                    run_id=cmd.run_id,
+                    status=CommandStatus.APPLIED if all_ok else CommandStatus.FAILED,
+                    applied_state={"corridor": results} if all_ok else None,
+                    reason="Emergency corridor signal priority scheduled" if all_ok else f"Partial/failed: {results}",
+                    timestamp_s=self._sim_time_s,
+                )
+                self._pending_commands.pop(cmd_id, None)
+
+    def _build_snapshot(self) -> TrafficSnapshot:
+        cfg = self._require_config()
+        traci = self._switch_traci()
+        dt = max(cfg.step_duration_s, 1e-3)
+
+        stopped_incidents = self._incidents.get_stopped_vehicle_ids() if self._incidents else set()
+        blocked_roads = self._incidents.get_blocked_road_ids() if self._incidents else set()
+
+        vehicles: list[VehicleState] = []
+        road_veh_counts: dict[str, int] = {}
+
+        for vid in traci.vehicle.getIDList():
+            try:
+                x, y = traci.vehicle.getPosition(vid)
+                angle = float(traci.vehicle.getAngle(vid)) % 360.0
+                speed = max(0.0, float(traci.vehicle.getSpeed(vid)))
+                prev_spd = self._prev_speeds.get(vid, speed)
+                accel = (speed - prev_spd) / dt
+                self._prev_speeds[vid] = speed
+
+                route = list(traci.vehicle.getRoute(vid))
+                r_idx = max(0, int(traci.vehicle.getRouteIndex(vid)))
+                raw_road = traci.vehicle.getRoadID(vid)
+                raw_lane = traci.vehicle.getLaneID(vid)
+
+                if raw_road.startswith(":") or not raw_road:
+                    road_id = route[min(r_idx, len(route) - 1)] if route else cfg.network.entry_gateways[0]
+                    lane_id = f"{road_id}_0"
+                else:
+                    road_id = raw_road
+                    lane_id = raw_lane if raw_lane and not raw_lane.startswith(":") else f"{road_id}_0"
+
+                rem_route = route[r_idx:] if route else [road_id]
+                dest_road = self._vehicle_destinations.get(vid) or (route[-1] if route else road_id)
+                vtype_str = traci.vehicle.getTypeID(vid)
+                vclass = self._vehicle_classes.get(vid) or _SUMO_TO_VCLASS.get(vtype_str, VehicleClass.CAR)
+
+                if vid in stopped_incidents:
+                    vstate = VehicleLifecycleState.STOPPED_INCIDENT
+                elif speed < 0.25:
+                    vstate = VehicleLifecycleState.WAITING
+                elif accel < -0.5:
+                    vstate = VehicleLifecycleState.BRAKING
+                else:
+                    vstate = VehicleLifecycleState.MOVING
+
+                road_veh_counts[road_id] = road_veh_counts.get(road_id, 0) + 1
+                vehicles.append(
+                    VehicleState(
+                        vehicle_id=vid,
+                        vehicle_class=vclass,
+                        position=Point3D(x_m=round(x, 3), y_m=round(y, 3), z_m=0.0),
+                        heading_deg=round(angle, 2),
+                        speed_mps=round(speed, 3),
+                        acceleration_mps2=round(accel, 3),
+                        road_id=road_id,
+                        lane_id=lane_id,
+                        destination_road_id=dest_road,
+                        remaining_route=rem_route,
+                        state=vstate,
+                        simulation_time_s=round(self._sim_time_s, 3),
+                    )
+                )
+            except Exception:
+                continue
+
+        road_states: list[RoadState] = []
+        for r in cfg.network.roads:
+            try:
+                halt = int(traci.edge.getLastStepHaltingNumber(r.road_id))
+                occ = min(1.0, max(0.0, float(traci.edge.getLastStepOccupancy(r.road_id))))
+                avg_spd = max(0.0, float(traci.edge.getLastStepMeanSpeed(r.road_id)))
+                veh_n = int(traci.edge.getLastStepVehicleNumber(r.road_id))
+                flow = round((veh_n * avg_spd / max(r.length_m, 1.0)) * 3600.0, 2)
+                road_states.append(
+                    RoadState(
+                        road_id=r.road_id,
+                        queue_length_vehicles=halt,
+                        flow_veh_per_h=flow,
+                        occupancy_ratio=round(occ, 4),
+                        avg_speed_mps=round(avg_spd, 3),
+                        observable=r.road_id not in blocked_roads,
+                    )
+                )
+            except Exception:
+                road_states.append(RoadState(road_id=r.road_id, observable=r.road_id not in blocked_roads))
+
+        j_states, s_states = (
+            self._signals.get_states(traci) if self._signals is not None else ([], [])
+        )
+
+        return TrafficSnapshot(
+            run_id=cfg.run_id,
+            network_id=cfg.network.network_id,
+            sequence=self._sequence,
+            simulation_time_s=round(self._sim_time_s, 3),
+            management_mode=self._mode,
+            mode_epoch=self._mode_epoch,
+            vehicles=vehicles,
+            road_states=road_states,
+            junction_states=j_states,
+            signal_states=s_states,
+            is_mock=False,
+        )
+
+    def get_counters(self) -> dict[str, int]:
+        return {
+            "spawned_vehicles": self._spawned_count,
+            "completed_trips": self._completed_count,
+            "rerouted_vehicles": len(self._rerouted_vehicles),
+        }
+
+    def list_active_incidents(self) -> list[IncidentGroundTruth]:
+        return self._incidents.list_active() if self._incidents is not None else []

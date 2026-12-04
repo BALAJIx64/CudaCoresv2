@@ -1,0 +1,1306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T20:58:19.208183+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="data\networks\district.nod.xml"/>
+        <edge-files value="data\networks\district.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="data\networks\urban_district_v2.net.xml"/>
+    </output>
+
+    <processing>
+        <lefthand value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.yellow.time value="3"/>
+        <tls.allred.time value="1"/>
+    </tls_building>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" lefthand="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="720.00,720.00" convBoundary="0.00,-0.00,1440.00,1440.00" origBoundary="-720.00,-720.00,720.00,720.00" projParameter="!"/>
+
+    <edge id=":J_M1_0" function="internal">
+        <lane id=":J_M1_0_0" index="0" allow="emergency authority passenger bus truck" speed="6.33" length="9.04" shape="730.35,710.89 727.85,710.79 726.04,709.89 724.94,708.21 724.53,705.74"/>
+    </edge>
+    <edge id=":J_M1_1" function="internal">
+        <lane id=":J_M1_1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="25.71" shape="730.35,710.89 704.66,714.80"/>
+        <lane id=":J_M1_1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="25.71" shape="730.68,714.07 705.26,717.95"/>
+        <lane id=":J_M1_1_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="25.71" shape="731.01,717.25 705.87,721.09"/>
+    </edge>
+    <edge id=":J_M1_4" function="internal">
+        <lane id=":J_M1_4_0" index="0" allow="emergency authority passenger bus truck" speed="11.77" length="5.20" shape="731.01,717.25 726.03,718.72"/>
+    </edge>
+    <edge id=":J_M1_18" function="internal">
+        <lane id=":J_M1_18_0" index="0" allow="emergency authority passenger bus truck" speed="11.77" length="20.74" shape="726.03,718.72 725.42,718.90 721.07,722.57 717.96,728.26 716.10,735.97"/>
+    </edge>
+    <edge id=":J_M1_5" function="internal">
+        <lane id=":J_M1_5_0" index="0" allow="emergency authority passenger bus truck" speed="9.09" length="15.12" shape="722.43,736.88 723.52,732.79 725.48,729.75 728.31,727.75 732.00,726.80"/>
+    </edge>
+    <edge id=":J_M1_6" function="internal">
+        <lane id=":J_M1_6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="30.99" shape="722.43,736.88 723.38,729.24 724.08,721.34 724.48,713.43 724.53,705.74"/>
+        <lane id=":J_M1_6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="30.99" shape="719.26,736.42 720.21,728.87 720.90,721.15 721.29,713.41 721.33,705.80"/>
+    </edge>
+    <edge id=":J_M1_8" function="internal">
+        <lane id=":J_M1_8_0" index="0" allow="emergency authority passenger bus truck" speed="9.48" length="6.65" shape="719.26,736.42 719.39,729.77"/>
+    </edge>
+    <edge id=":J_M1_19" function="internal">
+        <lane id=":J_M1_19_0" index="0" allow="emergency authority passenger bus truck" speed="9.48" length="18.84" shape="719.39,729.77 719.42,728.56 717.23,723.38 712.72,720.89 705.87,721.09"/>
+    </edge>
+    <edge id=":J_M1_9" function="internal">
+        <lane id=":J_M1_9_0" index="0" allow="emergency authority passenger bus truck" speed="5.91" length="9.10" shape="707.68,730.51 710.31,730.39 712.06,731.18 712.93,732.89 712.93,735.52"/>
+    </edge>
+    <edge id=":J_M1_10" function="internal">
+        <lane id=":J_M1_10_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="24.88" shape="707.68,730.51 732.00,726.80"/>
+        <lane id=":J_M1_10_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="24.88" shape="707.08,727.37 731.67,723.62"/>
+        <lane id=":J_M1_10_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="24.88" shape="706.47,724.23 731.34,720.43"/>
+    </edge>
+    <edge id=":J_M1_13" function="internal">
+        <lane id=":J_M1_13_0" index="0" allow="emergency authority passenger bus truck" speed="11.43" length="4.07" shape="706.47,724.23 710.32,722.92"/>
+    </edge>
+    <edge id=":J_M1_20" function="internal">
+        <lane id=":J_M1_20_0" index="0" allow="emergency authority passenger bus truck" speed="11.43" length="22.03" shape="710.32,722.92 713.08,721.99 717.76,718.17 720.51,712.77 721.33,705.80"/>
+    </edge>
+    <edge id=":J_M1_14" function="internal">
+        <lane id=":J_M1_14_0" index="0" allow="emergency authority passenger bus truck" speed="8.73" length="14.84" shape="714.93,705.92 714.34,709.05 712.43,711.58 709.20,713.50 704.66,714.80"/>
+    </edge>
+    <edge id=":J_M1_15" function="internal">
+        <lane id=":J_M1_15_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="29.96" shape="714.93,705.92 714.90,713.37 714.53,720.75 713.87,728.12 712.93,735.52"/>
+        <lane id=":J_M1_15_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="29.96" shape="718.13,705.86 718.09,713.39 717.72,720.95 717.04,728.50 716.10,735.97"/>
+    </edge>
+    <edge id=":J_M1_17" function="internal">
+        <lane id=":J_M1_17_0" index="0" allow="emergency authority passenger bus truck" speed="9.72" length="5.03" shape="718.13,705.86 718.81,710.84"/>
+    </edge>
+    <edge id=":J_M1_21" function="internal">
+        <lane id=":J_M1_21_0" index="0" allow="emergency authority passenger bus truck" speed="9.72" length="17.77" shape="718.81,710.84 719.07,712.74 721.58,717.46 725.67,720.02 731.34,720.43"/>
+    </edge>
+    <edge id=":J_M2_0" function="internal">
+        <lane id=":J_M2_0_0" index="0" allow="emergency authority passenger bus truck" speed="6.62" length="9.46" shape="370.76,751.66 368.07,751.39 366.13,750.40 364.93,748.68 364.50,746.24"/>
+    </edge>
+    <edge id=":J_M2_1" function="internal">
+        <lane id=":J_M2_1_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="21.63" shape="370.76,751.66 364.30,752.37 359.86,753.63 355.57,754.94 349.56,755.77"/>
+        <lane id=":J_M2_1_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="21.63" shape="370.86,754.86 364.43,755.56 360.01,756.83 355.74,758.14 349.74,758.97"/>
+    </edge>
+    <edge id=":J_M2_3" function="internal">
+        <lane id=":J_M2_3_0" index="0" allow="emergency authority passenger bus" speed="9.74" length="4.34" shape="370.96,758.06 366.72,758.95"/>
+    </edge>
+    <edge id=":J_M2_17" function="internal">
+        <lane id=":J_M2_17_0" index="0" allow="emergency authority passenger bus" speed="9.74" length="18.25" shape="366.72,758.95 365.49,759.21 361.80,762.27 359.88,767.24 359.73,774.11"/>
+    </edge>
+    <edge id=":J_M2_4" function="internal">
+        <lane id=":J_M2_4_0" index="0" allow="emergency authority passenger bus" speed="6.37" length="9.04" shape="366.10,773.51 366.22,771.01 367.12,769.20 368.81,768.08 371.27,767.65"/>
+    </edge>
+    <edge id=":J_M2_5" function="internal">
+        <lane id=":J_M2_5_0" index="0" allow="emergency authority passenger bus" speed="12.50" length="27.43" shape="366.10,773.51 364.50,746.24"/>
+        <lane id=":J_M2_5_1" index="1" allow="emergency authority passenger bus" speed="12.50" length="27.43" shape="362.92,773.81 361.30,746.31"/>
+    </edge>
+    <edge id=":J_M2_7" function="internal">
+        <lane id=":J_M2_7_0" index="0" allow="emergency authority passenger bus" speed="10.05" length="4.98" shape="362.92,773.81 361.92,768.93"/>
+    </edge>
+    <edge id=":J_M2_18" function="internal">
+        <lane id=":J_M2_18_0" index="0" allow="emergency authority passenger bus" speed="10.05" length="17.35" shape="361.92,768.93 361.54,767.07 358.89,762.35 354.95,759.65 349.74,758.97"/>
+    </edge>
+    <edge id=":J_M2_8" function="internal">
+        <lane id=":J_M2_8_0" index="0" allow="emergency authority passenger bus" speed="7.61" length="12.36" shape="350.09,765.36 352.58,765.81 354.49,767.47 355.81,770.34 356.55,774.41"/>
+    </edge>
+    <edge id=":J_M2_9" function="internal">
+        <lane id=":J_M2_9_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="21.33" shape="350.09,765.36 356.12,765.53 360.43,766.42 364.87,767.36 371.27,767.65"/>
+        <lane id=":J_M2_9_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="21.33" shape="349.91,762.16 355.95,762.33 360.28,763.23 364.74,764.16 371.17,764.45"/>
+        <lane id=":J_M2_9_2" index="2" allow="emergency authority passenger bus truck" speed="15.28" length="21.33" shape="349.91,762.16 371.07,761.25"/>
+    </edge>
+    <edge id=":J_M2_12" function="internal">
+        <lane id=":J_M2_12_0" index="0" allow="emergency authority passenger bus truck" speed="9.96" length="5.39" shape="349.91,762.16 355.02,760.93 355.13,760.84"/>
+    </edge>
+    <edge id=":J_M2_19" function="internal">
+        <lane id=":J_M2_19_0" index="0" allow="emergency authority passenger bus truck" speed="9.96" length="16.60" shape="355.13,760.84 358.62,757.87 360.71,753.00 361.30,746.31"/>
+    </edge>
+    <edge id=":J_M2_13" function="internal">
+        <lane id=":J_M2_13_0" index="0" allow="emergency authority passenger bus truck" speed="7.49" length="11.98" shape="354.90,746.45 354.64,750.41 353.66,753.29 351.97,755.07 349.56,755.77"/>
+    </edge>
+    <edge id=":J_M2_14" function="internal">
+        <lane id=":J_M2_14_0" index="0" allow="emergency authority passenger bus" speed="12.50" length="27.90" shape="354.90,746.45 356.55,774.41"/>
+        <lane id=":J_M2_14_1" index="1" allow="emergency authority passenger bus" speed="12.50" length="27.90" shape="358.10,746.38 359.73,774.11"/>
+    </edge>
+    <edge id=":J_M2_16" function="internal">
+        <lane id=":J_M2_16_0" index="0" allow="emergency authority passenger bus truck" speed="9.91" length="6.98" shape="358.10,746.38 359.04,753.04 359.15,753.26"/>
+    </edge>
+    <edge id=":J_M2_20" function="internal">
+        <lane id=":J_M2_20_0" index="0" allow="emergency authority passenger bus truck" speed="9.91" length="15.51" shape="359.15,753.26 361.51,757.73 365.52,760.47 371.07,761.25"/>
+    </edge>
+    <edge id=":J_M3_0" function="internal">
+        <lane id=":J_M3_0_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="33.91" shape="454.51,1123.17 446.10,1130.12 439.87,1136.77 435.81,1143.13 433.93,1149.19"/>
+        <lane id=":J_M3_0_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="31.37" shape="456.43,1125.74 448.50,1132.25 442.63,1138.40 438.84,1144.18 437.10,1149.61"/>
+    </edge>
+    <edge id=":J_M3_2" function="internal">
+        <lane id=":J_M3_2_0" index="0" allow="emergency authority passenger bus" speed="8.01" length="3.17" shape="456.43,1125.74 454.49,1128.25"/>
+    </edge>
+    <edge id=":J_M3_8" function="internal">
+        <lane id=":J_M3_8_0" index="0" allow="emergency authority passenger bus" speed="8.01" length="20.55" shape="454.49,1128.25 452.51,1130.81 452.34,1136.26 455.50,1140.69 461.58,1142.74"/>
+    </edge>
+    <edge id=":J_M3_3" function="internal">
+        <lane id=":J_M3_3_0" index="0" allow="emergency authority passenger bus" speed="5.46" length="10.08" shape="461.92,1136.35 458.66,1135.84 457.30,1134.76 457.83,1133.10 460.25,1130.86"/>
+    </edge>
+    <edge id=":J_M3_4" function="internal">
+        <lane id=":J_M3_4_0" index="0" allow="emergency authority passenger bus" speed="11.59" length="29.06" shape="461.75,1139.54 451.53,1139.72 444.02,1141.45 439.21,1144.75 437.10,1149.61"/>
+    </edge>
+    <edge id=":J_M3_5" function="internal">
+        <lane id=":J_M3_5_0" index="0" allow="emergency authority passenger bus" speed="9.61" length="19.65" shape="443.45,1150.46 444.84,1148.14 448.30,1146.61 453.82,1145.88 461.41,1145.93"/>
+    </edge>
+    <edge id=":J_M3_6" function="internal">
+        <lane id=":J_M3_6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="26.31" shape="443.45,1150.46 444.89,1146.30 448.17,1141.65 453.29,1136.50 460.25,1130.86"/>
+        <lane id=":J_M3_6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="28.84" shape="440.28,1150.03 441.86,1145.24 445.40,1140.02 450.89,1134.38 458.34,1128.30"/>
+    </edge>
+    <edge id=":J_M4_0" function="internal">
+        <lane id=":J_M4_0_0" index="0" allow="emergency authority passenger bus" speed="8.33" length="17.58" shape="1039.24,1087.40 1037.54,1089.36 1034.34,1089.66 1029.66,1088.28 1023.48,1085.24"/>
+    </edge>
+    <edge id=":J_M4_1" function="internal">
+        <lane id=":J_M4_1_0" index="0" allow="emergency authority passenger bus" speed="13.82" length="26.90" shape="1039.24,1087.40 1036.42,1092.79 1032.01,1097.09 1026.02,1100.30 1018.45,1102.42"/>
+    </edge>
+    <edge id=":J_M4_2" function="internal">
+        <lane id=":J_M4_2_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="23.81" shape="1039.24,1087.40 1037.28,1093.75 1036.17,1099.23 1035.84,1104.81 1036.19,1111.44"/>
+        <lane id=":J_M4_2_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="23.81" shape="1042.27,1088.44 1040.33,1094.58 1039.28,1099.61 1039.00,1104.73 1039.38,1111.16"/>
+    </edge>
+    <edge id=":J_M4_4" function="internal">
+        <lane id=":J_M4_4_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="21.17" shape="1045.75,1110.59 1045.33,1104.58 1045.49,1100.36 1046.43,1096.24 1048.33,1090.51"/>
+        <lane id=":J_M4_4_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="21.17" shape="1042.57,1110.87 1042.17,1104.66 1042.39,1099.99 1043.38,1095.41 1045.30,1089.47"/>
+    </edge>
+    <edge id=":J_M4_6" function="internal">
+        <lane id=":J_M4_6_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="3.29" shape="1042.57,1110.87 1041.66,1107.71"/>
+    </edge>
+    <edge id=":J_M4_7" function="internal">
+        <lane id=":J_M4_7_0" index="0" allow="emergency authority passenger bus" speed="10.93" length="2.62" shape="1042.57,1110.87 1041.69,1108.41"/>
+    </edge>
+    <edge id=":J_M4_16" function="internal">
+        <lane id=":J_M4_16_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="28.59" shape="1041.66,1107.71 1040.88,1105.00 1036.88,1099.24 1030.56,1093.58 1021.92,1088.03"/>
+    </edge>
+    <edge id=":J_M4_17" function="internal">
+        <lane id=":J_M4_17_0" index="0" allow="emergency authority passenger bus" speed="10.93" length="26.80" shape="1041.69,1108.41 1040.36,1104.69 1035.39,1101.67 1027.97,1101.14 1018.45,1102.42"/>
+    </edge>
+    <edge id=":J_M4_8" function="internal">
+        <lane id=":J_M4_8_0" index="0" allow="emergency authority passenger bus" speed="8.71" length="18.26" shape="1019.63,1108.71 1026.69,1107.75 1031.80,1107.88 1034.97,1109.11 1036.19,1111.44"/>
+    </edge>
+    <edge id=":J_M4_9" function="internal">
+        <lane id=":J_M4_9_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="35.51" shape="1019.63,1108.71 1030.43,1105.88 1038.81,1101.91 1044.77,1096.78 1048.33,1090.51"/>
+        <lane id=":J_M4_9_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="32.14" shape="1019.04,1105.57 1029.00,1103.00 1036.69,1099.46 1042.12,1094.95 1045.30,1089.47"/>
+    </edge>
+    <edge id=":J_M4_11" function="internal">
+        <lane id=":J_M4_11_0" index="0" allow="emergency authority passenger bus" speed="8.01" length="23.72" shape="1019.04,1105.57 1024.79,1102.74 1027.35,1097.93 1026.46,1092.55 1021.92,1088.03"/>
+    </edge>
+    <edge id=":J_M4_12" function="internal">
+        <lane id=":J_M4_12_0" index="0" allow="emergency authority passenger bus" speed="5.46" length="10.07" shape="1018.79,1093.61 1021.48,1095.51 1022.22,1097.08 1021.02,1098.34 1017.86,1099.28"/>
+    </edge>
+    <edge id=":J_M4_13" function="internal">
+        <lane id=":J_M4_13_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="25.70" shape="1018.79,1093.61 1026.12,1098.23 1031.47,1102.74 1034.82,1107.14 1036.19,1111.44"/>
+        <lane id=":J_M4_13_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="28.79" shape="1020.35,1090.82 1028.34,1095.90 1034.17,1100.99 1037.85,1106.07 1039.38,1111.16"/>
+    </edge>
+    <edge id=":J_M4_15" function="internal">
+        <lane id=":J_M4_15_0" index="0" allow="emergency authority passenger bus" speed="10.63" length="29.39" shape="1020.35,1090.82 1028.84,1094.98 1035.99,1096.71 1041.55,1095.16 1045.30,1089.47"/>
+    </edge>
+    <edge id=":J_M5_0" function="internal">
+        <lane id=":J_M5_0_0" index="0" allow="emergency authority passenger bus truck" speed="10.13" length="20.57" shape="1127.32,686.68 1125.81,688.99 1122.16,690.63 1116.37,691.59 1108.44,691.88"/>
+    </edge>
+    <edge id=":J_M5_1" function="internal">
+        <lane id=":J_M5_1_0" index="0" allow="emergency authority passenger bus" speed="12.50" length="32.01" shape="1127.32,686.68 1124.51,694.56 1119.61,702.50 1114.26,709.16 1110.13,713.20"/>
+    </edge>
+    <edge id=":J_M5_2" function="internal">
+        <lane id=":J_M5_2_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="23.02" shape="1127.32,686.68 1124.09,709.55"/>
+        <lane id=":J_M5_2_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="23.02" shape="1130.48,687.20 1127.27,709.91"/>
+    </edge>
+    <edge id=":J_M5_4" function="internal">
+        <lane id=":J_M5_4_0" index="0" allow="emergency authority passenger bus truck" speed="9.06" length="6.12" shape="1130.48,687.20 1130.32,693.32"/>
+    </edge>
+    <edge id=":J_M5_21" function="internal">
+        <lane id=":J_M5_21_0" index="0" allow="emergency authority passenger bus truck" speed="9.06" length="15.58" shape="1130.32,693.32 1130.31,693.50 1132.20,697.87 1136.14,700.31 1142.12,700.82"/>
+    </edge>
+    <edge id=":J_M5_5" function="internal">
+        <lane id=":J_M5_5_0" index="0" allow="emergency authority passenger bus truck" speed="6.22" length="9.57" shape="1141.71,694.43 1139.15,694.19 1137.48,693.08 1136.69,691.09 1136.79,688.24"/>
+    </edge>
+    <edge id=":J_M5_6" function="internal">
+        <lane id=":J_M5_6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="33.52" shape="1141.71,694.43 1134.41,694.32 1126.96,693.43 1118.56,692.40 1108.44,691.88"/>
+        <lane id=":J_M5_6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="33.52" shape="1141.92,697.63 1134.58,697.51 1127.05,696.63 1118.58,695.60 1108.42,695.08"/>
+        <lane id=":J_M5_6_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="33.52" shape="1141.92,697.63 1108.40,698.28"/>
+    </edge>
+    <edge id=":J_M5_9" function="internal">
+        <lane id=":J_M5_9_0" index="0" allow="emergency authority passenger bus" speed="12.50" length="5.09" shape="1141.92,697.63 1137.00,698.93"/>
+    </edge>
+    <edge id=":J_M5_10" function="internal">
+        <lane id=":J_M5_10_0" index="0" allow="emergency authority passenger bus truck" speed="10.32" length="6.77" shape="1141.92,697.63 1135.99,698.72 1135.34,699.07"/>
+    </edge>
+    <edge id=":J_M5_22" function="internal">
+        <lane id=":J_M5_22_0" index="0" allow="emergency authority passenger bus" speed="12.50" length="30.59" shape="1137.00,698.93 1133.30,699.91 1123.77,704.52 1115.37,709.58 1110.13,713.20"/>
+    </edge>
+    <edge id=":J_M5_23" function="internal">
+        <lane id=":J_M5_23_0" index="0" allow="emergency authority passenger bus truck" speed="10.32" length="14.26" shape="1135.34,699.07 1131.58,701.13 1128.67,704.86 1127.27,709.91"/>
+    </edge>
+    <edge id=":J_M5_11" function="internal">
+        <lane id=":J_M5_11_0" index="0" allow="emergency authority passenger bus truck" speed="7.92" length="11.99" shape="1133.63,710.63 1134.43,707.93 1136.15,705.93 1138.78,704.62 1142.33,704.01"/>
+    </edge>
+    <edge id=":J_M5_12" function="internal">
+        <lane id=":J_M5_12_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="22.70" shape="1133.63,710.63 1136.79,688.24"/>
+        <lane id=":J_M5_12_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="22.70" shape="1130.45,710.27 1133.63,687.72"/>
+    </edge>
+    <edge id=":J_M5_14" function="internal">
+        <lane id=":J_M5_14_0" index="0" allow="emergency authority passenger bus truck" speed="10.77" length="2.45" shape="1130.45,710.27 1130.04,707.85"/>
+    </edge>
+    <edge id=":J_M5_15" function="internal">
+        <lane id=":J_M5_15_0" index="0" allow="emergency authority passenger bus" speed="8.68" length="2.01" shape="1130.45,710.27 1129.95,708.33"/>
+    </edge>
+    <edge id=":J_M5_24" function="internal">
+        <lane id=":J_M5_24_0" index="0" allow="emergency authority passenger bus truck" speed="10.77" length="26.26" shape="1130.04,707.85 1129.44,704.24 1125.07,700.60 1117.88,698.79 1108.40,698.28"/>
+    </edge>
+    <edge id=":J_M5_25" function="internal">
+        <lane id=":J_M5_25_0" index="0" allow="emergency authority passenger bus" speed="8.68" length="24.74" shape="1129.95,708.33 1129.09,704.97 1124.17,704.89 1117.31,708.23 1110.13,713.20"/>
+    </edge>
+    <edge id=":J_M5_16" function="internal">
+        <lane id=":J_M5_16_0" index="0" allow="emergency authority passenger bus" speed="5.46" length="10.25" shape="1108.34,707.88 1111.71,708.23 1113.13,709.23 1112.60,710.89 1110.13,713.20"/>
+    </edge>
+    <edge id=":J_M5_17" function="internal">
+        <lane id=":J_M5_17_0" index="0" allow="emergency authority passenger bus truck" speed="8.17" length="16.04" shape="1108.34,707.88 1115.30,708.02 1120.24,708.34 1123.17,708.85 1124.09,709.55"/>
+    </edge>
+    <edge id=":J_M5_18" function="internal">
+        <lane id=":J_M5_18_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="34.13" shape="1108.34,707.88 1118.58,707.40 1127.22,706.22 1134.92,704.90 1142.33,704.01"/>
+        <lane id=":J_M5_18_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="34.13" shape="1108.36,704.68 1118.56,704.20 1127.13,703.02 1134.75,701.71 1142.12,700.82"/>
+    </edge>
+    <edge id=":J_M5_20" function="internal">
+        <lane id=":J_M5_20_0" index="0" allow="emergency authority passenger bus truck" speed="12.42" length="10.43" shape="1108.38,701.48 1118.58,700.67 1118.77,700.60"/>
+    </edge>
+    <edge id=":J_M5_26" function="internal">
+        <lane id=":J_M5_26_0" index="0" allow="emergency authority passenger bus truck" speed="12.42" length="20.98" shape="1118.77,700.60 1126.18,698.10 1131.20,693.79 1133.63,687.72"/>
+    </edge>
+    <edge id=":J_M6_0" function="internal">
+        <lane id=":J_M6_0_0" index="0" allow="emergency authority passenger bus truck" speed="6.57" length="7.55" shape="1076.84,301.05 1076.20,302.95 1075.11,304.35 1073.58,305.22 1071.60,305.58"/>
+    </edge>
+    <edge id=":J_M6_1" function="internal">
+        <lane id=":J_M6_1_0" index="0" allow="emergency authority passenger bus truck" speed="13.62" length="17.91" shape="1076.84,301.05 1076.31,305.89 1076.64,310.36 1077.84,314.47 1079.92,318.20"/>
+        <lane id=":J_M6_1_1" index="1" allow="emergency authority passenger bus truck" speed="12.62" length="15.33" shape="1079.99,301.66 1079.51,305.84 1079.78,309.69 1080.78,313.19 1082.53,316.36"/>
+    </edge>
+    <edge id=":J_M6_3" function="internal">
+        <lane id=":J_M6_3_0" index="0" allow="emergency authority passenger bus truck" speed="10.36" length="10.17" shape="1087.76,312.67 1086.67,310.64 1086.06,308.34 1085.92,305.75 1086.27,302.87"/>
+        <lane id=":J_M6_3_1" index="1" allow="emergency authority passenger bus truck" speed="11.55" length="12.75" shape="1085.14,314.51 1083.73,311.92 1082.92,309.01 1082.72,305.79 1083.13,302.26"/>
+    </edge>
+    <edge id=":J_M6_5" function="internal">
+        <lane id=":J_M6_5_0" index="0" allow="emergency authority passenger bus truck" speed="10.84" length="2.94" shape="1085.14,314.51 1083.15,312.35"/>
+    </edge>
+    <edge id=":J_M6_9" function="internal">
+        <lane id=":J_M6_9_0" index="0" allow="emergency authority passenger bus truck" speed="10.84" length="12.28" shape="1083.15,312.35 1082.68,311.85 1079.62,310.00 1075.98,308.98 1071.75,308.78"/>
+    </edge>
+    <edge id=":J_M6_6" function="internal">
+        <lane id=":J_M6_6_0" index="0" allow="emergency authority passenger bus truck" speed="8.36" length="8.80" shape="1072.04,315.17 1074.61,315.26 1076.79,315.80 1078.55,316.78 1079.92,318.20"/>
+        <lane id=":J_M6_6_1" index="1" allow="emergency authority passenger bus truck" speed="9.68" length="12.01" shape="1071.89,311.97 1075.30,312.12 1078.20,312.90 1080.62,314.31 1082.53,316.36"/>
+    </edge>
+    <edge id=":J_M6_8" function="internal">
+        <lane id=":J_M6_8_0" index="0" allow="emergency authority passenger bus truck" speed="9.35" length="16.19" shape="1071.89,311.97 1076.13,311.20 1079.42,309.33 1081.75,306.35 1083.13,302.26"/>
+    </edge>
+    <edge id=":J_M7_0" function="internal">
+        <lane id=":J_M7_0_0" index="0" allow="emergency authority passenger bus truck" speed="8.07" length="12.46" shape="693.35,287.11 689.54,286.18 686.78,284.68 685.09,282.61 684.46,279.97"/>
+    </edge>
+    <edge id=":J_M7_1" function="internal">
+        <lane id=":J_M7_1_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="23.65" shape="693.35,287.11 686.83,286.22 681.38,285.78 675.93,285.84 669.39,286.45"/>
+        <lane id=":J_M7_1_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="23.65" shape="692.89,290.27 686.50,289.39 681.34,288.95 676.18,289.02 669.77,289.62"/>
+    </edge>
+    <edge id=":J_M7_3" function="internal">
+        <lane id=":J_M7_3_0" index="0" allow="emergency authority passenger bus truck" speed="8.89" length="5.25" shape="692.89,290.27 687.64,290.25"/>
+    </edge>
+    <edge id=":J_M7_16" function="internal">
+        <lane id=":J_M7_16_0" index="0" allow="emergency authority passenger bus truck" speed="8.89" length="16.75" shape="687.64,290.25 686.55,290.24 682.39,292.34 680.38,296.55 680.54,302.88"/>
+    </edge>
+    <edge id=":J_M7_4" function="internal">
+        <lane id=":J_M7_4_0" index="0" allow="emergency authority passenger bus truck" speed="5.94" length="9.09" shape="686.86,301.82 686.79,299.20 687.62,297.46 689.34,296.59 691.96,296.60"/>
+    </edge>
+    <edge id=":J_M7_5" function="internal">
+        <lane id=":J_M7_5_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="22.22" shape="686.86,301.82 685.83,295.65 685.16,290.94 684.74,286.21 684.46,279.97"/>
+        <lane id=":J_M7_5_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="22.22" shape="683.70,302.35 682.67,296.11 681.99,291.26 681.55,286.39 681.26,280.08"/>
+    </edge>
+    <edge id=":J_M7_7" function="internal">
+        <lane id=":J_M7_7_0" index="0" allow="emergency authority passenger bus truck" speed="9.84" length="6.00" shape="683.70,302.35 682.03,296.59"/>
+    </edge>
+    <edge id=":J_M7_17" function="internal">
+        <lane id=":J_M7_17_0" index="0" allow="emergency authority passenger bus truck" speed="9.84" length="15.24" shape="682.03,296.59 681.94,296.26 679.03,292.11 674.97,289.90 669.77,289.62"/>
+    </edge>
+    <edge id=":J_M7_8" function="internal">
+        <lane id=":J_M7_8_0" index="0" allow="emergency authority passenger bus truck" speed="7.32" length="11.30" shape="670.54,295.98 673.03,296.19 675.00,297.50 676.45,299.91 677.39,303.41"/>
+    </edge>
+    <edge id=":J_M7_9" function="internal">
+        <lane id=":J_M7_9_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="21.96" shape="670.54,295.98 676.68,295.37 681.26,295.30 685.83,295.73 691.96,296.60"/>
+        <lane id=":J_M7_9_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="21.96" shape="670.16,292.80 676.43,292.19 681.30,292.13 686.17,292.56 692.42,293.44"/>
+    </edge>
+    <edge id=":J_M7_11" function="internal">
+        <lane id=":J_M7_11_0" index="0" allow="emergency authority passenger bus truck" speed="9.46" length="4.39" shape="670.16,292.80 674.41,291.68"/>
+    </edge>
+    <edge id=":J_M7_18" function="internal">
+        <lane id=":J_M7_18_0" index="0" allow="emergency authority passenger bus truck" speed="9.46" length="14.52" shape="674.41,291.68 675.16,291.48 678.68,288.93 680.71,285.12 681.26,280.08"/>
+    </edge>
+    <edge id=":J_M7_12" function="internal">
+        <lane id=":J_M7_12_0" index="0" allow="emergency authority passenger bus truck" speed="6.77" length="9.22" shape="674.86,280.30 674.59,282.73 673.59,284.57 671.85,285.81 669.39,286.45"/>
+    </edge>
+    <edge id=":J_M7_13" function="internal">
+        <lane id=":J_M7_13_0" index="0" allow="emergency authority passenger bus truck" speed="15.28" length="23.06" shape="674.86,280.30 675.17,286.74 675.63,291.90 676.34,297.04 677.39,303.41"/>
+        <lane id=":J_M7_13_1" index="1" allow="emergency authority passenger bus truck" speed="15.28" length="23.06" shape="678.06,280.19 678.36,286.56 678.81,291.58 679.50,296.58 680.54,302.88"/>
+    </edge>
+    <edge id=":J_M7_15" function="internal">
+        <lane id=":J_M7_15_0" index="0" allow="emergency authority passenger bus truck" speed="10.44" length="4.52" shape="678.06,280.19 678.98,284.61"/>
+    </edge>
+    <edge id=":J_M7_19" function="internal">
+        <lane id=":J_M7_19_0" index="0" allow="emergency authority passenger bus truck" speed="10.44" length="16.93" shape="678.98,284.61 679.10,285.22 681.84,289.10 686.28,291.84 692.42,293.44"/>
+    </edge>
+    <edge id=":J_M8_0" function="internal">
+        <lane id=":J_M8_0_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="13.88" shape="318.04,362.43 314.33,363.70 311.72,364.54 309.07,364.89 305.20,364.68"/>
+        <lane id=":J_M8_0_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="13.88" shape="319.01,365.48 314.92,366.87 312.05,367.76 309.12,368.10 304.87,367.86"/>
+    </edge>
+    <edge id=":J_M8_2" function="internal">
+        <lane id=":J_M8_2_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="1.60" shape="319.01,365.48 317.98,366.70"/>
+    </edge>
+    <edge id=":J_M8_11" function="internal">
+        <lane id=":J_M8_11_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="55.71" shape="317.98,366.70 315.00,370.22 313.90,381.00 315.69,397.83 320.38,420.69"/>
+    </edge>
+    <edge id=":J_M8_3" function="internal">
+        <lane id=":J_M8_3_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="48.67" shape="326.61,419.22 322.16,399.00 319.74,384.32 319.33,375.18 320.93,371.58"/>
+    </edge>
+    <edge id=":J_M8_4" function="internal">
+        <lane id=":J_M8_4_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="55.97" shape="323.49,419.96 317.75,397.41 312.74,381.22 308.44,371.37 304.87,367.86"/>
+    </edge>
+    <edge id=":J_M8_5" function="internal">
+        <lane id=":J_M8_5_0" index="0" allow="emergency authority passenger" speed="6.80" length="20.38" shape="313.32,421.96 313.32,414.45 313.98,411.85 315.29,414.18 317.27,421.43"/>
+    </edge>
+    <edge id=":J_M8_6" function="internal">
+        <lane id=":J_M8_6_0" index="0" allow="emergency authority passenger" speed="11.11" length="54.98" shape="313.32,421.96 313.11,399.57 314.14,383.20 316.43,372.86 319.97,368.53"/>
+    </edge>
+    <edge id=":J_M8_7" function="internal">
+        <lane id=":J_M8_7_0" index="0" allow="emergency authority passenger" speed="11.11" length="55.61" shape="313.32,421.96 312.13,398.55 310.32,381.73 307.90,371.50 304.87,367.86"/>
+    </edge>
+    <edge id=":J_M8_8" function="internal">
+        <lane id=":J_M8_8_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="49.70" shape="304.21,374.23 307.20,377.34 310.89,386.12 315.28,400.57 320.38,420.69"/>
+    </edge>
+    <edge id=":J_M8_9" function="internal">
+        <lane id=":J_M8_9_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="16.50" shape="304.21,374.23 309.24,374.54 312.70,374.19 316.10,373.19 320.93,371.58"/>
+        <lane id=":J_M8_9_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="16.50" shape="304.54,371.04 309.18,371.32 312.37,370.97 315.51,370.03 319.97,368.53"/>
+    </edge>
+    <edge id=":J_P1_0" function="internal">
+        <lane id=":J_P1_0_0" index="0" allow="emergency authority passenger bus truck" speed="11.53" length="14.80" shape="662.40,881.10 659.73,885.31 657.15,888.43 654.66,890.44 652.26,891.36"/>
+        <lane id=":J_P1_0_1" index="1" allow="emergency authority passenger bus truck" speed="12.50" length="17.65" shape="665.18,882.69 662.08,887.50 658.98,891.07 655.87,893.42 652.76,894.53"/>
+    </edge>
+    <edge id=":J_P1_2" function="internal">
+        <lane id=":J_P1_2_0" index="0" allow="emergency authority passenger bus truck" speed="5.87" length="9.12" shape="673.85,892.33 671.31,891.56 669.95,890.22 669.76,888.32 670.74,885.86"/>
+        <lane id=":J_P1_2_1" index="1" allow="emergency authority passenger bus truck" speed="6.76" length="12.53" shape="673.85,892.33 669.87,891.26 667.57,889.56 666.93,887.23 667.96,884.27"/>
+    </edge>
+    <edge id=":J_P1_4" function="internal">
+        <lane id=":J_P1_4_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="21.26" shape="673.85,892.33 667.70,891.30 663.06,890.68 658.41,890.64 652.26,891.36"/>
+        <lane id=":J_P1_4_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="21.26" shape="673.35,895.49 667.35,894.46 663.06,893.84 658.76,893.80 652.76,894.53"/>
+    </edge>
+    <edge id=":J_P2_0" function="internal">
+        <lane id=":J_P2_0_0" index="0" allow="emergency authority passenger bus" speed="6.22" length="9.05" shape="591.53,951.21 590.78,953.63 589.45,955.11 587.53,955.66 585.03,955.27"/>
+    </edge>
+    <edge id=":J_P2_1" function="internal">
+        <lane id=":J_P2_1_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="13.54" shape="591.53,951.21 590.83,955.32 590.43,958.17 590.43,961.02 590.95,965.13"/>
+        <lane id=":J_P2_1_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="13.54" shape="594.69,951.71 594.03,955.53 593.64,958.17 593.63,960.82 594.11,964.63"/>
+    </edge>
+    <edge id=":J_P2_3" function="internal">
+        <lane id=":J_P2_3_0" index="0" allow="emergency authority passenger bus" speed="8.37" length="10.21" shape="584.09,958.33 586.80,959.45 588.85,960.96 590.23,962.85 590.95,965.13"/>
+    </edge>
+    <edge id=":J_P3_0" function="internal">
+        <lane id=":J_P3_0_0" index="0" allow="emergency authority passenger bus truck" speed="12.50" length="31.57" shape="634.85,1038.45 642.13,1035.87 649.63,1033.18 657.20,1030.79 664.70,1029.12"/>
+        <lane id=":J_P3_0_1" index="1" allow="emergency authority passenger bus truck" speed="12.50" length="31.57" shape="633.84,1035.41 641.20,1032.82 648.87,1030.08 656.62,1027.65 664.20,1025.95"/>
+    </edge>
+    <edge id=":J_P3_2" function="internal">
+        <lane id=":J_P3_2_0" index="0" allow="emergency authority passenger bus truck" speed="5.55" length="10.04" shape="631.82,1023.08 634.60,1024.89 635.53,1026.54 634.60,1028.02 631.82,1029.34"/>
+        <lane id=":J_P3_2_1" index="1" allow="emergency authority passenger bus truck" speed="6.59" length="14.82" shape="631.82,1023.08 636.16,1025.85 637.78,1028.32 636.67,1030.49 632.83,1032.37"/>
+    </edge>
+    <edge id=":J_P3_4" function="internal">
+        <lane id=":J_P3_4_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="33.35" shape="631.82,1023.08 639.32,1026.16 647.90,1028.39 656.65,1029.47 664.70,1029.12"/>
+        <lane id=":J_P3_4_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="33.35" shape="632.37,1019.77 639.71,1022.87 647.92,1025.15 656.31,1026.29 664.20,1025.95"/>
+    </edge>
+    <edge id=":J_P4_0" function="internal">
+        <lane id=":J_P4_0_0" index="0" allow="emergency authority passenger bus" speed="6.11" length="9.80" shape="735.56,952.58 732.73,953.67 730.56,953.57 729.07,952.27 728.24,949.79"/>
+    </edge>
+    <edge id=":J_P4_1" function="internal">
+        <lane id=":J_P4_1_0" index="0" allow="emergency authority passenger bus" speed="7.58" length="19.93" shape="735.56,952.58 730.08,956.28 728.24,959.62 730.03,962.60 735.46,965.22"/>
+    </edge>
+    <edge id=":J_P4_2" function="internal">
+        <lane id=":J_P4_2_0" index="0" allow="emergency authority passenger bus" speed="9.84" length="13.88" shape="737.51,959.16 733.85,957.53 731.08,955.43 729.21,952.84 728.24,949.79"/>
+        <lane id=":J_P4_2_1" index="1" allow="emergency authority passenger bus" speed="10.95" length="17.37" shape="736.49,962.19 732.00,960.17 728.61,957.52 726.30,954.22 725.08,950.29"/>
+    </edge>
+    <edge id=":J_P4_4" function="internal">
+        <lane id=":J_P4_4_0" index="0" allow="emergency authority passenger bus" speed="6.17" length="9.05" shape="727.93,972.19 728.68,969.76 730.02,968.29 731.94,967.79 734.44,968.25"/>
+    </edge>
+    <edge id=":J_P4_5" function="internal">
+        <lane id=":J_P4_5_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="22.05" shape="727.93,972.19 728.86,965.91 729.26,960.99 729.07,956.06 728.24,949.79"/>
+        <lane id=":J_P4_5_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="22.05" shape="724.77,971.69 725.70,965.57 726.10,960.99 725.91,956.41 725.08,950.29"/>
+    </edge>
+    <edge id=":J_P5_0" function="internal">
+        <lane id=":J_P5_0_0" index="0" allow="emergency authority passenger" speed="6.59" length="7.21" shape="405.36,928.44 403.47,928.18 401.95,927.42 400.80,926.17 400.03,924.42"/>
+    </edge>
+    <edge id=":J_P5_1" function="internal">
+        <lane id=":J_P5_1_0" index="0" allow="emergency authority passenger bus" speed="6.11" length="5.60" shape="405.36,928.44 404.57,927.82 403.79,926.39 403.12,924.78 402.69,923.64"/>
+        <lane id=":J_P5_1_1" index="1" allow="emergency authority passenger bus" speed="6.94" length="7.42" shape="405.36,928.44 403.40,928.19 401.79,927.45 400.53,926.24 399.61,924.55"/>
+    </edge>
+    <edge id=":J_P5_3" function="internal">
+        <lane id=":J_P5_3_0" index="0" allow="emergency authority passenger bus" speed="9.24" length="13.76" shape="393.46,926.37 394.95,928.64 397.43,930.28 400.89,931.28 405.33,931.64"/>
+    </edge>
+    <edge id=":J_P5_4" function="internal">
+        <lane id=":J_P5_4_0" index="0" allow="emergency authority passenger" speed="3.81" length="5.14" shape="396.54,925.46 397.47,926.36 398.77,926.38 399.83,925.67 400.03,924.42"/>
+    </edge>
+    <edge id=":J_P6_0" function="internal">
+        <lane id=":J_P6_0_0" index="0" allow="emergency authority passenger bus truck" speed="6.60" length="7.11" shape="1197.17,504.61 1195.30,504.52 1193.73,503.91 1192.48,502.79 1191.55,501.16"/>
+    </edge>
+    <edge id=":J_P6_1" function="internal">
+        <lane id=":J_P6_1_0" index="0" allow="emergency authority passenger bus truck" speed="11.43" length="17.91" shape="1197.17,504.61 1192.41,505.50 1188.43,507.33 1185.23,510.12 1182.82,513.85"/>
+        <lane id=":J_P6_1_1" index="1" allow="emergency authority passenger bus truck" speed="10.35" length="14.57" shape="1197.43,507.80 1193.52,508.52 1190.26,510.00 1187.65,512.24 1185.70,515.24"/>
+    </edge>
+    <edge id=":J_P6_3" function="internal">
+        <lane id=":J_P6_3_0" index="0" allow="emergency authority passenger bus truck" speed="7.75" length="7.89" shape="1191.46,518.02 1192.49,516.48 1193.91,515.33 1195.73,514.56 1197.94,514.18"/>
+        <lane id=":J_P6_3_1" index="1" allow="emergency authority passenger bus truck" speed="9.14" length="11.23" shape="1188.58,516.63 1190.07,514.36 1192.09,512.67 1194.62,511.54 1197.68,510.99"/>
+    </edge>
+    <edge id=":J_P6_5" function="internal">
+        <lane id=":J_P6_5_0" index="0" allow="emergency authority passenger bus truck" speed="12.00" length="14.68" shape="1188.58,516.63 1189.77,513.27 1190.17,509.78 1189.78,506.15 1188.59,502.38"/>
+    </edge>
+    <edge id=":J_P6_6" function="internal">
+        <lane id=":J_P6_6_0" index="0" allow="emergency authority passenger bus truck" speed="9.63" length="9.30" shape="1182.67,504.82 1183.46,507.27 1183.74,509.59 1183.53,511.78 1182.82,513.85"/>
+    </edge>
+    <edge id=":J_P6_7" function="internal">
+        <lane id=":J_P6_7_0" index="0" allow="emergency authority passenger bus truck" speed="9.40" length="15.24" shape="1185.63,503.60 1187.64,507.10 1190.31,509.49 1193.66,510.79 1197.68,510.99"/>
+    </edge>
+
+    <edge id="R_G1_IN" from="J_G1" to="J_M2" priority="-1">
+        <lane id="R_G1_IN_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="350.37" shape="0.27,784.79 350.09,765.36"/>
+        <lane id="R_G1_IN_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="350.37" shape="0.09,781.60 349.91,762.16"/>
+    </edge>
+    <edge id="R_G1_OUT" from="J_M2" to="J_G1" priority="-1">
+        <lane id="R_G1_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="350.37" shape="349.56,755.77 -0.27,775.21"/>
+        <lane id="R_G1_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="350.37" shape="349.74,758.97 -0.09,778.40"/>
+    </edge>
+    <edge id="R_G2_IN" from="J_G2" to="J_M3" priority="-1">
+        <lane id="R_G2_IN_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="292.75" shape="404.76,1440.63 443.45,1150.46"/>
+        <lane id="R_G2_IN_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="292.75" shape="401.59,1440.21 440.28,1150.03"/>
+    </edge>
+    <edge id="R_G2_OUT" from="J_M3" to="J_G2" priority="-1">
+        <lane id="R_G2_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="292.75" shape="433.93,1149.19 395.24,1439.37"/>
+        <lane id="R_G2_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="292.75" shape="437.10,1149.61 398.41,1439.79"/>
+    </edge>
+    <edge id="R_G3_IN" from="J_G3" to="J_M4" priority="-1">
+        <lane id="R_G3_IN_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="330.26" shape="1074.78,1439.58 1045.75,1110.59"/>
+        <lane id="R_G3_IN_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="330.26" shape="1071.59,1439.86 1042.57,1110.87"/>
+    </edge>
+    <edge id="R_G3_OUT" from="J_M4" to="J_G3" priority="-1">
+        <lane id="R_G3_OUT_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="330.26" shape="1036.19,1111.44 1065.22,1440.42"/>
+        <lane id="R_G3_OUT_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="330.26" shape="1039.38,1111.16 1068.41,1440.14"/>
+    </edge>
+    <edge id="R_G4_IN" from="J_G4" to="J_M5" priority="-1">
+        <lane id="R_G4_IN_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="298.60" shape="1439.69,675.21 1141.71,694.43"/>
+        <lane id="R_G4_IN_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="298.60" shape="1439.90,678.40 1141.92,697.63"/>
+    </edge>
+    <edge id="R_G4_OUT" from="J_M5" to="J_G4" priority="-1">
+        <lane id="R_G4_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="298.60" shape="1142.33,704.01 1440.31,684.79"/>
+        <lane id="R_G4_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="298.60" shape="1142.12,700.82 1440.10,681.60"/>
+    </edge>
+    <edge id="R_G5_IN" from="J_G5" to="J_P6" priority="-1">
+        <lane id="R_G5_IN_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="243.22" shape="1439.62,485.22 1197.17,504.61"/>
+        <lane id="R_G5_IN_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="243.22" shape="1439.87,488.41 1197.43,507.80"/>
+    </edge>
+    <edge id="R_G5_OUT" from="J_P6" to="J_G5" priority="-1">
+        <lane id="R_G5_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="243.22" shape="1197.94,514.18 1440.38,494.78"/>
+        <lane id="R_G5_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="243.22" shape="1197.68,510.99 1440.13,491.59"/>
+    </edge>
+    <edge id="R_G6_IN" from="J_G6" to="J_M6" priority="-1">
+        <lane id="R_G6_IN_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="307.56" shape="1135.29,-0.91 1076.84,301.05"/>
+        <lane id="R_G6_IN_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="307.56" shape="1138.43,-0.30 1079.99,301.66"/>
+    </edge>
+    <edge id="R_G6_OUT" from="J_M6" to="J_G6" priority="-1">
+        <lane id="R_G6_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="307.56" shape="1086.27,302.87 1144.71,0.91"/>
+        <lane id="R_G6_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="307.56" shape="1083.13,302.26 1141.57,0.30"/>
+    </edge>
+    <edge id="R_G7_IN" from="J_G7" to="J_M7" priority="-1">
+        <lane id="R_G7_IN_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="280.30" shape="665.20,0.17 674.86,280.30"/>
+        <lane id="R_G7_IN_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="280.30" shape="668.40,0.06 678.06,280.19"/>
+    </edge>
+    <edge id="R_G7_OUT" from="J_M7" to="J_G7" priority="-1">
+        <lane id="R_G7_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="280.30" shape="684.46,279.97 674.80,-0.17"/>
+        <lane id="R_G7_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="280.30" shape="681.26,280.08 671.60,-0.06"/>
+    </edge>
+    <edge id="R_G8_IN" from="J_G8" to="J_M8" priority="-1">
+        <lane id="R_G8_IN_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="286.22" shape="19.51,344.77 304.21,374.23"/>
+        <lane id="R_G8_IN_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="286.22" shape="19.84,341.59 304.54,371.04"/>
+    </edge>
+    <edge id="R_G8_OUT" from="J_M8" to="J_G8" priority="-1">
+        <lane id="R_G8_OUT_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="286.22" shape="305.20,364.68 20.49,335.23"/>
+        <lane id="R_G8_OUT_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="286.22" shape="304.87,367.86 20.16,338.41"/>
+    </edge>
+    <edge id="R_M1_M2" from="J_M1" to="J_M2" priority="-1" shape="720.00,720.00 648.64,733.72 576.95,744.59 504.95,752.59 432.64,757.72 360.00,760.00">
+        <lane id="R_M1_M2_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="336.92" shape="704.66,714.80 647.28,725.83 575.91,736.66 504.22,744.62 432.23,749.73 370.76,751.66"/>
+        <lane id="R_M1_M2_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="336.92" shape="705.26,717.95 647.83,728.99 576.32,739.83 504.51,747.81 432.39,752.93 370.86,754.86"/>
+        <lane id="R_M1_M2_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="336.92" shape="705.87,721.09 648.37,732.14 576.74,743.00 504.80,751.00 432.56,756.12 370.96,758.06"/>
+    </edge>
+    <edge id="R_M1_M5" from="J_M1" to="J_M5" priority="-1" shape="720.00,720.00 801.78,711.53 883.67,705.29 965.67,701.29 1047.78,699.53 1130.00,700.00">
+        <lane id="R_M1_M5_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="377.42" shape="732.00,726.80 802.50,719.50 884.17,713.28 965.95,709.29 1047.84,707.53 1108.34,707.88"/>
+        <lane id="R_M1_M5_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="377.42" shape="731.67,723.62 802.21,716.31 883.97,710.08 965.84,706.09 1047.82,704.33 1108.36,704.68"/>
+        <lane id="R_M1_M5_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="377.42" shape="731.34,720.43 801.92,713.12 883.77,706.89 965.73,702.89 1047.79,701.13 1108.38,701.48"/>
+    </edge>
+    <edge id="R_M1_M7" from="J_M1" to="J_M7" priority="-1" shape="720.00,720.00 718.37,633.41 713.56,547.11 705.56,461.11 694.37,375.41 680.00,290.00">
+        <lane id="R_M1_M7_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="405.96" shape="724.53,705.74 723.17,633.23 718.35,546.75 710.33,460.58 699.12,374.70 686.86,301.82"/>
+        <lane id="R_M1_M7_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="405.96" shape="721.33,705.80 719.97,633.35 715.16,546.99 707.15,460.93 695.95,375.17 683.70,302.35"/>
+    </edge>
+    <edge id="R_M1_P1" from="J_M1" to="J_P1" priority="-1" shape="720.00,720.00 714.66,757.28 705.99,793.42 693.99,828.42 678.66,862.28 660.00,895.00">
+        <lane id="R_M1_P1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="155.83" shape="712.93,735.52 709.94,756.38 701.38,792.08 689.52,826.65 674.38,860.10 662.40,881.10"/>
+        <lane id="R_M1_P1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="155.83" shape="716.10,735.97 713.09,756.98 704.45,792.97 692.50,827.83 677.23,861.55 665.18,882.69"/>
+    </edge>
+    <edge id="R_M2_M1" from="J_M2" to="J_M1" priority="-1" shape="360.00,760.00 432.64,757.72 504.95,752.59 576.95,744.59 648.64,733.72 720.00,720.00">
+        <lane id="R_M2_M1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="338.45" shape="371.27,767.65 433.05,765.71 505.68,760.56 577.99,752.52 650.00,741.61 707.68,730.51"/>
+        <lane id="R_M2_M1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="338.45" shape="371.17,764.45 432.89,762.51 505.39,757.37 577.58,749.35 649.45,738.45 707.08,727.37"/>
+        <lane id="R_M2_M1_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="338.45" shape="371.07,761.25 432.72,759.32 505.10,754.18 577.16,746.18 648.91,735.30 706.47,724.23"/>
+    </edge>
+    <edge id="R_M2_M8" from="J_M2" to="J_M8" priority="-1" shape="360.00,760.00 358.25,680.94 352.38,602.41 342.38,524.41 328.25,446.94 310.00,370.00">
+        <lane id="R_M2_M8_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="329.58" shape="364.50,746.24 363.05,680.71 357.16,601.93 347.12,523.67 332.95,445.95 326.61,419.22"/>
+        <lane id="R_M2_M8_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="329.58" shape="361.30,746.31 359.85,680.86 353.97,602.25 343.96,524.16 329.82,446.61 323.49,419.96"/>
+    </edge>
+    <edge id="R_M2_P5" from="J_M2" to="J_P5" priority="-1" shape="360.00,760.00 363.33,795.10 368.99,829.65 376.99,863.65 387.33,897.10 400.00,930.00">
+        <lane id="R_M2_P5_0" index="0" allow="emergency authority passenger bus" speed="11.11" length="156.70" shape="356.55,774.41 358.57,795.72 364.28,830.59 372.36,864.91 382.79,898.67 393.46,926.37"/>
+        <lane id="R_M2_P5_1" index="1" allow="emergency authority passenger bus" speed="11.11" length="156.70" shape="359.73,774.11 361.74,795.31 367.42,829.96 375.45,864.07 385.82,897.62 396.54,925.46"/>
+    </edge>
+    <edge id="R_M3_M4" from="J_M3" to="J_M4" priority="-1" shape="440.00,1140.00 560.96,1146.37 681.44,1145.55 801.44,1137.55 920.96,1122.37 1040.00,1100.00">
+        <lane id="R_M3_M4_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="560.92" shape="461.41,1145.93 560.85,1151.17 681.62,1150.35 801.90,1142.33 921.71,1127.11 1019.63,1108.71"/>
+        <lane id="R_M3_M4_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="560.92" shape="461.58,1142.74 560.92,1147.97 681.50,1147.15 801.59,1139.14 921.21,1123.95 1019.04,1105.57"/>
+    </edge>
+    <edge id="R_M3_P3" from="J_M3" to="J_P3" priority="-1" shape="440.00,1140.00 480.29,1109.91 522.44,1083.37 566.44,1060.37 612.29,1040.91 660.00,1025.00">
+        <lane id="R_M3_P3_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="199.02" shape="460.25,1130.86 483.01,1113.87 524.83,1087.53 568.49,1064.71 613.99,1045.40 634.85,1038.45"/>
+        <lane id="R_M3_P3_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="199.02" shape="458.34,1128.30 481.20,1111.23 523.24,1084.76 567.12,1061.82 612.86,1042.41 633.84,1035.41"/>
+    </edge>
+    <edge id="R_M4_M3" from="J_M4" to="J_M3" priority="-1" shape="1040.00,1100.00 920.96,1122.37 801.44,1137.55 681.44,1145.55 560.96,1146.37 440.00,1140.00">
+        <lane id="R_M4_M3_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="559.40" shape="1017.86,1099.28 920.21,1117.63 800.98,1132.77 681.26,1140.75 561.07,1141.57 461.92,1136.35"/>
+        <lane id="R_M4_M3_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="559.40" shape="1018.45,1102.42 920.71,1120.79 801.29,1135.96 681.38,1143.95 561.00,1144.77 461.75,1139.54"/>
+    </edge>
+    <edge id="R_M4_M5" from="J_M4" to="J_M5" priority="-1" shape="1040.00,1100.00 1066.74,1021.97 1089.11,942.95 1107.11,862.95 1120.74,781.97 1130.00,700.00">
+        <lane id="R_M4_M5_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="390.08" shape="1048.33,1090.51 1071.32,1023.40 1093.76,944.13 1111.82,863.88 1125.50,782.64 1133.63,710.63"/>
+        <lane id="R_M4_M5_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="390.08" shape="1045.30,1089.47 1068.27,1022.45 1090.66,943.34 1108.68,863.26 1122.33,782.19 1130.45,710.27"/>
+    </edge>
+    <edge id="R_M4_P4" from="J_M4" to="J_P4" priority="-1" shape="1040.00,1100.00 979.60,1066.15 917.90,1035.23 854.90,1007.23 790.60,982.15 725.00,960.00">
+        <lane id="R_M4_P4_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="312.84" shape="1023.48,1085.24 981.85,1061.91 919.95,1030.89 856.75,1002.80 792.24,977.64 737.51,959.16"/>
+        <lane id="R_M4_P4_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="312.84" shape="1021.92,1088.03 980.35,1064.74 918.58,1033.78 855.52,1005.75 791.15,980.65 736.49,962.19"/>
+    </edge>
+    <edge id="R_M5_M1" from="J_M5" to="J_M1" priority="-1" shape="1130.00,700.00 1047.78,699.53 965.67,701.29 883.67,705.29 801.78,711.53 720.00,720.00">
+        <lane id="R_M5_M1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="378.47" shape="1108.44,691.88 1047.72,691.53 965.39,693.29 883.17,697.30 801.06,703.56 730.35,710.89"/>
+        <lane id="R_M5_M1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="378.47" shape="1108.42,695.08 1047.74,694.73 965.50,696.49 883.37,700.50 801.35,706.75 730.68,714.07"/>
+        <lane id="R_M5_M1_2" index="2" allow="emergency authority passenger bus truck" speed="13.89" length="378.47" shape="1108.40,698.28 1047.77,697.93 965.61,699.69 883.57,703.69 801.64,709.94 731.01,717.25"/>
+    </edge>
+    <edge id="R_M5_M4" from="J_M5" to="J_M4" priority="-1" shape="1130.00,700.00 1120.74,781.97 1107.11,862.95 1089.11,942.95 1066.74,1021.97 1040.00,1100.00">
+        <lane id="R_M5_M4_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="388.69" shape="1124.09,709.55 1115.98,781.30 1102.40,862.02 1084.46,941.77 1062.16,1020.54 1039.24,1087.40"/>
+        <lane id="R_M5_M4_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="388.69" shape="1127.27,709.91 1119.15,781.75 1105.54,862.64 1087.56,942.56 1065.21,1021.49 1042.27,1088.44"/>
+    </edge>
+    <edge id="R_M5_P4_1W" from="J_M5" to="J_P4" priority="-1" shape="1130.00,700.00 1053.32,758.73 974.48,814.10 893.48,866.10 810.32,914.73 725.00,960.00">
+        <lane id="R_M5_P4_1W_0" index="0" allow="emergency authority passenger bus" speed="11.11" length="445.23" shape="1110.13,713.20 1052.37,757.44 973.59,812.77 892.64,864.74 809.54,913.33 735.56,952.58"/>
+    </edge>
+    <edge id="R_M5_P6" from="J_M5" to="J_P6" priority="-1" shape="1130.00,700.00 1136.51,660.27 1145.76,621.40 1157.76,583.40 1172.51,546.27 1190.00,510.00">
+        <lane id="R_M5_P6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="180.07" shape="1136.79,688.24 1141.22,661.21 1150.39,622.68 1162.28,585.01 1176.91,548.20 1191.46,518.02"/>
+        <lane id="R_M5_P6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="180.07" shape="1133.63,687.72 1138.08,660.58 1147.30,621.83 1159.27,583.94 1173.98,546.91 1188.58,516.63"/>
+    </edge>
+    <edge id="R_M6_M7" from="J_M6" to="J_M7" priority="-1" shape="1080.00,310.00 999.62,313.67 919.42,313.51 839.42,309.51 759.62,301.67 680.00,290.00">
+        <lane id="R_M6_M7_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="379.83" shape="1071.60,305.58 999.52,308.87 919.54,308.71 839.77,304.72 760.20,296.90 693.35,287.11"/>
+        <lane id="R_M6_M7_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="379.83" shape="1071.75,308.78 999.59,312.07 919.46,311.91 839.54,307.91 759.81,300.08 692.89,290.27"/>
+    </edge>
+    <edge id="R_M6_P6" from="J_M6" to="J_P6" priority="-1" shape="1080.00,310.00 1106.49,347.53 1130.73,386.30 1152.73,426.30 1172.49,467.53 1190.00,510.00">
+        <lane id="R_M6_P6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="214.02" shape="1079.92,318.20 1102.49,350.19 1126.59,388.73 1148.46,428.50 1168.10,469.48 1182.67,504.82"/>
+        <lane id="R_M6_P6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="214.02" shape="1082.53,316.36 1105.16,348.42 1129.35,387.11 1151.31,427.03 1171.03,468.18 1185.63,503.60"/>
+    </edge>
+    <edge id="R_M7_M1" from="J_M7" to="J_M1" priority="-1" shape="680.00,290.00 694.37,375.41 705.56,461.11 713.56,547.11 718.37,633.41 720.00,720.00">
+        <lane id="R_M7_M1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="405.01" shape="677.39,303.41 689.62,376.12 700.79,461.64 708.77,547.47 713.57,633.59 714.93,705.92"/>
+        <lane id="R_M7_M1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="405.01" shape="680.54,302.88 692.79,375.65 703.97,461.29 711.96,547.23 716.77,633.47 718.13,705.86"/>
+    </edge>
+    <edge id="R_M7_M6" from="J_M7" to="J_M6" priority="-1" shape="680.00,290.00 759.62,301.67 839.42,309.51 919.42,313.51 999.62,313.67 1080.00,310.00">
+        <lane id="R_M7_M6_0" index="0" allow="emergency authority passenger bus truck" speed="16.67" length="381.05" shape="691.96,296.60 759.04,306.44 839.07,314.30 919.30,318.31 999.72,318.47 1072.04,315.17"/>
+        <lane id="R_M7_M6_1" index="1" allow="emergency authority passenger bus truck" speed="16.67" length="381.05" shape="692.42,293.44 759.43,303.26 839.30,311.11 919.38,315.11 999.65,315.27 1071.89,311.97"/>
+    </edge>
+    <edge id="R_M7_M8" from="J_M7" to="J_M8" priority="-1" shape="680.00,290.00 604.51,299.12 529.77,311.68 455.77,327.68 382.51,347.12 310.00,370.00">
+        <lane id="R_M7_M8_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="359.90" shape="669.39,286.45 603.82,294.37 528.86,306.96 454.65,323.01 381.17,342.51 318.04,362.43"/>
+        <lane id="R_M7_M8_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="359.90" shape="669.77,289.62 604.28,297.54 529.47,310.11 455.40,326.12 382.06,345.58 319.01,365.48"/>
+    </edge>
+    <edge id="R_M8_M2" from="J_M8" to="J_M2" priority="-1" shape="310.00,370.00 328.25,446.94 342.38,524.41 352.38,602.41 358.25,680.94 360.00,760.00">
+        <lane id="R_M8_M2_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="328.23" shape="317.27,421.43 323.55,447.93 337.64,525.15 347.60,602.89 353.45,681.17 354.90,746.45"/>
+        <lane id="R_M8_M2_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="328.23" shape="320.38,420.69 326.68,447.27 340.80,524.66 350.79,602.57 356.65,681.02 358.10,746.38"/>
+    </edge>
+    <edge id="R_M8_M7" from="J_M8" to="J_M7" priority="-1" shape="310.00,370.00 382.51,347.12 455.77,327.68 529.77,311.68 604.51,299.12 680.00,290.00">
+        <lane id="R_M8_M7_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="358.71" shape="320.93,371.58 383.85,351.73 456.89,332.35 530.68,316.40 605.20,303.87 670.54,295.98"/>
+        <lane id="R_M8_M7_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="358.71" shape="319.97,368.53 382.96,348.66 456.14,329.24 530.07,313.25 604.74,300.70 670.16,292.80"/>
+    </edge>
+    <edge id="R_P1_M1" from="J_P1" to="J_M1" priority="-1" shape="660.00,895.00 678.66,862.28 693.99,828.42 705.99,793.42 714.66,757.28 720.00,720.00">
+        <lane id="R_P1_M1_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="158.24" shape="670.74,885.86 682.94,864.46 698.46,830.19 710.60,794.76 719.38,758.18 722.43,736.88"/>
+        <lane id="R_P1_M1_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="158.24" shape="667.96,884.27 680.09,863.01 695.48,829.01 707.53,793.87 716.23,757.58 719.26,736.42"/>
+    </edge>
+    <edge id="R_P2_P5" from="J_P2" to="J_P5" priority="-1" shape="595.00,960.00 556.88,948.31 518.31,939.46 479.31,933.46 439.88,930.31 400.00,930.00">
+        <lane id="R_P2_P5_0" index="0" allow="emergency authority passenger bus" speed="8.33" length="182.54" shape="585.03,955.27 557.29,946.76 518.61,937.89 479.50,931.87 439.95,928.71 405.36,928.44"/>
+    </edge>
+    <edge id="R_P3_M3" from="J_P3" to="J_M3" priority="-1" shape="660.00,1025.00 612.29,1040.91 566.44,1060.37 522.44,1083.37 480.29,1109.91 440.00,1140.00">
+        <lane id="R_P3_M3_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="201.07" shape="631.82,1029.34 610.59,1036.42 564.39,1056.03 520.05,1079.21 477.57,1105.95 454.51,1123.17"/>
+        <lane id="R_P3_M3_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="201.07" shape="632.83,1032.37 611.72,1039.41 565.76,1058.92 521.64,1081.98 479.38,1108.59 456.43,1125.74"/>
+    </edge>
+    <edge id="R_P4_M4" from="J_P4" to="J_M4" priority="-1" shape="725.00,960.00 790.60,982.15 854.90,1007.23 917.90,1035.23 979.60,1066.15 1040.00,1100.00">
+        <lane id="R_P4_M4_0" index="0" allow="emergency authority passenger bus" speed="13.89" length="311.65" shape="734.44,968.25 788.96,986.66 853.05,1011.66 915.85,1039.57 977.35,1070.39 1018.79,1093.61"/>
+        <lane id="R_P4_M4_1" index="1" allow="emergency authority passenger bus" speed="13.89" length="311.65" shape="735.46,965.22 790.05,983.65 854.28,1008.71 917.22,1036.68 978.85,1067.56 1020.35,1090.82"/>
+    </edge>
+    <edge id="R_P5_M2" from="J_P5" to="J_M2" priority="-1" shape="400.00,930.00 387.33,897.10 376.99,863.65 368.99,829.65 363.33,795.10 360.00,760.00">
+        <lane id="R_P5_M2_0" index="0" allow="emergency authority passenger bus" speed="11.11" length="155.46" shape="402.69,923.64 391.87,895.53 381.62,862.39 373.70,828.71 368.09,794.48 366.10,773.51"/>
+        <lane id="R_P5_M2_1" index="1" allow="emergency authority passenger bus" speed="11.11" length="155.46" shape="399.61,924.55 388.84,896.58 378.53,863.23 370.56,829.34 364.92,794.89 362.92,773.81"/>
+    </edge>
+    <edge id="R_P5_M8_1W" from="J_P5" to="J_M8" priority="-1" shape="400.00,930.00 367.78,820.28 342.67,709.43 324.67,597.43 313.78,484.28 310.00,370.00">
+        <lane id="R_P5_M8_1W_0" index="0" allow="emergency authority passenger" speed="8.33" length="511.67" shape="400.03,924.42 369.33,819.88 344.24,709.13 326.26,597.23 315.38,484.18 313.32,421.96"/>
+    </edge>
+    <edge id="R_P5_P2" from="J_P5" to="J_P2" priority="-1" shape="400.00,930.00 439.88,930.31 479.31,933.46 518.31,939.46 556.88,948.31 595.00,960.00">
+        <lane id="R_P5_P2_0" index="0" allow="emergency authority passenger bus" speed="8.33" length="181.61" shape="405.33,931.64 439.81,931.91 479.12,935.05 518.01,941.03 556.47,949.86 584.09,958.33"/>
+    </edge>
+    <edge id="R_P6_M5" from="J_P6" to="J_M5" priority="-1" shape="1190.00,510.00 1172.51,546.27 1157.76,583.40 1145.76,621.40 1136.51,660.27 1130.00,700.00">
+        <lane id="R_P6_M5_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="181.91" shape="1182.82,513.85 1168.11,544.34 1153.24,581.79 1141.13,620.12 1131.80,659.33 1127.32,686.68"/>
+        <lane id="R_P6_M5_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="181.91" shape="1185.70,515.24 1171.04,545.63 1156.25,582.86 1144.22,620.97 1134.94,659.96 1130.48,687.20"/>
+    </edge>
+    <edge id="R_P6_M6" from="J_P6" to="J_M6" priority="-1" shape="1190.00,510.00 1172.49,467.53 1152.73,426.30 1130.73,386.30 1106.49,347.53 1080.00,310.00">
+        <lane id="R_P6_M6_0" index="0" allow="emergency authority passenger bus truck" speed="13.89" length="215.45" shape="1191.55,501.16 1176.88,465.58 1157.00,424.10 1134.87,383.87 1110.49,344.87 1087.76,312.67"/>
+        <lane id="R_P6_M6_1" index="1" allow="emergency authority passenger bus truck" speed="13.89" length="215.45" shape="1188.59,502.38 1173.95,466.88 1154.15,425.57 1132.11,385.49 1107.82,346.64 1085.14,314.51"/>
+    </edge>
+    <edge id="R_RB_E_S" from="J_P4" to="J_P1" priority="-1" shape="725.00,960.00 721.82,939.91 712.59,921.79 698.21,907.41 680.09,898.18 660.00,895.00">
+        <lane id="R_RB_E_S_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="82.90" shape="728.24,949.79 726.44,938.41 716.52,918.93 701.07,903.48 681.59,893.56 673.85,892.33"/>
+        <lane id="R_RB_E_S_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="82.90" shape="725.08,950.29 723.36,939.41 713.90,920.84 699.16,906.10 680.59,896.64 673.35,895.49"/>
+    </edge>
+    <edge id="R_RB_N_E" from="J_P3" to="J_P4" priority="-1" shape="660.00,1025.00 680.09,1021.82 698.21,1012.59 712.59,998.21 721.82,980.09 725.00,960.00">
+        <lane id="R_RB_N_E_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="90.16" shape="664.70,1029.12 681.59,1026.44 701.07,1016.52 716.52,1001.07 726.44,981.59 727.93,972.19"/>
+        <lane id="R_RB_N_E_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="90.16" shape="664.20,1025.95 680.59,1023.36 699.16,1013.90 713.90,999.16 723.36,980.59 724.77,971.69"/>
+    </edge>
+    <edge id="R_RB_S_W" from="J_P1" to="J_P2" priority="-1" shape="660.00,895.00 639.91,898.18 621.79,907.41 607.41,921.79 598.18,939.91 595.00,960.00">
+        <lane id="R_RB_S_W_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="90.53" shape="652.26,891.36 638.41,893.56 618.93,903.48 603.48,918.93 593.56,938.41 591.53,951.21"/>
+        <lane id="R_RB_S_W_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="90.53" shape="652.76,894.53 639.41,896.64 620.84,906.10 606.10,920.84 596.64,939.41 594.69,951.71"/>
+    </edge>
+    <edge id="R_RB_W_N" from="J_P2" to="J_P3" priority="-1" shape="595.00,960.00 598.18,980.09 607.41,998.21 621.79,1012.59 639.91,1021.82 660.00,1025.00">
+        <lane id="R_RB_W_N_0" index="0" allow="emergency authority passenger bus truck" speed="11.11" length="72.81" shape="590.95,965.13 593.56,981.59 603.48,1001.07 618.93,1016.52 631.82,1023.08"/>
+        <lane id="R_RB_W_N_1" index="1" allow="emergency authority passenger bus truck" speed="11.11" length="72.81" shape="594.11,964.63 596.64,980.59 606.10,999.16 620.84,1013.90 632.37,1019.77"/>
+    </edge>
+
+    <tlLogic id="J_M1" type="static" programID="0" offset="0">
+        <phase duration="41" state="GGGGgrrrrGGGGgrrrr"/>
+        <phase duration="3"  state="yyyyyrrrryyyyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrr"/>
+        <phase duration="41" state="rrrrrGGGgrrrrrGGGg"/>
+        <phase duration="3"  state="rrrrryyyyrrrrryyyy"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M2" type="static" programID="0" offset="0">
+        <phase duration="37" state="GGGgrrrrGGGGgrrrr"/>
+        <phase duration="3"  state="yyygrrrryyyygrrrr"/>
+        <phase duration="6"  state="rrrGrrrrrrrrGrrrr"/>
+        <phase duration="3"  state="rrryrrrrrrrryrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrr"/>
+        <phase duration="36" state="rrrrGGGgrrrrrGGGg"/>
+        <phase duration="3"  state="rrrryyyyrrrrryyyy"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M3" type="static" programID="0" offset="0">
+        <phase duration="41" state="GGgrrGGG"/>
+        <phase duration="3"  state="yyyrryyy"/>
+        <phase duration="1"  state="rrrrrrrr"/>
+        <phase duration="41" state="rrrGGGrr"/>
+        <phase duration="3"  state="rrryyyrr"/>
+        <phase duration="1"  state="rrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M4" type="static" programID="0" offset="0">
+        <phase duration="23" state="GGGGGGggrrrrrrrr"/>
+        <phase duration="3"  state="yyyyGGggrrrrrrrr"/>
+        <phase duration="6"  state="rrrrGGGGrrrrrrrr"/>
+        <phase duration="3"  state="rrrryyyyrrrrrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
+        <phase duration="23" state="GrrrrrrrrrrrGGGG"/>
+        <phase duration="3"  state="yrrrrrrrrrrryyyy"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
+        <phase duration="23" state="rrrrrrrrGGGGGrrr"/>
+        <phase duration="3"  state="rrrrrrrryyyyyrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M5" type="static" programID="0" offset="0">
+        <phase duration="37" state="rrrrrGGGGggrrrrrGGGGg"/>
+        <phase duration="3"  state="rrrrryyyyggrrrrryyyyg"/>
+        <phase duration="6"  state="rrrrrrrrrGGrrrrrrrrrG"/>
+        <phase duration="3"  state="rrrrrrrrryyrrrrrrrrry"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="36" state="GGGGgrrrrrrGGGggrrrrr"/>
+        <phase duration="3"  state="yyyyyrrrrrryyyyyrrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M6" type="static" programID="0" offset="0">
+        <phase duration="41" state="GGGGGgrrr"/>
+        <phase duration="3"  state="yyyyyyrrr"/>
+        <phase duration="1"  state="rrrrrrrrr"/>
+        <phase duration="41" state="GrrrrrGGG"/>
+        <phase duration="3"  state="yrrrrryyy"/>
+        <phase duration="1"  state="rrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M7" type="static" programID="0" offset="0">
+        <phase duration="41" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="3"  state="rrrryyyyrrrryyyy"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
+        <phase duration="41" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="3"  state="yyyyrrrryyyyrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="J_M8" type="static" programID="0" offset="0">
+        <phase duration="24" state="GGgrrrrrGGG"/>
+        <phase duration="3"  state="yyyrrrrryyy"/>
+        <phase duration="2"  state="rrrrrrrrrrr"/>
+        <phase duration="25" state="rrrrrGGGrrr"/>
+        <phase duration="3"  state="rrrrryyyrrr"/>
+        <phase duration="3"  state="rrrrrrrrrrr"/>
+        <phase duration="25" state="rrrGGGrrrrr"/>
+        <phase duration="3"  state="rrryyyrrrrr"/>
+        <phase duration="2"  state="rrrrrrrrrrr"/>
+    </tlLogic>
+
+    <junction id="J_G1" type="dead_end" x="0.00" y="780.00" incLanes="R_G1_OUT_0 R_G1_OUT_1" intLanes="" shape="0.00,780.00 -0.36,773.61 0.00,780.00"/>
+    <junction id="J_G2" type="dead_end" x="400.00" y="1440.00" incLanes="R_G2_OUT_0 R_G2_OUT_1" intLanes="" shape="400.00,1440.00 393.66,1439.15 400.00,1440.00"/>
+    <junction id="J_G3" type="dead_end" x="1070.00" y="1440.00" incLanes="R_G3_OUT_0 R_G3_OUT_1" intLanes="" shape="1070.00,1440.00 1063.62,1440.56 1070.00,1440.00"/>
+    <junction id="J_G4" type="dead_end" x="1440.00" y="680.00" incLanes="R_G4_OUT_0 R_G4_OUT_1" intLanes="" shape="1440.00,680.00 1440.41,686.39 1440.00,680.00"/>
+    <junction id="J_G5" type="dead_end" x="1440.00" y="490.00" incLanes="R_G5_OUT_0 R_G5_OUT_1" intLanes="" shape="1440.00,490.00 1440.51,496.38 1440.00,490.00"/>
+    <junction id="J_G6" type="dead_end" x="1140.00" y="-0.00" incLanes="R_G6_OUT_0 R_G6_OUT_1" intLanes="" shape="1140.00,0.00 1146.28,1.22 1140.00,0.00"/>
+    <junction id="J_G7" type="dead_end" x="670.00" y="-0.00" incLanes="R_G7_OUT_0 R_G7_OUT_1" intLanes="" shape="670.00,0.00 676.40,-0.22 670.00,0.00"/>
+    <junction id="J_G8" type="dead_end" x="20.00" y="340.00" incLanes="R_G8_OUT_0 R_G8_OUT_1" intLanes="" shape="20.00,340.00 20.66,333.63 20.00,340.00"/>
+    <junction id="J_M1" type="traffic_light" x="720.00" y="720.00" incLanes="R_M5_M1_0 R_M5_M1_1 R_M5_M1_2 R_P1_M1_0 R_P1_M1_1 R_M2_M1_0 R_M2_M1_1 R_M2_M1_2 R_M7_M1_0 R_M7_M1_1" intLanes=":J_M1_0_0 :J_M1_1_0 :J_M1_1_1 :J_M1_1_2 :J_M1_18_0 :J_M1_5_0 :J_M1_6_0 :J_M1_6_1 :J_M1_19_0 :J_M1_9_0 :J_M1_10_0 :J_M1_10_1 :J_M1_10_2 :J_M1_20_0 :J_M1_14_0 :J_M1_15_0 :J_M1_15_1 :J_M1_21_0" shape="730.19,709.29 732.16,728.39 729.99,728.84 728.15,729.68 726.62,730.93 725.43,732.59 724.56,734.64 724.02,737.11 711.34,735.29 711.22,733.17 710.79,732.51 710.10,732.11 709.17,731.97 707.98,732.09 704.36,713.23 707.13,712.54 709.39,711.65 711.14,710.54 712.38,709.22 713.11,707.69 713.33,705.95 726.13,705.71 726.62,707.88 727.18,708.60 727.97,709.08 728.97,709.31">
+        <request index="0"  response="000000000000000000" foes="000000000011000000" cont="0"/>
+        <request index="1"  response="100000000000000000" foes="111110000111000000" cont="0"/>
+        <request index="2"  response="100000000000000000" foes="111110000111000000" cont="0"/>
+        <request index="3"  response="100000000100000000" foes="111110000111000000" cont="0"/>
+        <request index="4"  response="100001110100000000" foes="111001110111000000" cont="1"/>
+        <request index="5"  response="000001110000000000" foes="000001110000000000" cont="0"/>
+        <request index="6"  response="000011110000011111" foes="100011110000011111" cont="0"/>
+        <request index="7"  response="000011110000011111" foes="100011110000011111" cont="0"/>
+        <request index="8"  response="011011110000011110" foes="011011110000011110" cont="1"/>
+        <request index="9"  response="000000000000000000" foes="011000000000000000" cont="0"/>
+        <request index="10" response="000000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="11" response="000000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="12" response="100000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="13" response="100000000100001110" foes="111000000111001110" cont="1"/>
+        <request index="14" response="000000000000001110" foes="000000000000001110" cont="0"/>
+        <request index="15" response="000011111000011110" foes="000011111100011110" cont="0"/>
+        <request index="16" response="000011111000011110" foes="000011111100011110" cont="0"/>
+        <request index="17" response="000011110011011110" foes="000011110011011110" cont="1"/>
+    </junction>
+    <junction id="J_M2" type="traffic_light" x="360.00" y="760.00" incLanes="R_M1_M2_0 R_M1_M2_1 R_M1_M2_2 R_P5_M2_0 R_P5_M2_1 R_G1_IN_0 R_G1_IN_1 R_M8_M2_0 R_M8_M2_1" intLanes=":J_M2_0_0 :J_M2_1_0 :J_M2_1_1 :J_M2_17_0 :J_M2_4_0 :J_M2_5_0 :J_M2_5_1 :J_M2_18_0 :J_M2_8_0 :J_M2_9_0 :J_M2_9_1 :J_M2_9_2 :J_M2_19_0 :J_M2_13_0 :J_M2_14_0 :J_M2_14_1 :J_M2_20_0" shape="370.71,750.06 371.32,769.25 369.14,769.76 368.41,770.34 367.93,771.13 367.69,772.14 367.70,773.36 354.95,774.57 354.61,772.18 354.09,770.24 353.39,768.75 352.50,767.70 351.43,767.10 350.18,766.96 349.47,754.18 351.67,753.22 352.42,752.14 352.95,750.66 353.24,748.77 353.30,746.49 366.10,746.20 366.65,748.41 367.29,749.17 368.19,749.69 369.33,749.99">
+        <request index="0"  response="00000000000000000" foes="00000000001100000" cont="0"/>
+        <request index="1"  response="10000000000000000" foes="11111000011100000" cont="0"/>
+        <request index="2"  response="10000000010000000" foes="11111000011100000" cont="0"/>
+        <request index="3"  response="10000111010000000" foes="11100111011100000" cont="1"/>
+        <request index="4"  response="00000111000000000" foes="00000111000000000" cont="0"/>
+        <request index="5"  response="00001111000001111" foes="10001111000001111" cont="0"/>
+        <request index="6"  response="00001111000001111" foes="10001111000001111" cont="0"/>
+        <request index="7"  response="01101111000001110" foes="01101111000001110" cont="1"/>
+        <request index="8"  response="00000000000000000" foes="01100000000000000" cont="0"/>
+        <request index="9"  response="00000000010000000" foes="11100000011111000" cont="0"/>
+        <request index="10" response="00000000010000000" foes="11100000011111000" cont="0"/>
+        <request index="11" response="10000000010000000" foes="11100000011111000" cont="0"/>
+        <request index="12" response="10000000010000110" foes="11100000011100110" cont="1"/>
+        <request index="13" response="00000000000000110" foes="00000000000000110" cont="0"/>
+        <request index="14" response="00001111100001110" foes="00001111110001110" cont="0"/>
+        <request index="15" response="00001111100001110" foes="00001111110001110" cont="0"/>
+        <request index="16" response="00001111001101110" foes="00001111001101110" cont="1"/>
+    </junction>
+    <junction id="J_M3" type="traffic_light" x="440.00" y="1140.00" incLanes="R_P3_M3_0 R_P3_M3_1 R_M4_M3_0 R_M4_M3_1 R_G2_IN_0 R_G2_IN_1" intLanes=":J_M3_0_0 :J_M3_0_1 :J_M3_8_0 :J_M3_3_0 :J_M3_4_0 :J_M3_5_0 :J_M3_6_0 :J_M3_6_1" shape="453.55,1121.89 461.21,1132.15 459.88,1133.50 459.81,1133.99 460.14,1134.37 460.87,1134.62 462.00,1134.75 461.33,1147.53 456.50,1147.39 452.51,1147.51 449.37,1147.90 447.08,1148.56 445.63,1149.48 445.03,1150.67 432.35,1148.98 433.40,1144.75 435.44,1140.41 438.48,1135.96 442.51,1131.39 447.54,1126.70">
+        <request index="0" response="00000000" foes="00010000" cont="0"/>
+        <request index="1" response="00000000" foes="00010000" cont="0"/>
+        <request index="2" response="11000000" foes="11010000" cont="1"/>
+        <request index="3" response="11000000" foes="11000000" cont="0"/>
+        <request index="4" response="11000111" foes="11000111" cont="0"/>
+        <request index="5" response="00000000" foes="00000000" cont="0"/>
+        <request index="6" response="00000000" foes="00011100" cont="0"/>
+        <request index="7" response="00000000" foes="00011100" cont="0"/>
+    </junction>
+    <junction id="J_M4" type="traffic_light" x="1040.00" y="1100.00" incLanes="R_M5_M4_0 R_M5_M4_1 R_G3_IN_0 R_G3_IN_1 R_M3_M4_0 R_M3_M4_1 R_P4_M4_0 R_P4_M4_1" intLanes=":J_M4_0_0 :J_M4_1_0 :J_M4_2_0 :J_M4_2_1 :J_M4_4_0 :J_M4_4_1 :J_M4_16_0 :J_M4_17_0 :J_M4_8_0 :J_M4_9_0 :J_M4_9_1 :J_M4_11_0 :J_M4_12_0 :J_M4_13_0 :J_M4_13_1 :J_M4_15_0" shape="1037.73,1086.88 1049.84,1091.03 1048.49,1095.01 1047.59,1098.02 1047.08,1100.56 1046.91,1103.14 1047.01,1106.27 1047.35,1110.45 1034.60,1111.58 1032.81,1109.66 1030.75,1109.26 1027.92,1109.23 1024.31,1109.57 1019.93,1110.28 1017.56,1097.70 1019.36,1097.08 1019.64,1096.66 1019.51,1096.18 1018.96,1095.63 1018.01,1095.01 1024.26,1083.84 1028.02,1085.82 1031.17,1087.21 1033.72,1088.01 1035.66,1088.23 1037.00,1087.85">
+        <request index="0"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="1"  response="0000000000000000" foes="1110100011000000" cont="0"/>
+        <request index="2"  response="0000000000000000" foes="1110011111000000" cont="0"/>
+        <request index="3"  response="0000000000000000" foes="1110011111000000" cont="0"/>
+        <request index="4"  response="0000000000000000" foes="1000011000000000" cont="0"/>
+        <request index="5"  response="0000000000000000" foes="1000011000000000" cont="0"/>
+        <request index="6"  response="0000000000001110" foes="1000111000001110" cont="1"/>
+        <request index="7"  response="0000000000001110" foes="0110111000001110" cont="1"/>
+        <request index="8"  response="0000000000001100" foes="0110000000001100" cont="0"/>
+        <request index="9"  response="0000000011111100" foes="1110000011111100" cont="0"/>
+        <request index="10" response="0000000011111100" foes="1110000011111100" cont="0"/>
+        <request index="11" response="0000000011000010" foes="1110000011000010" cont="0"/>
+        <request index="12" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="13" response="0000111110001110" foes="0000111110001110" cont="0"/>
+        <request index="14" response="0000111110001110" foes="0000111110001110" cont="0"/>
+        <request index="15" response="0000111001111110" foes="0000111001111110" cont="0"/>
+    </junction>
+    <junction id="J_M5" type="traffic_light" x="1130.00" y="700.00" incLanes="R_P6_M5_0 R_P6_M5_1 R_G4_IN_0 R_G4_IN_1 R_M4_M5_0 R_M4_M5_1 R_M1_M5_0 R_M1_M5_1 R_M1_M5_2" intLanes=":J_M5_0_0 :J_M5_1_0 :J_M5_2_0 :J_M5_2_1 :J_M5_21_0 :J_M5_5_0 :J_M5_6_0 :J_M5_6_1 :J_M5_6_2 :J_M5_22_0 :J_M5_23_0 :J_M5_11_0 :J_M5_12_0 :J_M5_12_1 :J_M5_24_0 :J_M5_25_0 :J_M5_16_0 :J_M5_17_0 :J_M5_18_0 :J_M5_18_1 :J_M5_26_0" shape="1125.74,686.42 1138.37,688.49 1138.40,691.02 1138.80,691.88 1139.47,692.47 1140.41,692.79 1141.61,692.84 1142.43,705.61 1140.38,705.88 1138.66,706.38 1137.29,707.13 1136.26,708.11 1135.57,709.34 1135.22,710.81 1122.50,709.37 1121.43,708.17 1119.88,708.66 1117.64,709.87 1114.71,711.81 1111.11,714.47 1109.16,711.93 1110.48,710.58 1110.54,710.10 1110.20,709.76 1109.47,709.55 1108.33,709.48 1108.44,690.28 1113.55,690.20 1117.77,689.89 1121.09,689.36 1123.53,688.61 1125.08,687.63">
+        <request index="0"  response="000000000000111000000" foes="000000000000111000000" cont="0"/>
+        <request index="1"  response="111110000001111000000" foes="111111100001111000000" cont="0"/>
+        <request index="2"  response="111100000011111000000" foes="111101100011111000000" cont="0"/>
+        <request index="3"  response="111100000011111000000" foes="111101100011111000000" cont="0"/>
+        <request index="4"  response="111000011011111000000" foes="111000011011111000000" cont="1"/>
+        <request index="5"  response="000000000000000000000" foes="000000011000000000000" cont="0"/>
+        <request index="6"  response="000000000000000010000" foes="100000111000000011111" cont="0"/>
+        <request index="7"  response="000000000000000010000" foes="100000111000000011111" cont="0"/>
+        <request index="8"  response="000000100000000010000" foes="100000111000000011111" cont="0"/>
+        <request index="9"  response="011111100000000010000" foes="011111111000000011110" cont="1"/>
+        <request index="10" response="011001100000000010000" foes="011001111000000011100" cont="1"/>
+        <request index="11" response="011000000000000000000" foes="011000000000000000000" cont="0"/>
+        <request index="12" response="111000000011111100000" foes="111000000011111110000" cont="0"/>
+        <request index="13" response="111000000011111100000" foes="111000000011111110000" cont="0"/>
+        <request index="14" response="111000000011111001110" foes="111000000011111001110" cont="1"/>
+        <request index="15" response="000110000011000001110" foes="000110000011000001110" cont="1"/>
+        <request index="16" response="000001000000000000000" foes="000001000001000000010" cont="0"/>
+        <request index="17" response="000001000000000000000" foes="000001000001000001110" cont="0"/>
+        <request index="18" response="000000100000000000000" foes="000000111111000011110" cont="0"/>
+        <request index="19" response="000000100000000010000" foes="000000111111000011110" cont="0"/>
+        <request index="20" response="000000100000111010000" foes="000000111000111011110" cont="1"/>
+    </junction>
+    <junction id="J_M6" type="traffic_light" x="1080.00" y="310.00" incLanes="R_G6_IN_0 R_G6_IN_1 R_P6_M6_0 R_P6_M6_1 R_M7_M6_0 R_M7_M6_1" intLanes=":J_M6_0_0 :J_M6_1_0 :J_M6_1_1 :J_M6_3_0 :J_M6_3_1 :J_M6_9_0 :J_M6_6_0 :J_M6_6_1 :J_M6_8_0" shape="1075.27,300.74 1087.84,303.18 1087.51,306.51 1087.63,308.00 1087.92,309.37 1088.40,310.62 1089.07,311.75 1078.61,319.13 1077.08,317.72 1076.08,317.25 1074.91,316.93 1073.59,316.77 1072.11,316.77 1071.53,303.98 1073.34,303.56 1074.04,303.10 1074.59,302.48 1075.00,301.69">
+        <request index="0" response="000000000" foes="000000000" cont="0"/>
+        <request index="1" response="000000000" foes="111100000" cont="0"/>
+        <request index="2" response="000000000" foes="111100000" cont="0"/>
+        <request index="3" response="000000000" foes="100000000" cont="0"/>
+        <request index="4" response="000000000" foes="100000000" cont="0"/>
+        <request index="5" response="000000110" foes="100000110" cont="1"/>
+        <request index="6" response="000000110" foes="000000110" cont="0"/>
+        <request index="7" response="000000110" foes="000000110" cont="0"/>
+        <request index="8" response="000111110" foes="000111110" cont="0"/>
+    </junction>
+    <junction id="J_M7" type="traffic_light" x="680.00" y="290.00" incLanes="R_M6_M7_0 R_M6_M7_1 R_M1_M7_0 R_M1_M7_1 R_M8_M7_0 R_M8_M7_1 R_G7_IN_0 R_G7_IN_1" intLanes=":J_M7_0_0 :J_M7_1_0 :J_M7_1_1 :J_M7_16_0 :J_M7_4_0 :J_M7_5_0 :J_M7_5_1 :J_M7_17_0 :J_M7_8_0 :J_M7_9_0 :J_M7_9_1 :J_M7_18_0 :J_M7_12_0 :J_M7_13_0 :J_M7_13_1 :J_M7_19_0" shape="693.58,285.52 691.73,298.19 689.60,298.30 688.93,298.74 688.50,299.42 688.34,300.36 688.43,301.55 675.81,303.68 675.36,301.68 674.75,300.07 673.99,298.85 673.06,298.03 671.98,297.60 670.73,297.57 669.20,284.86 671.52,284.13 672.32,283.48 672.87,282.63 673.19,281.59 673.26,280.35 686.06,279.91 686.96,282.55 688.02,283.58 689.47,284.42 691.33,285.07">
+        <request index="0"  response="0000000001100000" foes="0000000001100000" cont="0"/>
+        <request index="1"  response="1111000011100000" foes="1111100011100000" cont="0"/>
+        <request index="2"  response="1111000011100000" foes="1111100011100000" cont="0"/>
+        <request index="3"  response="1110011011100000" foes="1110011011100000" cont="1"/>
+        <request index="4"  response="0000000000000000" foes="0000011000000000" cont="0"/>
+        <request index="5"  response="0000000000001000" foes="1000111000001111" cont="0"/>
+        <request index="6"  response="0000100000001000" foes="1000111000001111" cont="0"/>
+        <request index="7"  response="0110100000001000" foes="0110111000001110" cont="1"/>
+        <request index="8"  response="0110000000000000" foes="0110000000000000" cont="0"/>
+        <request index="9"  response="1110000011110000" foes="1110000011111000" cont="0"/>
+        <request index="10" response="1110000011110000" foes="1110000011111000" cont="0"/>
+        <request index="11" response="1110000011100110" foes="1110000011100110" cont="1"/>
+        <request index="12" response="0000000000000000" foes="0000000000000110" cont="0"/>
+        <request index="13" response="0000100000000000" foes="0000111110001110" cont="0"/>
+        <request index="14" response="0000100000001000" foes="0000111110001110" cont="0"/>
+        <request index="15" response="0000100001101000" foes="0000111001101110" cont="1"/>
+    </junction>
+    <junction id="J_M8" type="traffic_light" x="310.00" y="370.00" incLanes="R_M7_M8_0 R_M7_M8_1 R_M2_M8_0 R_M2_M8_1 R_P5_M8_1W_0 R_G8_IN_0 R_G8_IN_1" intLanes=":J_M8_0_0 :J_M8_0_1 :J_M8_11_0 :J_M8_3_0 :J_M8_4_0 :J_M8_5_0 :J_M8_6_0 :J_M8_7_0 :J_M8_8_0 :J_M8_9_0 :J_M8_9_1" shape="317.56,360.90 321.42,373.11 328.16,418.85 315.71,421.80 314.92,421.91 311.72,422.01 304.04,375.82 305.36,363.09 307.99,363.28 309.95,363.22 311.56,362.93 313.14,362.44 315.04,361.76">
+        <request index="0"  response="00000000000" foes="00010010000" cont="0"/>
+        <request index="1"  response="00000000000" foes="00010010000" cont="0"/>
+        <request index="2"  response="11100000000" foes="11101010000" cont="1"/>
+        <request index="3"  response="11000000000" foes="11000000000" cont="0"/>
+        <request index="4"  response="11000000111" foes="11011000111" cont="0"/>
+        <request index="5"  response="00000000000" foes="00000000000" cont="0"/>
+        <request index="6"  response="11100010100" foes="11100010100" cont="0"/>
+        <request index="7"  response="11100010011" foes="11100010011" cont="0"/>
+        <request index="8"  response="00000000000" foes="00011000100" cont="0"/>
+        <request index="9"  response="00000000000" foes="00011011100" cont="0"/>
+        <request index="10" response="00000000000" foes="00011011100" cont="0"/>
+    </junction>
+    <junction id="J_P1" type="priority" x="660.00" y="895.00" incLanes="R_M1_P1_0 R_M1_P1_1 R_RB_E_S_0 R_RB_E_S_1" intLanes=":J_P1_0_0 :J_P1_0_1 :J_P1_2_0 :J_P1_2_1 :J_P1_4_0 :J_P1_4_1" shape="661.01,880.31 672.13,886.65 671.47,888.65 671.63,889.41 672.12,890.02 672.95,890.46 674.10,890.75 673.10,897.07 668.85,896.35 665.68,895.77 663.06,895.41 660.43,895.31 657.26,895.52 653.01,896.11 652.01,889.78 654.77,888.45 656.24,887.10 657.77,885.30 659.36,883.03">
+        <request index="0" response="010000" foes="010000" cont="0"/>
+        <request index="1" response="110000" foes="110000" cont="0"/>
+        <request index="2" response="000000" foes="000000" cont="0"/>
+        <request index="3" response="000000" foes="000000" cont="0"/>
+        <request index="4" response="000000" foes="000011" cont="0"/>
+        <request index="5" response="000000" foes="000010" cont="0"/>
+    </junction>
+    <junction id="J_P2" type="priority" x="595.00" y="960.00" incLanes="R_RB_S_W_0 R_RB_S_W_1 R_P5_P2_0" intLanes=":J_P2_0_0 :J_P2_1_0 :J_P2_1_1 :J_P2_3_0" shape="589.95,950.96 596.27,951.96 595.82,954.59 595.47,956.55 595.25,958.17 595.20,959.80 595.33,961.75 595.69,964.38 589.37,965.38 588.46,963.01 587.62,962.02 586.54,961.17 585.21,960.45 583.62,959.86 585.50,953.74 587.70,953.95 588.53,953.63 589.18,953.03 589.65,952.14">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="1000" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0010" foes="0010" cont="0"/>
+    </junction>
+    <junction id="J_P3" type="priority" x="660.00" y="1025.00" incLanes="R_M3_P3_0 R_M3_P3_1 R_RB_W_N_0 R_RB_W_N_1" intLanes=":J_P3_0_0 :J_P3_0_1 :J_P3_2_0 :J_P3_2_1 :J_P3_4_0 :J_P3_4_1" shape="663.95,1024.37 664.95,1030.70 658.46,1031.88 653.74,1033.09 649.93,1034.40 646.17,1035.92 641.60,1037.74 635.36,1039.96 631.31,1027.82 633.02,1026.92 633.27,1026.42 633.10,1025.89 632.52,1025.33 631.54,1024.74 632.64,1018.12 638.80,1021.27 643.58,1023.51 647.72,1024.90 651.99,1025.47 657.14,1025.28">
+        <request index="0" response="010000" foes="010000" cont="0"/>
+        <request index="1" response="110000" foes="110000" cont="0"/>
+        <request index="2" response="000000" foes="000000" cont="0"/>
+        <request index="3" response="000000" foes="000000" cont="0"/>
+        <request index="4" response="000000" foes="000011" cont="0"/>
+        <request index="5" response="000000" foes="000010" cont="0"/>
+    </junction>
+    <junction id="J_P4" type="priority" x="725.00" y="960.00" incLanes="R_M5_P4_1W_0 R_M4_P4_0 R_M4_P4_1 R_RB_N_E_0 R_RB_N_E_1" intLanes=":J_P4_0_0 :J_P4_1_0 :J_P4_2_0 :J_P4_2_1 :J_P4_4_0 :J_P4_5_0 :J_P4_5_1" shape="734.81,951.17 736.31,954.00 734.93,955.24 734.97,955.85 735.50,956.45 736.52,957.05 738.02,957.64 733.93,969.77 731.75,969.50 730.93,969.80 730.28,970.39 729.81,971.27 729.51,972.44 723.19,971.44 723.89,967.02 724.36,963.73 724.57,960.99 724.51,958.25 724.16,954.95 723.50,950.54 729.82,949.54 730.66,951.47 731.38,951.92 732.32,952.02 733.46,951.77">
+        <request index="0" response="0100100" foes="0100100" cont="0"/>
+        <request index="1" response="0001100" foes="0001100" cont="0"/>
+        <request index="2" response="0100000" foes="0100011" cont="0"/>
+        <request index="3" response="1100000" foes="1100010" cont="0"/>
+        <request index="4" response="0000000" foes="0000000" cont="0"/>
+        <request index="5" response="0000000" foes="0001101" cont="0"/>
+        <request index="6" response="0000000" foes="0001000" cont="0"/>
+    </junction>
+    <junction id="J_P5" type="priority" x="400.00" y="930.00" incLanes="R_P2_P5_0 R_M2_P5_0 R_M2_P5_1" intLanes=":J_P5_0_0 :J_P5_1_0 :J_P5_1_1 :J_P5_3_0 :J_P5_4_0" shape="405.37,926.84 405.32,933.24 401.90,933.04 398.96,932.49 396.49,931.59 394.49,930.35 392.97,928.76 391.92,926.82 401.56,923.97 402.36,925.55 402.93,926.11 403.63,926.51 404.44,926.76">
+        <request index="0" response="10000" foes="10000" cont="0"/>
+        <request index="1" response="10000" foes="10000" cont="0"/>
+        <request index="2" response="10000" foes="10000" cont="0"/>
+        <request index="3" response="00000" foes="00000" cont="0"/>
+        <request index="4" response="00000" foes="00111" cont="0"/>
+    </junction>
+    <junction id="J_P6" type="priority" x="1190.00" y="510.00" incLanes="R_G5_IN_0 R_G5_IN_1 R_M5_P6_0 R_M5_P6_1 R_M6_P6_0 R_M6_P6_1" intLanes=":J_P6_0_0 :J_P6_1_0 :J_P6_1_1 :J_P6_3_0 :J_P6_3_1 :J_P6_5_0 :J_P6_6_0 :J_P6_7_0" shape="1197.04,503.02 1198.07,515.78 1195.76,516.24 1194.83,516.67 1194.04,517.22 1193.40,517.90 1192.90,518.71 1181.37,513.15 1182.07,510.80 1182.14,509.54 1182.01,508.23 1181.70,506.86 1181.19,505.43 1193.03,500.55 1193.97,502.02 1194.59,502.52 1195.31,502.85 1196.13,503.01">
+        <request index="0" response="00000000" foes="00000000" cont="0"/>
+        <request index="1" response="00000000" foes="11100000" cont="0"/>
+        <request index="2" response="00000000" foes="11100000" cont="0"/>
+        <request index="3" response="00000000" foes="10000000" cont="0"/>
+        <request index="4" response="00000000" foes="10000000" cont="0"/>
+        <request index="5" response="00000110" foes="10000110" cont="0"/>
+        <request index="6" response="00000110" foes="00000110" cont="0"/>
+        <request index="7" response="00111110" foes="00111110" cont="0"/>
+    </junction>
+
+    <junction id=":J_M1_18_0" type="internal" x="726.03" y="718.72" incLanes=":J_M1_4_0 R_M2_M1_0 R_M2_M1_1 R_M2_M1_2" intLanes=":J_M1_6_0 :J_M1_6_1 :J_M1_8_0 :J_M1_9_0 :J_M1_10_0 :J_M1_10_1 :J_M1_10_2 :J_M1_15_0 :J_M1_15_1 :J_M1_17_0"/>
+    <junction id=":J_M1_19_0" type="internal" x="719.39" y="729.77" incLanes=":J_M1_8_0 R_M7_M1_0 R_M7_M1_1" intLanes=":J_M1_1_0 :J_M1_1_1 :J_M1_1_2 :J_M1_4_0 :J_M1_10_0 :J_M1_10_1 :J_M1_10_2 :J_M1_13_0 :J_M1_14_0 :J_M1_15_0 :J_M1_15_1"/>
+    <junction id=":J_M1_20_0" type="internal" x="710.32" y="722.92" incLanes=":J_M1_13_0 R_M5_M1_0 R_M5_M1_1 R_M5_M1_2" intLanes=":J_M1_0_0 :J_M1_1_0 :J_M1_1_1 :J_M1_1_2 :J_M1_6_0 :J_M1_6_1 :J_M1_8_0 :J_M1_15_0 :J_M1_15_1 :J_M1_17_0"/>
+    <junction id=":J_M1_21_0" type="internal" x="718.81" y="710.84" incLanes=":J_M1_17_0 R_P1_M1_0 R_P1_M1_1" intLanes=":J_M1_1_0 :J_M1_1_1 :J_M1_1_2 :J_M1_4_0 :J_M1_5_0 :J_M1_6_0 :J_M1_6_1 :J_M1_10_0 :J_M1_10_1 :J_M1_10_2 :J_M1_13_0"/>
+    <junction id=":J_M2_17_0" type="internal" x="366.72" y="758.95" incLanes=":J_M2_3_0 R_G1_IN_0 R_G1_IN_1" intLanes=":J_M2_5_0 :J_M2_5_1 :J_M2_7_0 :J_M2_8_0 :J_M2_9_0 :J_M2_9_1 :J_M2_9_2 :J_M2_14_0 :J_M2_14_1 :J_M2_16_0"/>
+    <junction id=":J_M2_18_0" type="internal" x="361.92" y="768.93" incLanes=":J_M2_7_0 R_M8_M2_0 R_M8_M2_1" intLanes=":J_M2_1_0 :J_M2_1_1 :J_M2_3_0 :J_M2_9_0 :J_M2_9_1 :J_M2_9_2 :J_M2_12_0 :J_M2_13_0 :J_M2_14_0 :J_M2_14_1"/>
+    <junction id=":J_M2_19_0" type="internal" x="355.13" y="760.84" incLanes=":J_M2_12_0 R_M1_M2_0 R_M1_M2_1" intLanes=":J_M2_0_0 :J_M2_1_0 :J_M2_1_1 :J_M2_5_0 :J_M2_5_1 :J_M2_7_0 :J_M2_14_0 :J_M2_14_1 :J_M2_16_0"/>
+    <junction id=":J_M2_20_0" type="internal" x="359.15" y="753.26" incLanes=":J_M2_16_0 R_P5_M2_0 R_P5_M2_1" intLanes=":J_M2_1_0 :J_M2_1_1 :J_M2_3_0 :J_M2_4_0 :J_M2_5_0 :J_M2_5_1 :J_M2_9_0 :J_M2_9_1 :J_M2_9_2 :J_M2_12_0"/>
+    <junction id=":J_M3_8_0" type="internal" x="454.49" y="1128.25" incLanes=":J_M3_2_0 R_G2_IN_0 R_G2_IN_1" intLanes=":J_M3_4_0 :J_M3_6_0 :J_M3_6_1"/>
+    <junction id=":J_M4_16_0" type="internal" x="1041.66" y="1107.71" incLanes=":J_M4_6_0 R_M5_M4_0 R_M5_M4_1" intLanes=":J_M4_0_0 :J_M4_1_0 :J_M4_2_0 :J_M4_2_1 :J_M4_9_0 :J_M4_9_1 :J_M4_11_0 :J_M4_15_0"/>
+    <junction id=":J_M4_17_0" type="internal" x="1041.69" y="1108.41" incLanes=":J_M4_7_0 R_M5_M4_0 R_M5_M4_1" intLanes=":J_M4_1_0 :J_M4_2_0 :J_M4_2_1 :J_M4_9_0 :J_M4_9_1 :J_M4_11_0 :J_M4_12_0 :J_M4_13_0 :J_M4_13_1"/>
+    <junction id=":J_M5_21_0" type="internal" x="1130.32" y="693.32" incLanes=":J_M5_4_0 R_M4_M5_0 R_M4_M5_1" intLanes=":J_M5_6_0 :J_M5_6_1 :J_M5_6_2 :J_M5_9_0 :J_M5_10_0 :J_M5_11_0 :J_M5_12_0 :J_M5_12_1 :J_M5_18_0 :J_M5_18_1 :J_M5_20_0"/>
+    <junction id=":J_M5_22_0" type="internal" x="1137.00" y="698.93" incLanes=":J_M5_9_0 R_M1_M5_0 R_M1_M5_1" intLanes=":J_M5_1_0 :J_M5_2_0 :J_M5_2_1 :J_M5_4_0 :J_M5_12_0 :J_M5_12_1 :J_M5_14_0 :J_M5_15_0 :J_M5_16_0 :J_M5_17_0 :J_M5_18_0 :J_M5_18_1"/>
+    <junction id=":J_M5_23_0" type="internal" x="1135.34" y="699.07" incLanes=":J_M5_10_0 R_M1_M5_0 R_M1_M5_1" intLanes=":J_M5_2_0 :J_M5_2_1 :J_M5_4_0 :J_M5_12_0 :J_M5_12_1 :J_M5_14_0 :J_M5_15_0 :J_M5_17_0 :J_M5_18_0 :J_M5_18_1"/>
+    <junction id=":J_M5_24_0" type="internal" x="1130.04" y="707.85" incLanes=":J_M5_14_0 R_P6_M5_0 R_P6_M5_1" intLanes=":J_M5_0_0 :J_M5_1_0 :J_M5_2_0 :J_M5_2_1 :J_M5_6_0 :J_M5_6_1 :J_M5_6_2 :J_M5_9_0 :J_M5_10_0 :J_M5_18_0 :J_M5_18_1 :J_M5_20_0"/>
+    <junction id=":J_M5_25_0" type="internal" x="1129.95" y="708.33" incLanes=":J_M5_15_0 R_P6_M5_0 R_P6_M5_1" intLanes=":J_M5_1_0 :J_M5_2_0 :J_M5_2_1 :J_M5_9_0 :J_M5_10_0 :J_M5_16_0 :J_M5_17_0"/>
+    <junction id=":J_M5_26_0" type="internal" x="1118.77" y="700.60" incLanes=":J_M5_20_0 R_G4_IN_0 R_G4_IN_1" intLanes=":J_M5_1_0 :J_M5_2_0 :J_M5_2_1 :J_M5_4_0 :J_M5_5_0 :J_M5_6_0 :J_M5_6_1 :J_M5_6_2 :J_M5_12_0 :J_M5_12_1 :J_M5_14_0"/>
+    <junction id=":J_M6_9_0" type="internal" x="1083.15" y="312.35" incLanes=":J_M6_5_0 R_G6_IN_0 R_G6_IN_1" intLanes=":J_M6_1_0 :J_M6_1_1 :J_M6_8_0"/>
+    <junction id=":J_M7_16_0" type="internal" x="687.64" y="290.25" incLanes=":J_M7_3_0 R_M8_M7_0 R_M8_M7_1" intLanes=":J_M7_5_0 :J_M7_5_1 :J_M7_7_0 :J_M7_8_0 :J_M7_9_0 :J_M7_9_1 :J_M7_13_0 :J_M7_13_1 :J_M7_15_0"/>
+    <junction id=":J_M7_17_0" type="internal" x="682.03" y="296.59" incLanes=":J_M7_7_0 R_G7_IN_0 R_G7_IN_1" intLanes=":J_M7_1_0 :J_M7_1_1 :J_M7_3_0 :J_M7_9_0 :J_M7_9_1 :J_M7_11_0 :J_M7_12_0 :J_M7_13_0 :J_M7_13_1"/>
+    <junction id=":J_M7_18_0" type="internal" x="674.41" y="291.68" incLanes=":J_M7_11_0 R_M6_M7_0 R_M6_M7_1" intLanes=":J_M7_0_0 :J_M7_1_0 :J_M7_1_1 :J_M7_5_0 :J_M7_5_1 :J_M7_7_0 :J_M7_13_0 :J_M7_13_1 :J_M7_15_0"/>
+    <junction id=":J_M7_19_0" type="internal" x="678.98" y="284.61" incLanes=":J_M7_15_0 R_M1_M7_0 R_M1_M7_1" intLanes=":J_M7_1_0 :J_M7_1_1 :J_M7_3_0 :J_M7_4_0 :J_M7_5_0 :J_M7_5_1 :J_M7_9_0 :J_M7_9_1 :J_M7_11_0"/>
+    <junction id=":J_M8_11_0" type="internal" x="317.98" y="366.70" incLanes=":J_M8_2_0 R_G8_IN_0 R_G8_IN_1" intLanes=":J_M8_4_0 :J_M8_5_0 :J_M8_6_0 :J_M8_8_0 :J_M8_9_0 :J_M8_9_1"/>
+
+    <connection from="R_G1_IN" to="R_M2_P5" fromLane="0" toLane="0" via=":J_M2_8_0" tl="J_M2" linkIndex="8" dir="l" state="O"/>
+    <connection from="R_G1_IN" to="R_M2_M1" fromLane="0" toLane="0" via=":J_M2_9_0" tl="J_M2" linkIndex="9" dir="s" state="O"/>
+    <connection from="R_G1_IN" to="R_M2_M1" fromLane="1" toLane="1" via=":J_M2_9_1" tl="J_M2" linkIndex="10" dir="s" state="O"/>
+    <connection from="R_G1_IN" to="R_M2_M1" fromLane="1" toLane="2" via=":J_M2_9_2" tl="J_M2" linkIndex="11" dir="s" state="O"/>
+    <connection from="R_G1_IN" to="R_M2_M8" fromLane="1" toLane="1" via=":J_M2_12_0" tl="J_M2" linkIndex="12" dir="r" state="o"/>
+    <connection from="R_G2_IN" to="R_M3_M4" fromLane="0" toLane="0" via=":J_M3_5_0" tl="J_M3" linkIndex="5" dir="l" state="O"/>
+    <connection from="R_G2_IN" to="R_M3_P3" fromLane="0" toLane="0" via=":J_M3_6_0" tl="J_M3" linkIndex="6" dir="L" state="O"/>
+    <connection from="R_G2_IN" to="R_M3_P3" fromLane="1" toLane="1" via=":J_M3_6_1" tl="J_M3" linkIndex="7" dir="L" state="O"/>
+    <connection from="R_G3_IN" to="R_M4_M5" fromLane="0" toLane="0" via=":J_M4_4_0" tl="J_M4" linkIndex="4" dir="s" state="O"/>
+    <connection from="R_G3_IN" to="R_M4_M5" fromLane="1" toLane="1" via=":J_M4_4_1" tl="J_M4" linkIndex="5" dir="s" state="O"/>
+    <connection from="R_G3_IN" to="R_M4_P4" fromLane="1" toLane="1" via=":J_M4_6_0" tl="J_M4" linkIndex="6" dir="R" state="o"/>
+    <connection from="R_G3_IN" to="R_M4_M3" fromLane="1" toLane="1" via=":J_M4_7_0" tl="J_M4" linkIndex="7" dir="r" state="o"/>
+    <connection from="R_G4_IN" to="R_M5_P6" fromLane="0" toLane="0" via=":J_M5_5_0" tl="J_M5" linkIndex="5" dir="l" state="O"/>
+    <connection from="R_G4_IN" to="R_M5_M1" fromLane="0" toLane="0" via=":J_M5_6_0" tl="J_M5" linkIndex="6" dir="s" state="O"/>
+    <connection from="R_G4_IN" to="R_M5_M1" fromLane="1" toLane="1" via=":J_M5_6_1" tl="J_M5" linkIndex="7" dir="s" state="O"/>
+    <connection from="R_G4_IN" to="R_M5_M1" fromLane="1" toLane="2" via=":J_M5_6_2" tl="J_M5" linkIndex="8" dir="s" state="O"/>
+    <connection from="R_G4_IN" to="R_M5_P4_1W" fromLane="1" toLane="0" via=":J_M5_9_0" tl="J_M5" linkIndex="9" dir="R" state="o"/>
+    <connection from="R_G4_IN" to="R_M5_M4" fromLane="1" toLane="1" via=":J_M5_10_0" tl="J_M5" linkIndex="10" dir="r" state="o"/>
+    <connection from="R_G5_IN" to="R_P6_M6" fromLane="0" toLane="0" via=":J_P6_0_0" dir="l" state="M"/>
+    <connection from="R_G5_IN" to="R_P6_M5" fromLane="0" toLane="0" via=":J_P6_1_0" dir="r" state="M"/>
+    <connection from="R_G5_IN" to="R_P6_M5" fromLane="1" toLane="1" via=":J_P6_1_1" dir="r" state="M"/>
+    <connection from="R_G6_IN" to="R_M6_M7" fromLane="0" toLane="0" via=":J_M6_0_0" tl="J_M6" linkIndex="0" dir="l" state="O"/>
+    <connection from="R_G6_IN" to="R_M6_P6" fromLane="0" toLane="0" via=":J_M6_1_0" tl="J_M6" linkIndex="1" dir="r" state="O"/>
+    <connection from="R_G6_IN" to="R_M6_P6" fromLane="1" toLane="1" via=":J_M6_1_1" tl="J_M6" linkIndex="2" dir="r" state="O"/>
+    <connection from="R_G7_IN" to="R_M7_M8" fromLane="0" toLane="0" via=":J_M7_12_0" tl="J_M7" linkIndex="12" dir="l" state="O"/>
+    <connection from="R_G7_IN" to="R_M7_M1" fromLane="0" toLane="0" via=":J_M7_13_0" tl="J_M7" linkIndex="13" dir="s" state="O"/>
+    <connection from="R_G7_IN" to="R_M7_M1" fromLane="1" toLane="1" via=":J_M7_13_1" tl="J_M7" linkIndex="14" dir="s" state="O"/>
+    <connection from="R_G7_IN" to="R_M7_M6" fromLane="1" toLane="1" via=":J_M7_15_0" tl="J_M7" linkIndex="15" dir="r" state="o"/>
+    <connection from="R_G8_IN" to="R_M8_M2" fromLane="0" toLane="1" via=":J_M8_8_0" tl="J_M8" linkIndex="8" dir="l" state="O"/>
+    <connection from="R_G8_IN" to="R_M8_M7" fromLane="0" toLane="0" via=":J_M8_9_0" tl="J_M8" linkIndex="9" dir="s" state="O"/>
+    <connection from="R_G8_IN" to="R_M8_M7" fromLane="1" toLane="1" via=":J_M8_9_1" tl="J_M8" linkIndex="10" dir="s" state="O"/>
+    <connection from="R_M1_M2" to="R_M2_M8" fromLane="0" toLane="0" via=":J_M2_0_0" tl="J_M2" linkIndex="0" dir="l" state="O"/>
+    <connection from="R_M1_M2" to="R_G1_OUT" fromLane="0" toLane="0" via=":J_M2_1_0" tl="J_M2" linkIndex="1" dir="s" state="O"/>
+    <connection from="R_M1_M2" to="R_G1_OUT" fromLane="1" toLane="1" via=":J_M2_1_1" tl="J_M2" linkIndex="2" dir="s" state="O"/>
+    <connection from="R_M1_M2" to="R_M2_P5" fromLane="2" toLane="1" via=":J_M2_3_0" tl="J_M2" linkIndex="3" dir="r" state="o"/>
+    <connection from="R_M1_M5" to="R_M5_P4_1W" fromLane="0" toLane="0" via=":J_M5_16_0" tl="J_M5" linkIndex="16" dir="l" state="O"/>
+    <connection from="R_M1_M5" to="R_M5_M4" fromLane="0" toLane="0" via=":J_M5_17_0" tl="J_M5" linkIndex="17" dir="l" state="O"/>
+    <connection from="R_M1_M5" to="R_G4_OUT" fromLane="0" toLane="0" via=":J_M5_18_0" tl="J_M5" linkIndex="18" dir="s" state="O"/>
+    <connection from="R_M1_M5" to="R_G4_OUT" fromLane="1" toLane="1" via=":J_M5_18_1" tl="J_M5" linkIndex="19" dir="s" state="O"/>
+    <connection from="R_M1_M5" to="R_M5_P6" fromLane="2" toLane="1" via=":J_M5_20_0" tl="J_M5" linkIndex="20" dir="r" state="o"/>
+    <connection from="R_M1_M7" to="R_M7_M6" fromLane="0" toLane="0" via=":J_M7_4_0" tl="J_M7" linkIndex="4" dir="l" state="O"/>
+    <connection from="R_M1_M7" to="R_G7_OUT" fromLane="0" toLane="0" via=":J_M7_5_0" tl="J_M7" linkIndex="5" dir="s" state="O"/>
+    <connection from="R_M1_M7" to="R_G7_OUT" fromLane="1" toLane="1" via=":J_M7_5_1" tl="J_M7" linkIndex="6" dir="s" state="O"/>
+    <connection from="R_M1_M7" to="R_M7_M8" fromLane="1" toLane="1" via=":J_M7_7_0" tl="J_M7" linkIndex="7" dir="r" state="o"/>
+    <connection from="R_M1_P1" to="R_RB_S_W" fromLane="0" toLane="0" via=":J_P1_0_0" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_M1_P1" to="R_RB_S_W" fromLane="1" toLane="1" via=":J_P1_0_1" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_M2_M1" to="R_M1_P1" fromLane="0" toLane="0" via=":J_M1_9_0" tl="J_M1" linkIndex="9" dir="l" state="O"/>
+    <connection from="R_M2_M1" to="R_M1_M5" fromLane="0" toLane="0" via=":J_M1_10_0" tl="J_M1" linkIndex="10" dir="s" state="O"/>
+    <connection from="R_M2_M1" to="R_M1_M5" fromLane="1" toLane="1" via=":J_M1_10_1" tl="J_M1" linkIndex="11" dir="s" state="O"/>
+    <connection from="R_M2_M1" to="R_M1_M5" fromLane="2" toLane="2" via=":J_M1_10_2" tl="J_M1" linkIndex="12" dir="s" state="O"/>
+    <connection from="R_M2_M1" to="R_M1_M7" fromLane="2" toLane="1" via=":J_M1_13_0" tl="J_M1" linkIndex="13" dir="r" state="o"/>
+    <connection from="R_M2_M8" to="R_M8_M7" fromLane="0" toLane="0" via=":J_M8_3_0" tl="J_M8" linkIndex="3" dir="l" state="o"/>
+    <connection from="R_M2_M8" to="R_G8_OUT" fromLane="1" toLane="1" via=":J_M8_4_0" tl="J_M8" linkIndex="4" dir="r" state="o"/>
+    <connection from="R_M2_P5" to="R_P5_P2" fromLane="0" toLane="0" via=":J_P5_3_0" dir="R" state="M"/>
+    <connection from="R_M2_P5" to="R_P5_M8_1W" fromLane="1" toLane="0" via=":J_P5_4_0" dir="r" state="M"/>
+    <connection from="R_M3_M4" to="R_G3_OUT" fromLane="0" toLane="0" via=":J_M4_8_0" tl="J_M4" linkIndex="8" dir="l" state="o"/>
+    <connection from="R_M3_M4" to="R_M4_M5" fromLane="0" toLane="0" via=":J_M4_9_0" tl="J_M4" linkIndex="9" dir="R" state="o"/>
+    <connection from="R_M3_M4" to="R_M4_M5" fromLane="1" toLane="1" via=":J_M4_9_1" tl="J_M4" linkIndex="10" dir="R" state="o"/>
+    <connection from="R_M3_M4" to="R_M4_P4" fromLane="1" toLane="1" via=":J_M4_11_0" tl="J_M4" linkIndex="11" dir="r" state="o"/>
+    <connection from="R_M3_P3" to="R_RB_N_E" fromLane="0" toLane="0" via=":J_P3_0_0" dir="s" state="m" visibility="9.00"/>
+    <connection from="R_M3_P3" to="R_RB_N_E" fromLane="1" toLane="1" via=":J_P3_0_1" dir="s" state="m" visibility="9.00"/>
+    <connection from="R_M4_M3" to="R_M3_P3" fromLane="0" toLane="0" via=":J_M3_3_0" tl="J_M3" linkIndex="3" dir="l" state="o"/>
+    <connection from="R_M4_M3" to="R_G2_OUT" fromLane="1" toLane="1" via=":J_M3_4_0" tl="J_M3" linkIndex="4" dir="r" state="o"/>
+    <connection from="R_M4_M5" to="R_G4_OUT" fromLane="0" toLane="0" via=":J_M5_11_0" tl="J_M5" linkIndex="11" dir="l" state="o"/>
+    <connection from="R_M4_M5" to="R_M5_P6" fromLane="0" toLane="0" via=":J_M5_12_0" tl="J_M5" linkIndex="12" dir="s" state="o"/>
+    <connection from="R_M4_M5" to="R_M5_P6" fromLane="1" toLane="1" via=":J_M5_12_1" tl="J_M5" linkIndex="13" dir="s" state="o"/>
+    <connection from="R_M4_M5" to="R_M5_M1" fromLane="1" toLane="2" via=":J_M5_14_0" tl="J_M5" linkIndex="14" dir="r" state="o"/>
+    <connection from="R_M4_M5" to="R_M5_P4_1W" fromLane="1" toLane="0" via=":J_M5_15_0" tl="J_M5" linkIndex="15" dir="r" state="o"/>
+    <connection from="R_M4_P4" to="R_RB_E_S" fromLane="0" toLane="0" via=":J_P4_2_0" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_M4_P4" to="R_RB_E_S" fromLane="1" toLane="1" via=":J_P4_2_1" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_M5_M1" to="R_M1_M7" fromLane="0" toLane="0" via=":J_M1_0_0" tl="J_M1" linkIndex="0" dir="l" state="O"/>
+    <connection from="R_M5_M1" to="R_M1_M2" fromLane="0" toLane="0" via=":J_M1_1_0" tl="J_M1" linkIndex="1" dir="s" state="O"/>
+    <connection from="R_M5_M1" to="R_M1_M2" fromLane="1" toLane="1" via=":J_M1_1_1" tl="J_M1" linkIndex="2" dir="s" state="O"/>
+    <connection from="R_M5_M1" to="R_M1_M2" fromLane="2" toLane="2" via=":J_M1_1_2" tl="J_M1" linkIndex="3" dir="s" state="O"/>
+    <connection from="R_M5_M1" to="R_M1_P1" fromLane="2" toLane="1" via=":J_M1_4_0" tl="J_M1" linkIndex="4" dir="r" state="o"/>
+    <connection from="R_M5_M4" to="R_M4_P4" fromLane="0" toLane="0" via=":J_M4_0_0" tl="J_M4" linkIndex="0" dir="l" state="O"/>
+    <connection from="R_M5_M4" to="R_M4_M3" fromLane="0" toLane="1" via=":J_M4_1_0" tl="J_M4" linkIndex="1" dir="L" state="O"/>
+    <connection from="R_M5_M4" to="R_G3_OUT" fromLane="0" toLane="0" via=":J_M4_2_0" tl="J_M4" linkIndex="2" dir="s" state="O"/>
+    <connection from="R_M5_M4" to="R_G3_OUT" fromLane="1" toLane="1" via=":J_M4_2_1" tl="J_M4" linkIndex="3" dir="s" state="O"/>
+    <connection from="R_M5_P4_1W" to="R_RB_E_S" fromLane="0" toLane="0" via=":J_P4_0_0" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_M5_P4_1W" to="R_P4_M4" fromLane="0" toLane="1" via=":J_P4_1_0" dir="r" state="m"/>
+    <connection from="R_M5_P6" to="R_G5_OUT" fromLane="0" toLane="0" via=":J_P6_3_0" dir="l" state="M"/>
+    <connection from="R_M5_P6" to="R_G5_OUT" fromLane="1" toLane="1" via=":J_P6_3_1" dir="l" state="M"/>
+    <connection from="R_M5_P6" to="R_P6_M6" fromLane="1" toLane="1" via=":J_P6_5_0" dir="r" state="m"/>
+    <connection from="R_M6_M7" to="R_G7_OUT" fromLane="0" toLane="0" via=":J_M7_0_0" tl="J_M7" linkIndex="0" dir="l" state="o"/>
+    <connection from="R_M6_M7" to="R_M7_M8" fromLane="0" toLane="0" via=":J_M7_1_0" tl="J_M7" linkIndex="1" dir="s" state="o"/>
+    <connection from="R_M6_M7" to="R_M7_M8" fromLane="1" toLane="1" via=":J_M7_1_1" tl="J_M7" linkIndex="2" dir="s" state="o"/>
+    <connection from="R_M6_M7" to="R_M7_M1" fromLane="1" toLane="1" via=":J_M7_3_0" tl="J_M7" linkIndex="3" dir="r" state="o"/>
+    <connection from="R_M6_P6" to="R_P6_M5" fromLane="0" toLane="0" via=":J_P6_6_0" dir="l" state="m"/>
+    <connection from="R_M6_P6" to="R_G5_OUT" fromLane="1" toLane="1" via=":J_P6_7_0" dir="r" state="m"/>
+    <connection from="R_M7_M1" to="R_M1_M2" fromLane="0" toLane="0" via=":J_M1_14_0" tl="J_M1" linkIndex="14" dir="l" state="o"/>
+    <connection from="R_M7_M1" to="R_M1_P1" fromLane="0" toLane="0" via=":J_M1_15_0" tl="J_M1" linkIndex="15" dir="s" state="o"/>
+    <connection from="R_M7_M1" to="R_M1_P1" fromLane="1" toLane="1" via=":J_M1_15_1" tl="J_M1" linkIndex="16" dir="s" state="o"/>
+    <connection from="R_M7_M1" to="R_M1_M5" fromLane="1" toLane="2" via=":J_M1_17_0" tl="J_M1" linkIndex="17" dir="r" state="o"/>
+    <connection from="R_M7_M6" to="R_M6_P6" fromLane="0" toLane="0" via=":J_M6_6_0" tl="J_M6" linkIndex="6" dir="l" state="o"/>
+    <connection from="R_M7_M6" to="R_M6_P6" fromLane="1" toLane="1" via=":J_M6_6_1" tl="J_M6" linkIndex="7" dir="l" state="o"/>
+    <connection from="R_M7_M6" to="R_G6_OUT" fromLane="1" toLane="1" via=":J_M6_8_0" tl="J_M6" linkIndex="8" dir="r" state="o"/>
+    <connection from="R_M7_M8" to="R_G8_OUT" fromLane="0" toLane="0" via=":J_M8_0_0" tl="J_M8" linkIndex="0" dir="s" state="O"/>
+    <connection from="R_M7_M8" to="R_G8_OUT" fromLane="1" toLane="1" via=":J_M8_0_1" tl="J_M8" linkIndex="1" dir="s" state="O"/>
+    <connection from="R_M7_M8" to="R_M8_M2" fromLane="1" toLane="1" via=":J_M8_2_0" tl="J_M8" linkIndex="2" dir="r" state="o"/>
+    <connection from="R_M8_M2" to="R_G1_OUT" fromLane="0" toLane="0" via=":J_M2_13_0" tl="J_M2" linkIndex="13" dir="l" state="o"/>
+    <connection from="R_M8_M2" to="R_M2_P5" fromLane="0" toLane="0" via=":J_M2_14_0" tl="J_M2" linkIndex="14" dir="s" state="o"/>
+    <connection from="R_M8_M2" to="R_M2_P5" fromLane="1" toLane="1" via=":J_M2_14_1" tl="J_M2" linkIndex="15" dir="s" state="o"/>
+    <connection from="R_M8_M2" to="R_M2_M1" fromLane="1" toLane="2" via=":J_M2_16_0" tl="J_M2" linkIndex="16" dir="r" state="o"/>
+    <connection from="R_M8_M7" to="R_M7_M1" fromLane="0" toLane="0" via=":J_M7_8_0" tl="J_M7" linkIndex="8" dir="l" state="o"/>
+    <connection from="R_M8_M7" to="R_M7_M6" fromLane="0" toLane="0" via=":J_M7_9_0" tl="J_M7" linkIndex="9" dir="s" state="o"/>
+    <connection from="R_M8_M7" to="R_M7_M6" fromLane="1" toLane="1" via=":J_M7_9_1" tl="J_M7" linkIndex="10" dir="s" state="o"/>
+    <connection from="R_M8_M7" to="R_G7_OUT" fromLane="1" toLane="1" via=":J_M7_11_0" tl="J_M7" linkIndex="11" dir="r" state="o"/>
+    <connection from="R_P1_M1" to="R_M1_M5" fromLane="0" toLane="0" via=":J_M1_5_0" tl="J_M1" linkIndex="5" dir="l" state="o"/>
+    <connection from="R_P1_M1" to="R_M1_M7" fromLane="0" toLane="0" via=":J_M1_6_0" tl="J_M1" linkIndex="6" dir="s" state="o"/>
+    <connection from="R_P1_M1" to="R_M1_M7" fromLane="1" toLane="1" via=":J_M1_6_1" tl="J_M1" linkIndex="7" dir="s" state="o"/>
+    <connection from="R_P1_M1" to="R_M1_M2" fromLane="1" toLane="2" via=":J_M1_8_0" tl="J_M1" linkIndex="8" dir="r" state="o"/>
+    <connection from="R_P2_P5" to="R_P5_M8_1W" fromLane="0" toLane="0" via=":J_P5_0_0" dir="l" state="m"/>
+    <connection from="R_P2_P5" to="R_P5_M2" fromLane="0" toLane="0" via=":J_P5_1_0" dir="L" state="m"/>
+    <connection from="R_P2_P5" to="R_P5_M2" fromLane="0" toLane="1" via=":J_P5_1_1" dir="L" state="m"/>
+    <connection from="R_P3_M3" to="R_G2_OUT" fromLane="0" toLane="0" via=":J_M3_0_0" tl="J_M3" linkIndex="0" dir="R" state="O"/>
+    <connection from="R_P3_M3" to="R_G2_OUT" fromLane="1" toLane="1" via=":J_M3_0_1" tl="J_M3" linkIndex="1" dir="R" state="O"/>
+    <connection from="R_P3_M3" to="R_M3_M4" fromLane="1" toLane="1" via=":J_M3_2_0" tl="J_M3" linkIndex="2" dir="r" state="o"/>
+    <connection from="R_P4_M4" to="R_M4_M3" fromLane="0" toLane="0" via=":J_M4_12_0" tl="J_M4" linkIndex="12" dir="l" state="O"/>
+    <connection from="R_P4_M4" to="R_G3_OUT" fromLane="0" toLane="0" via=":J_M4_13_0" tl="J_M4" linkIndex="13" dir="L" state="o"/>
+    <connection from="R_P4_M4" to="R_G3_OUT" fromLane="1" toLane="1" via=":J_M4_13_1" tl="J_M4" linkIndex="14" dir="L" state="o"/>
+    <connection from="R_P4_M4" to="R_M4_M5" fromLane="1" toLane="1" via=":J_M4_15_0" tl="J_M4" linkIndex="15" dir="r" state="o"/>
+    <connection from="R_P5_M2" to="R_M2_M1" fromLane="0" toLane="0" via=":J_M2_4_0" tl="J_M2" linkIndex="4" dir="l" state="o"/>
+    <connection from="R_P5_M2" to="R_M2_M8" fromLane="0" toLane="0" via=":J_M2_5_0" tl="J_M2" linkIndex="5" dir="s" state="o"/>
+    <connection from="R_P5_M2" to="R_M2_M8" fromLane="1" toLane="1" via=":J_M2_5_1" tl="J_M2" linkIndex="6" dir="s" state="o"/>
+    <connection from="R_P5_M2" to="R_G1_OUT" fromLane="1" toLane="1" via=":J_M2_7_0" tl="J_M2" linkIndex="7" dir="r" state="o"/>
+    <connection from="R_P5_M8_1W" to="R_M8_M2" fromLane="0" toLane="0" via=":J_M8_5_0" tl="J_M8" linkIndex="5" dir="l" state="O"/>
+    <connection from="R_P5_M8_1W" to="R_M8_M7" fromLane="0" toLane="1" via=":J_M8_6_0" tl="J_M8" linkIndex="6" dir="L" state="o"/>
+    <connection from="R_P5_M8_1W" to="R_G8_OUT" fromLane="0" toLane="1" via=":J_M8_7_0" tl="J_M8" linkIndex="7" dir="r" state="o"/>
+    <connection from="R_P5_P2" to="R_RB_W_N" fromLane="0" toLane="0" via=":J_P2_3_0" dir="l" state="m" visibility="9.00"/>
+    <connection from="R_P6_M5" to="R_M5_M1" fromLane="0" toLane="0" via=":J_M5_0_0" tl="J_M5" linkIndex="0" dir="l" state="o"/>
+    <connection from="R_P6_M5" to="R_M5_P4_1W" fromLane="0" toLane="0" via=":J_M5_1_0" tl="J_M5" linkIndex="1" dir="L" state="o"/>
+    <connection from="R_P6_M5" to="R_M5_M4" fromLane="0" toLane="0" via=":J_M5_2_0" tl="J_M5" linkIndex="2" dir="s" state="o"/>
+    <connection from="R_P6_M5" to="R_M5_M4" fromLane="1" toLane="1" via=":J_M5_2_1" tl="J_M5" linkIndex="3" dir="s" state="o"/>
+    <connection from="R_P6_M5" to="R_G4_OUT" fromLane="1" toLane="1" via=":J_M5_4_0" tl="J_M5" linkIndex="4" dir="r" state="o"/>
+    <connection from="R_P6_M6" to="R_G6_OUT" fromLane="0" toLane="0" via=":J_M6_3_0" tl="J_M6" linkIndex="3" dir="l" state="O"/>
+    <connection from="R_P6_M6" to="R_G6_OUT" fromLane="1" toLane="1" via=":J_M6_3_1" tl="J_M6" linkIndex="4" dir="l" state="O"/>
+    <connection from="R_P6_M6" to="R_M6_M7" fromLane="1" toLane="1" via=":J_M6_5_0" tl="J_M6" linkIndex="5" dir="r" state="o"/>
+    <connection from="R_RB_E_S" to="R_P1_M1" fromLane="0" toLane="0" via=":J_P1_2_0" dir="l" state="M"/>
+    <connection from="R_RB_E_S" to="R_P1_M1" fromLane="0" toLane="1" via=":J_P1_2_1" dir="l" state="M"/>
+    <connection from="R_RB_E_S" to="R_RB_S_W" fromLane="0" toLane="0" via=":J_P1_4_0" dir="s" state="M"/>
+    <connection from="R_RB_E_S" to="R_RB_S_W" fromLane="1" toLane="1" via=":J_P1_4_1" dir="s" state="M"/>
+    <connection from="R_RB_N_E" to="R_P4_M4" fromLane="0" toLane="0" via=":J_P4_4_0" dir="l" state="M"/>
+    <connection from="R_RB_N_E" to="R_RB_E_S" fromLane="0" toLane="0" via=":J_P4_5_0" dir="s" state="M"/>
+    <connection from="R_RB_N_E" to="R_RB_E_S" fromLane="1" toLane="1" via=":J_P4_5_1" dir="s" state="M"/>
+    <connection from="R_RB_S_W" to="R_P2_P5" fromLane="0" toLane="0" via=":J_P2_0_0" dir="l" state="M"/>
+    <connection from="R_RB_S_W" to="R_RB_W_N" fromLane="0" toLane="0" via=":J_P2_1_0" dir="s" state="M"/>
+    <connection from="R_RB_S_W" to="R_RB_W_N" fromLane="1" toLane="1" via=":J_P2_1_1" dir="s" state="M"/>
+    <connection from="R_RB_W_N" to="R_P3_M3" fromLane="0" toLane="0" via=":J_P3_2_0" dir="l" state="M"/>
+    <connection from="R_RB_W_N" to="R_P3_M3" fromLane="0" toLane="1" via=":J_P3_2_1" dir="l" state="M"/>
+    <connection from="R_RB_W_N" to="R_RB_N_E" fromLane="0" toLane="0" via=":J_P3_4_0" dir="s" state="M"/>
+    <connection from="R_RB_W_N" to="R_RB_N_E" fromLane="1" toLane="1" via=":J_P3_4_1" dir="s" state="M"/>
+
+    <connection from=":J_M1_0" to="R_M1_M7" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M1_1" to="R_M1_M2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M1_1" to="R_M1_M2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M1_1" to="R_M1_M2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":J_M1_4" to="R_M1_P1" fromLane="0" toLane="1" via=":J_M1_18_0" dir="r" state="m"/>
+    <connection from=":J_M1_18" to="R_M1_P1" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M1_5" to="R_M1_M5" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M1_6" to="R_M1_M7" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M1_6" to="R_M1_M7" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M1_8" to="R_M1_M2" fromLane="0" toLane="2" via=":J_M1_19_0" dir="r" state="m"/>
+    <connection from=":J_M1_19" to="R_M1_M2" fromLane="0" toLane="2" dir="r" state="M"/>
+    <connection from=":J_M1_9" to="R_M1_P1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M1_10" to="R_M1_M5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M1_10" to="R_M1_M5" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M1_10" to="R_M1_M5" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":J_M1_13" to="R_M1_M7" fromLane="0" toLane="1" via=":J_M1_20_0" dir="r" state="m"/>
+    <connection from=":J_M1_20" to="R_M1_M7" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M1_14" to="R_M1_M2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M1_15" to="R_M1_P1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M1_15" to="R_M1_P1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M1_17" to="R_M1_M5" fromLane="0" toLane="2" via=":J_M1_21_0" dir="r" state="m"/>
+    <connection from=":J_M1_21" to="R_M1_M5" fromLane="0" toLane="2" dir="r" state="M"/>
+    <connection from=":J_M2_0" to="R_M2_M8" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M2_1" to="R_G1_OUT" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M2_1" to="R_G1_OUT" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M2_3" to="R_M2_P5" fromLane="0" toLane="1" via=":J_M2_17_0" dir="r" state="m"/>
+    <connection from=":J_M2_17" to="R_M2_P5" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M2_4" to="R_M2_M1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M2_5" to="R_M2_M8" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M2_5" to="R_M2_M8" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M2_7" to="R_G1_OUT" fromLane="0" toLane="1" via=":J_M2_18_0" dir="r" state="m"/>
+    <connection from=":J_M2_18" to="R_G1_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M2_8" to="R_M2_P5" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M2_9" to="R_M2_M1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M2_9" to="R_M2_M1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M2_9" to="R_M2_M1" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":J_M2_12" to="R_M2_M8" fromLane="0" toLane="1" via=":J_M2_19_0" dir="r" state="m"/>
+    <connection from=":J_M2_19" to="R_M2_M8" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M2_13" to="R_G1_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M2_14" to="R_M2_P5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M2_14" to="R_M2_P5" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M2_16" to="R_M2_M1" fromLane="0" toLane="2" via=":J_M2_20_0" dir="r" state="m"/>
+    <connection from=":J_M2_20" to="R_M2_M1" fromLane="0" toLane="2" dir="r" state="M"/>
+    <connection from=":J_M3_0" to="R_G2_OUT" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":J_M3_0" to="R_G2_OUT" fromLane="1" toLane="1" dir="R" state="M"/>
+    <connection from=":J_M3_2" to="R_M3_M4" fromLane="0" toLane="1" via=":J_M3_8_0" dir="r" state="m"/>
+    <connection from=":J_M3_8" to="R_M3_M4" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M3_3" to="R_M3_P3" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M3_4" to="R_G2_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M3_5" to="R_M3_M4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M3_6" to="R_M3_P3" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":J_M3_6" to="R_M3_P3" fromLane="1" toLane="1" dir="L" state="M"/>
+    <connection from=":J_M4_0" to="R_M4_P4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M4_1" to="R_M4_M3" fromLane="0" toLane="1" dir="L" state="M"/>
+    <connection from=":J_M4_2" to="R_G3_OUT" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M4_2" to="R_G3_OUT" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M4_4" to="R_M4_M5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M4_4" to="R_M4_M5" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M4_6" to="R_M4_P4" fromLane="0" toLane="1" via=":J_M4_16_0" dir="R" state="m"/>
+    <connection from=":J_M4_16" to="R_M4_P4" fromLane="0" toLane="1" dir="R" state="M"/>
+    <connection from=":J_M4_7" to="R_M4_M3" fromLane="0" toLane="1" via=":J_M4_17_0" dir="r" state="m"/>
+    <connection from=":J_M4_17" to="R_M4_M3" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M4_8" to="R_G3_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M4_9" to="R_M4_M5" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":J_M4_9" to="R_M4_M5" fromLane="1" toLane="1" dir="R" state="M"/>
+    <connection from=":J_M4_11" to="R_M4_P4" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M4_12" to="R_M4_M3" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M4_13" to="R_G3_OUT" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":J_M4_13" to="R_G3_OUT" fromLane="1" toLane="1" dir="L" state="M"/>
+    <connection from=":J_M4_15" to="R_M4_M5" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M5_0" to="R_M5_M1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M5_1" to="R_M5_P4_1W" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":J_M5_2" to="R_M5_M4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M5_2" to="R_M5_M4" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M5_4" to="R_G4_OUT" fromLane="0" toLane="1" via=":J_M5_21_0" dir="r" state="m"/>
+    <connection from=":J_M5_21" to="R_G4_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M5_5" to="R_M5_P6" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M5_6" to="R_M5_M1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M5_6" to="R_M5_M1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M5_6" to="R_M5_M1" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":J_M5_9" to="R_M5_P4_1W" fromLane="0" toLane="0" via=":J_M5_22_0" dir="R" state="m"/>
+    <connection from=":J_M5_22" to="R_M5_P4_1W" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":J_M5_10" to="R_M5_M4" fromLane="0" toLane="1" via=":J_M5_23_0" dir="r" state="m"/>
+    <connection from=":J_M5_23" to="R_M5_M4" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M5_11" to="R_G4_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M5_12" to="R_M5_P6" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M5_12" to="R_M5_P6" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M5_14" to="R_M5_M1" fromLane="0" toLane="2" via=":J_M5_24_0" dir="r" state="m"/>
+    <connection from=":J_M5_24" to="R_M5_M1" fromLane="0" toLane="2" dir="r" state="M"/>
+    <connection from=":J_M5_15" to="R_M5_P4_1W" fromLane="0" toLane="0" via=":J_M5_25_0" dir="r" state="m"/>
+    <connection from=":J_M5_25" to="R_M5_P4_1W" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_M5_16" to="R_M5_P4_1W" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M5_17" to="R_M5_M4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M5_18" to="R_G4_OUT" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M5_18" to="R_G4_OUT" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M5_20" to="R_M5_P6" fromLane="0" toLane="1" via=":J_M5_26_0" dir="r" state="m"/>
+    <connection from=":J_M5_26" to="R_M5_P6" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M6_0" to="R_M6_M7" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M6_1" to="R_M6_P6" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_M6_1" to="R_M6_P6" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M6_3" to="R_G6_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M6_3" to="R_G6_OUT" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_M6_5" to="R_M6_M7" fromLane="0" toLane="1" via=":J_M6_9_0" dir="r" state="m"/>
+    <connection from=":J_M6_9" to="R_M6_M7" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M6_6" to="R_M6_P6" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M6_6" to="R_M6_P6" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_M6_8" to="R_G6_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M7_0" to="R_G7_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M7_1" to="R_M7_M8" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M7_1" to="R_M7_M8" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M7_3" to="R_M7_M1" fromLane="0" toLane="1" via=":J_M7_16_0" dir="r" state="m"/>
+    <connection from=":J_M7_16" to="R_M7_M1" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M7_4" to="R_M7_M6" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M7_5" to="R_G7_OUT" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M7_5" to="R_G7_OUT" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M7_7" to="R_M7_M8" fromLane="0" toLane="1" via=":J_M7_17_0" dir="r" state="m"/>
+    <connection from=":J_M7_17" to="R_M7_M8" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M7_8" to="R_M7_M1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M7_9" to="R_M7_M6" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M7_9" to="R_M7_M6" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M7_11" to="R_G7_OUT" fromLane="0" toLane="1" via=":J_M7_18_0" dir="r" state="m"/>
+    <connection from=":J_M7_18" to="R_G7_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M7_12" to="R_M7_M8" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M7_13" to="R_M7_M1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M7_13" to="R_M7_M1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M7_15" to="R_M7_M6" fromLane="0" toLane="1" via=":J_M7_19_0" dir="r" state="m"/>
+    <connection from=":J_M7_19" to="R_M7_M6" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M8_0" to="R_G8_OUT" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M8_0" to="R_G8_OUT" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_M8_2" to="R_M8_M2" fromLane="0" toLane="1" via=":J_M8_11_0" dir="r" state="m"/>
+    <connection from=":J_M8_11" to="R_M8_M2" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M8_3" to="R_M8_M7" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M8_4" to="R_G8_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M8_5" to="R_M8_M2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_M8_6" to="R_M8_M7" fromLane="0" toLane="1" dir="L" state="M"/>
+    <connection from=":J_M8_7" to="R_G8_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_M8_8" to="R_M8_M2" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":J_M8_9" to="R_M8_M7" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_M8_9" to="R_M8_M7" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P1_0" to="R_RB_S_W" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P1_0" to="R_RB_S_W" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_P1_2" to="R_P1_M1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P1_2" to="R_P1_M1" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_P1_4" to="R_RB_S_W" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_P1_4" to="R_RB_S_W" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P2_0" to="R_P2_P5" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P2_1" to="R_RB_W_N" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_P2_1" to="R_RB_W_N" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P2_3" to="R_RB_W_N" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P3_0" to="R_RB_N_E" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_P3_0" to="R_RB_N_E" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P3_2" to="R_P3_M3" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P3_2" to="R_P3_M3" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_P3_4" to="R_RB_N_E" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_P3_4" to="R_RB_N_E" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P4_0" to="R_RB_E_S" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P4_1" to="R_P4_M4" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_P4_2" to="R_RB_E_S" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P4_2" to="R_RB_E_S" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_P4_4" to="R_P4_M4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P4_5" to="R_RB_E_S" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J_P4_5" to="R_RB_E_S" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":J_P5_0" to="R_P5_M8_1W" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P5_1" to="R_P5_M2" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":J_P5_1" to="R_P5_M2" fromLane="1" toLane="1" dir="L" state="M"/>
+    <connection from=":J_P5_3" to="R_P5_P2" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":J_P5_4" to="R_P5_M8_1W" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_P6_0" to="R_P6_M6" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P6_1" to="R_P6_M5" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":J_P6_1" to="R_P6_M5" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":J_P6_3" to="R_G5_OUT" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P6_3" to="R_G5_OUT" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from=":J_P6_5" to="R_P6_M6" fromLane="0" toLane="1" dir="r" state="M"/>
+    <connection from=":J_P6_6" to="R_P6_M5" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":J_P6_7" to="R_G5_OUT" fromLane="0" toLane="1" dir="r" state="M"/>
+
+    <roundabout nodes="J_P1 J_P2 J_P3 J_P4" edges="R_RB_E_S R_RB_N_E R_RB_S_W R_RB_W_N"/>
+
+</net>
