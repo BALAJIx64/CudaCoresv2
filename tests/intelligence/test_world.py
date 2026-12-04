@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 import pytest
+from shared.contracts import NetworkDefinition
 from intelligence.world_model.model import WorldModel
 from intelligence.forecasting.approach import Approach
 from intelligence.routing.routes import RouteEvaluator
@@ -82,3 +83,46 @@ def test_agents_communicate_and_record_real_mock_acks():
     c.cycle()
     assert c.applied == 2
     assert not c.pending
+
+
+def test_route_has_to_continue_from_the_arrival_lane():
+    w,e = setup()
+    data = w.network.model_dump()
+    bypass = next(r for r in data["roads"] if r["road_id"]=="bypass")
+    bypass["lanes"].append(bypass["lanes"][0] | {"lane_id":"bypass-1","index":1})
+    bypass["lane_count"] = 2
+    next(t for t in data["permitted_turns"] if t["movement_id"]=="bypass-end")["from_lane_id"]="bypass-1"
+    revised = WorldModel(NetworkDefinition.model_validate(data),"test")
+    s = e.get_snapshot()
+    revised.ingest(s,{lane:True for lane in revised.lane_ids})
+    assert not RouteEvaluator(revised,{},{}).check_path(s.vehicles[0],["in","bypass","end"],{})
+
+
+def test_fully_closed_incumbent_has_no_fabricated_saving():
+    w,e = setup()
+    s = e.step()
+    next(r for r in s.road_states if r.road_id=="slow").observable=False
+    w.ingest(s,e.observed_lanes(s) | {"slow-0":False})
+    choice = RouteEvaluator(w,{},{}).alternatives(s.vehicles[0],{})
+    assert choice["closed_incumbent_roads"]==["slow"]
+    assert choice["route"]==["in","bypass","end"]
+    assert choice["old_cost_s"] is None and choice["saving_s"] is None
+
+
+def test_simultaneous_slowdowns_and_normal_red_queue():
+    w,e = setup()
+    c = Coordinator(w,e,lambda *args:None)
+    for i in range(1,6):
+        s = e.get_snapshot()
+        s.sequence, s.simulation_time_s = i,i*2
+        s.vehicles[0].simulation_time_s = s.simulation_time_s
+        for row in s.road_states:
+            if row.road_id in ("in","slow","bypass"):
+                row.queue_length_vehicles,row.occupancy_ratio,row.avg_speed_mps = 14,.8,1
+        w.ingest(s,e.observed_lanes(s))
+        c.cycle()
+    assert c.agents["fork"].approaches["in"].hypothesis
+    assert c.agents["merge"].approaches["slow"].hypothesis
+    assert c.agents["merge"].approaches["bypass"].hypothesis is None
+    alerts = [m for m in c.messages if m.payload["kind"]=="slowdown_hypothesis"]
+    assert {m.payload["road_id"] for m in alerts}=={"slow","in"}

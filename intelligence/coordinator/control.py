@@ -76,11 +76,13 @@ class Coordinator:
         p = review.proposal
         agent = self.agents[p.affected_junction_ids[0]]
         status = review.record.outcome or review.record.authorization_status.value
+        target, _ = self.resource(p)
         msg = AgentMessage(message_id=identifier(review.record.decision_id, kind, status),
                            sender_agent_id="coordinator", recipient_id=agent.id, message_type="coordination_directive",
                            simulation_time_s=self.world.snapshot.simulation_time_s,
                            correlation_id=review.record.decision_id, evidence_refs=p.supporting_observation_ids,
-                           payload=dict(kind=kind, status=status, road_ids=p.affected_road_ids))
+                           payload=dict(kind=kind, status=status, road_ids=p.affected_road_ids,
+                                        target=target, cooldown_until_s=self.cooldowns.get(target,(None,))[0]))
         if agent.receive(msg):
             self.deliver(msg)
             agent.feedback.append(dict(decision_id=review.record.decision_id, status=status))

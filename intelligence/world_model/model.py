@@ -129,6 +129,9 @@ class WorldModel:
                     capacity_vehicles=[self.roads[r].capacity_vehicles for r in self.road_ids],
                     destination_demand_vehicles=[destinations[r] for r in self.road_ids],
                     lane_vehicles=[counts[lane] for lane in self.lane_ids],
+                    estimated_lane_storage_ratio=[min(1., counts[lane] * self.roads[self.lane_road[lane]].lane_count /
+                                                         self.roads[self.lane_road[lane]].capacity_vehicles)
+                                                  for lane in self.lane_ids],
                     lane_open=[self.access.get(lane) for lane in self.lane_ids],
                     road_open=[self.road_open(r) for r in self.road_ids],
                     flow_veh_per_h=vector("flow"), occupancy_ratio=vector("occupancy"),

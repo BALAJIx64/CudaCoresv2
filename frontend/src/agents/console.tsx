@@ -6,6 +6,7 @@ export interface Approach {
   forecast: { queue_vehicles: number; horizon_s: number; predicted_storage_ratio: number; samples: number } | null;
   hypothesis: { kind: string; detected_at_s: number; evidence_score: number } | null;
   queue_mae_vehicles: number | null;
+  recoveries: {road_id: string; detected_at_s: number; recovered_at_s: number}[];
 }
 export interface Agent {
   agent_id: string; junction_id: string; neighbors: string[]; observation: AgentObservation | null;
@@ -90,6 +91,19 @@ export function Trace({decision, act, busy}: {decision: Decision; act: ReturnTyp
     <ol>{d.history.map((h,i) => <li key={i}>{h}</li>)}</ol>
     {d.record.outcome === "awaiting approval" && <div className="brain-tools">{[true,false].map(approved =>
       <button key={String(approved)} disabled={busy} onClick={() => act(`decisions/${d.record.decision_id}/authorize`,{approved})}>{approved ? "Approve" : "Reject"}</button>)}</div>}
+    <div className="brain-tree" aria-label="Decision alternatives">
+      <strong>{d.record.agent_id} · observation at {format(d.record.simulation_time_s)} s</strong>
+      <ul>{d.record.candidate_alternatives.map(name => <li key={name}>
+        <strong>{name.replace(/_/g, " ")}</strong> · score {format(d.record.evaluation_scores[name])}
+        <div>{d.record.rejection_reasons[name] ?? (d.record.selected_intervention === name ?
+          d.record.outcome : "Alternative considered")}</div>
+      </li>)}</ul>
+    </div>
+    {d.command?.command_type === "set_signal_timing" && <p>{d.command.junction_id} / {d.command.phase_id} ·
+      {" "}{format(Number(d.proposal.target_parameters.previous_duration_s))} s → {format(d.command.green_duration_s)} s</p>}
+    {d.command?.command_type === "reroute_vehicle" && <p>{d.command.vehicle_id} ·
+      {" "}{(d.proposal.target_parameters.old_route as string[]).join(" → ")}<br/>Proposed route · {d.command.new_route_road_ids.join(" → ")}</p>}
+    {d.acknowledgement && <p>Simulator reported {d.acknowledgement.status} at {format(d.acknowledgement.timestamp_s)} s · {d.acknowledgement.reason}</p>}
     <dl>{Object.entries({"Observed evidence":d.evidence,"Estimated alternatives":d.proposal.target_parameters,
       "Forecast queue (vehicles)":d.record.forecasts,"Safety checks":d.record.safety_checks,"Rejections":d.record.rejection_reasons,
       "Authorization":d.record.authorization_status,"Simulator acknowledgement":d.acknowledgement,

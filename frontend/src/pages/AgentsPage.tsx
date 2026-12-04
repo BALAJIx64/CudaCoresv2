@@ -29,8 +29,8 @@ export function AgentsPage() {
     <article className="brain-panel"><h2>Junction inspection</h2>{agent ? <>
       <select aria-label="Inspect junction" value={agent.agent_id} onChange={e => select(e.target.value)}>{agents.map(a => <option key={a.agent_id} value={a.agent_id}>{a.junction_id}</option>)}</select>
       <p>{agent.agent_id} · observed at {format(agent.observation?.simulation_time_s)} s</p>
-      <table><thead><tr><th>Approach</th><th>Queue now</th><th>10 s forecast</th></tr></thead><tbody>{Object.entries(agent.approaches).map(([road,a]) =>
-        <tr key={road}><td>{road}</td><td>{format(agent.observation?.local_road_states.find(r=>r.road_id===road)?.queue_length_vehicles)}</td><td>{format(a.forecast?.queue_vehicles)}</td></tr>)}</tbody></table>
+      <table><thead><tr><th>Approach</th><th>Queue now</th><th>10 s forecast</th><th>Mean absolute error</th></tr></thead><tbody>{Object.entries(agent.approaches).map(([road,a]) =>
+        <tr key={road}><td>{road}</td><td>{format(agent.observation?.local_road_states.find(r=>r.road_id===road)?.queue_length_vehicles)}</td><td>{format(a.forecast?.queue_vehicles)}</td><td>{format(a.queue_mae_vehicles)}</td></tr>)}</tbody></table>
       {Object.entries(agent.approaches).filter(([,a]) => a.hypothesis).map(([road,a]) => <p key={road}>{road} · {a.hypothesis?.kind} since {format(a.hypothesis?.detected_at_s)} s</p>)}</> : <p>Waiting for junction observations.</p>}</article></div>
     <article className="brain-panel"><h2>Decision records</h2>{decisions.length ? decisions.slice().reverse().map(d=><Trace key={d.record.decision_id} decision={d} act={session.act} busy={session.busy}/>) : <p>No intervention proposals in this run.</p>}</article>
     <article className="brain-panel"><h2>Message traffic</h2><div className="brain-scroll"><table><thead><tr><th>Sim time</th><th>Sender → recipient</th><th>Message</th></tr></thead>

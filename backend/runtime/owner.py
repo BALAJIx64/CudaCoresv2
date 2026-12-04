@@ -1,4 +1,5 @@
 """Synchronous single-owner operations. The API serializes these on its event loop."""
+from time import monotonic
 from uuid import uuid4
 from fastapi.encoders import jsonable_encoder
 
@@ -21,12 +22,16 @@ class Runtime:
         self.event_index = 0
         self.last_sample_s = None
         self.mode_transfer = None
+        self.last_progress = None
 
     def emit(self, kind, payload):
         s = self.world.snapshot
         self.event_index += 1
         self.journal.event(StreamEvent(event_id=uuid4().hex, run_id=s.run_id, sequence=self.event_index,
                            simulation_time_s=s.simulation_time_s,event_type=kind,payload=jsonable_encoder(payload)))
+        if kind == "decision_record" and payload["record"].outcome == "submitted":
+            # Preserve the command identity if the following engine call loses its connection.
+            self.journal.db.commit()
 
     def start(self, config: SimulationConfig):
         if self.state not in ("idle", "stopped"):
@@ -78,6 +83,7 @@ class Runtime:
             raise ValueError("Engine and observation provenance disagree")
         access = self.availability(snapshot) if self.availability else {}
         if self.world.ingest(snapshot,access):
+            self.last_progress = monotonic()
             with self.journal.transaction():
                 if self.mode_transfer:
                     previous, requested, epoch, pending = self.mode_transfer
@@ -100,6 +106,8 @@ class Runtime:
         self.require("running")
         try:
             self.consume(self.engine.step())
+            if self.last_progress is not None and monotonic()-self.last_progress > max(5, 5*self.config.step_duration_s):
+                raise TimeoutError("Simulator stopped publishing fresh telemetry")
         except Exception as exc:
             self.fault(exc)
             raise
@@ -114,45 +122,66 @@ class Runtime:
         elif action == "resume":
             self.require("paused")
             self.engine.resume()
+            self.last_progress = monotonic()
             self.set_state("running")
         elif action == "stop":
             self.require("running","paused","faulted")
-            effective = self.mode_transfer[1] if self.mode_transfer else self.world.snapshot.management_mode if self.world.snapshot else None
-            if self.state != "faulted" and effective == ManagementMode.AI_INJECTOR:
+            if self.state != "faulted" and self.effective_mode() == ManagementMode.AI_INJECTOR:
                 self.mode(ManagementMode.MANUAL)
+            if self.mode_transfer and self.control.pending:
+                with self.journal.transaction():
+                    self.control.reconcile()
             self.engine.stop()
             self.set_state("stopped")
         elif action == "reset":
             self.require("stopped","paused","running")
             if self.state != "stopped":
                 self.lifecycle("stop")
-            self.engine.reset()
+            # start() initializes a fresh run, including a fresh engine state and command ledger.
             return self.start(self.config.model_copy(update={"run_id":uuid4().hex}))
         else:
             raise ValueError("Unknown lifecycle action")
         return self.status()
 
+    def effective_mode(self):
+        if self.mode_transfer:
+            return self.mode_transfer[1]
+        return self.world.snapshot.management_mode if self.world and self.world.snapshot else None
+
     def mode(self, mode):
         self.require("paused","running")
-        previous = self.mode_transfer[1] if self.mode_transfer else self.world.snapshot.management_mode
+        previous = self.effective_mode()
         if mode != previous:
-            pending = dict(self.control.pending)
-            epoch = self.engine.set_management_mode(mode)
-            s = self.engine.get_snapshot()
-            if epoch <= self.world.snapshot.mode_epoch:
-                raise RuntimeError("Engine did not advance the management epoch")
-            self.mode_transfer = (previous,mode,epoch,pending)
-            if s.mode_epoch == epoch:
-                self.consume(s)
+            try:
+                pending = dict(self.control.pending)
+                epoch = self.engine.set_management_mode(mode)
+                s = self.engine.get_snapshot()
+                if epoch <= self.world.snapshot.mode_epoch:
+                    raise RuntimeError("Engine did not advance the management epoch")
+                self.mode_transfer = (previous,mode,epoch,pending)
+                if s.mode_epoch == epoch:
+                    self.consume(s)
+            except Exception as exc:
+                self.fault(exc)
+                raise
         return self.status()
 
     def authorize(self, decision_id, approved):
         self.require("running","paused")
         if self.mode_transfer:
             raise ValueError("Awaiting mode confirmation in telemetry")
-        self.consume(self.engine.get_snapshot())
-        with self.journal.transaction():
-            return self.control.authorize(decision_id,approved)
+        try:
+            fresh = self.engine.get_snapshot()
+            self.consume(fresh)
+            with self.journal.transaction():
+                review = self.control.approvals.get(decision_id)
+                if approved and review and self.availability and self.availability(fresh) != self.world.access:
+                    self.control.reject(review,"Lane availability changed since the last versioned observation")
+                    return review.report()
+                return self.control.authorize(decision_id,approved)
+        except (ConnectionError,TimeoutError) as exc:
+            self.fault(exc)
+            raise
 
     @staticmethod
     def validate_plan(plan, world):

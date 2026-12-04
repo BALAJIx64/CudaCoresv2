@@ -1,6 +1,11 @@
 from fastapi.testclient import TestClient
 from backend.main import create_app
 from backend.runtime.replay import Scenario,network
+from backend.benchmark import replay_runtime
+from shared.constants import ManagementMode
+from shared.contracts import MetricsSnapshot
+from simulation.interface import SimulationConfig
+import pytest
 
 
 def test_api_commands_streams_persistence_and_run_isolation(tmp_path):
@@ -51,3 +56,39 @@ def test_unavailable_production_network_fails_before_engine_initialization():
         assert result.status_code==409
         assert "eight" in result.json()["detail"]
         assert c.get("/api/v1/health").json()["state"]=="idle"
+
+
+def test_cached_mode_transfer_waits_for_engine_frame():
+    rt = replay_runtime()
+    rt.start(SimulationConfig(network=network(),run_id="cached"))
+    previous = rt.engine.get_snapshot
+    cached = previous()
+    rt.engine.get_snapshot = lambda:cached
+    rt.mode(ManagementMode.AI_INJECTOR)
+    assert rt.status()["requested_mode"] == "AI_INJECTOR"
+    assert not rt.control.commands
+    rt.engine.get_snapshot = previous
+    rt.step()
+    assert rt.status()["requested_mode"] is None
+    assert len(rt.control.pending)==2
+    rt.step()
+    assert MetricsSnapshot.model_validate(rt.measure.contract).applied_interventions==2
+    rt.lifecycle("stop")
+    rt.journal.close()
+
+
+def test_delivery_failure_keeps_a_durable_submitted_command():
+    rt = replay_runtime()
+    rt.start(SimulationConfig(network=network(),run_id="disconnect"))
+    def disconnected(cmd):
+        raise ConnectionError("engine unavailable")
+    rt.engine.submit_command = disconnected
+    with pytest.raises(ConnectionError):
+        rt.mode(ManagementMode.AI_INJECTOR)
+    assert rt.state=="faulted"
+    history = rt.journal.events("disconnect",0,128)
+    submitted = [e for e in history if e["event_type"]=="decision_record" and
+                 e["payload"]["record"]["outcome"]=="submitted"]
+    assert len(submitted)==1 and rt.control.applied==0
+    rt.lifecycle("stop")
+    rt.journal.close()

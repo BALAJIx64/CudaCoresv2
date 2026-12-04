@@ -22,12 +22,15 @@ class JunctionAgent:
         self.inbox = deque(maxlen=64)
         self.outbox = deque(maxlen=64)
         self.feedback = deque(maxlen=32)
+        self.targets = {}
         self.peer_load = {}
         self.observation = None
 
     def observe(self, world):
         s = world.snapshot
         self.peer_load.clear()
+        self.targets = {target:owner for target,owner in self.targets.items()
+                        if owner[1] is None or owner[1] > s.simulation_time_s}
         self.observation = AgentObservation(
             observation_id=identifier(s.run_id, s.sequence, s.mode_epoch, self.id),
             agent_id=self.id, junction_id=self.junction, simulation_time_s=s.simulation_time_s,
@@ -52,6 +55,14 @@ class JunctionAgent:
         self.inbox.append(msg)
         if msg.payload["kind"] == "capacity_response":
             self.peer_load.update(msg.payload["predicted_storage_ratio"])
+        if "target" in msg.payload:
+            key = tuple(msg.payload["target"])
+            status = msg.payload["status"]
+            if status in ("awaiting approval","submitted","received","accepted","scheduled",
+                          "execution unconfirmed after expiry","applied"):
+                self.targets[key] = (msg.correlation_id,msg.payload.get("cooldown_until_s"))
+            elif self.targets.get(key,(None,None))[0] == msg.correlation_id:
+                del self.targets[key]
         return True
 
     def message(self, recipient, kind, category, payload, correlation=None):
@@ -70,13 +81,14 @@ class JunctionAgent:
         risk = {r: a.hypothesis["evidence_score"] for r, a in self.approaches.items() if a.hypothesis}
         routes = RouteEvaluator(world, local | self.peer_load, risk)
         options = []
-        if capabilities.supports_signal_timing:
+        if capabilities.supports_signal_timing and ("signal",self.junction) not in self.targets:
             choice = signal_option(world, self.junction)
             if choice and all(self.peer_load.get(r, 0) < .9 for r in choice["downstream"]):
                 options.append(("set_signal_timing", choice, choice["approach_roads"]+choice["downstream"],
                                 choice["pressure_vehicles"]*(choice["green_duration_s"]-choice["previous_duration_s"])))
         if capabilities.supports_vehicle_rerouting:
             vehicles = [v for v in s.vehicles if v.road_id in self.approaches and v.state != "arrived"
+                        and ("vehicle",v.vehicle_id) not in self.targets
                         and any((world.readings.get(r) and (world.readings[r].congestion or 0) >= .5)
                                 or self.peer_load.get(r, 0) >= .75 or world.road_open(r) is False
                                 for r in v.remaining_route[1:])]

@@ -43,6 +43,7 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
     for seed in experiment.seeds:
         pair = {"seed":seed}
         initial = None
+        demand = None
         for mode in ("MANUAL","AI_INJECTOR"):
             rt = factory()
             try:
@@ -68,10 +69,13 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
                     rt.mode(ManagementMode.AI_INJECTOR)
                 start = s.simulation_time_s
                 initial_done = set(rt.measure.completed)
+                initial_completed_count = rt.measure.report["completed_trips"]
+                initial_active = {v.vehicle_id for v in s.vehicles if v.state != "arrived"}
                 initial_wait = rt.measure.wait.copy()
                 queue, congestion, secondary = [], [], []
                 affected = {r for item in experiment.incidents for r in item.request.affected_road_ids}
                 incidents = []
+                arrivals = {}
                 for step in range(experiment.measurement_steps):
                     absolute = step+experiment.warmup_steps
                     for item in experiment.incidents:
@@ -79,6 +83,9 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
                             incidents.append((rt.world.snapshot.simulation_time_s,item.request.affected_road_ids))
                     incident(absolute)
                     rt.step()
+                    for vehicle in rt.world.snapshot.vehicles:
+                        arrivals.setdefault(vehicle.vehicle_id, (
+                            rt.measure.first[vehicle.vehicle_id],vehicle.vehicle_class.value,vehicle.destination_road_id))
                     report = rt.measure.report
                     if report["max_queue_length_vehicles"] is not None:
                         queue.append(report["max_queue_length_vehicles"])
@@ -91,7 +98,8 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
                 if end <= start:
                     raise ValueError("Simulator did not advance")
                 completed = {v:t for v,t in rt.measure.completed.items() if v not in initial_done}
-                cohort = set(rt.measure.first)-initial_done
+                total_completed = rt.measure.report["completed_trips"] - initial_completed_count
+                cohort = (initial_active | set(arrivals)) - initial_done
                 durations = [t-rt.measure.first[v] for v,t in completed.items()]
                 exposure = [max(0,completed.get(v,rt.measure.last_seen[v])-max(start,rt.measure.first[v])) for v in cohort]
                 episodes = [h for a in rt.control.agents.values() for m in a.approaches.values()
@@ -100,18 +108,26 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
                 for onset, roads in incidents:
                     match = next((h for h in sorted(episodes,key=lambda h:h["detected_at_s"])
                                   if h["road_id"] in roads and h["onset_s"]>=onset), None)
+                    if match:
+                        episodes.remove(match)
                     matches.append(dict(onset_s=onset, roads=roads, detection_latency_s=match["detected_at_s"]-onset if match else None,
                                         recovery_from_onset_s=match["recovered_at_s"]-onset if match and "recovered_at_s" in match else None))
-                pair[mode] = dict(is_mock=s.is_mock,window_s=end-start,completed=len(completed),
-                                  unfinished=len(cohort)-len(completed),cohort=len(cohort),travel_s=distribution(durations),
+                pair[mode] = dict(is_mock=s.is_mock,window_s=end-start,completed=total_completed,
+                                  unfinished=rt.measure.report["unfinished_or_unconfirmed"],cohort=len(cohort),travel_s=distribution(durations),
                                   observed_time_in_window_s=distribution(exposure),
                                   waiting_s=distribution([rt.measure.wait[v]-initial_wait[v] for v in cohort]),
                                   emergency_travel_s=distribution([t-rt.measure.first[v] for v,t in completed.items() if v in rt.measure.emergency]),
-                                  throughput_veh_h=3600*len(completed)/(end-start),
+                                  throughput_veh_h=3600*total_completed/(end-start),
                                   mean_max_queue=mean(queue) if queue else None,
                                   mean_congestion=mean(congestion) if congestion else None,
                                   secondary_max_queue_vehicles=mean(secondary) if secondary else None,
-                                  applied=rt.control.applied,rejected=rt.control.rejected,safety_violations=None,incidents=matches)
+                                  applied=rt.control.applied,rejected=rt.control.rejected,
+                                  safety_violations=rt.measure.report["safety_violations"],incidents=matches)
+                if demand is None:
+                    demand = arrivals
+                else:
+                    pair["observed_demand_matched"] = arrivals == demand
+                    pair["comparison_status"] = "matched observed demand" if arrivals == demand else "unmatched demand"
             finally:
                 try:
                     if rt.state in ("running","paused","faulted"):
