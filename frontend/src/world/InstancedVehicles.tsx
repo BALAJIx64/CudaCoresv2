@@ -1,29 +1,25 @@
 import { useMemo, useRef } from "react";
 import { useFrame, ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
-import type { TrafficSnapshot, VehicleClass, VehicleState } from "../types/contracts";
-import { headingDegToThreeYaw, toThreePos } from "./coord";
+import type { VehicleClass, VehicleState } from "../types/contracts";
+import { telemetryStore } from "../simulation/telemetryStore";
+import { createVehicleGeometries } from "./lowPolyModels";
+import { headingDegToThreeYaw } from "./coord";
 
 interface InstancedVehiclesProps {
-  prevSnapshot: TrafficSnapshot | null;
-  currSnapshot: TrafficSnapshot | null;
-  lastUpdateMs: number;
   selectedVehicleId: string | null;
+  showEmergencyHighlight: boolean;
   onSelectVehicle: (vehicleId: string) => void;
 }
 
-const MAX_PER_CLASS = 350;
+const MAX_PER_CLASS = 400;
+const CAR_PALETTE = ["#f43f5e", "#22c55e", "#3b82f6", "#f8fafc", "#64748b", "#fb923c", "#06b6d4"];
 
-const CLASS_META: Record<
-  VehicleClass,
-  { dims: [number, number, number]; color: string; incidentColor: string }
-> = {
-  car: { dims: [1.9, 1.45, 4.3], color: "#38bdf8", incidentColor: "#ef4444" },
-  bus: { dims: [2.5, 3.0, 10.6], color: "#f59e0b", incidentColor: "#ef4444" },
-  lorry: { dims: [2.5, 3.2, 9.2], color: "#a8a29e", incidentColor: "#ef4444" },
-  police: { dims: [2.0, 1.55, 4.6], color: "#2563eb", incidentColor: "#ef4444" },
-  ambulance: { dims: [2.15, 2.3, 5.4], color: "#f8fafc", incidentColor: "#ef4444" },
-};
+function hashColor(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
+  return CAR_PALETTE[Math.abs(h) % CAR_PALETTE.length];
+}
 
 const CLASSES: VehicleClass[] = ["car", "bus", "lorry", "police", "ambulance"];
 
@@ -33,11 +29,20 @@ function lerpAngle(a: number, b: number, t: number): number {
   return a + diff * t;
 }
 
+const _dummy = new THREE.Object3D();
+const _color = new THREE.Color();
+const _prevMap = new Map<string, VehicleState>();
+const _grouped: Record<VehicleClass, VehicleState[]> = {
+  car: [],
+  bus: [],
+  lorry: [],
+  police: [],
+  ambulance: [],
+};
+
 export function InstancedVehicles({
-  prevSnapshot,
-  currSnapshot,
-  lastUpdateMs,
   selectedVehicleId,
+  showEmergencyHighlight,
   onSelectVehicle,
 }: InstancedVehiclesProps) {
   const meshRefs = useRef<Record<VehicleClass, THREE.InstancedMesh | null>>({
@@ -55,102 +60,116 @@ export function InstancedVehicles({
     police: [],
     ambulance: [],
   });
+  const lastProcessedSeqRef = useRef<number>(-1);
 
-  const prevMap = useMemo(() => {
-    const m = new Map<string, VehicleState>();
-    if (prevSnapshot) {
-      for (const v of prevSnapshot.vehicles) m.set(v.vehicle_id, v);
-    }
-    return m;
-  }, [prevSnapshot]);
+  const vehicleGeos = useMemo(() => createVehicleGeometries(), []);
+  const sharedSelGeo = useMemo(() => new THREE.RingGeometry(3.2, 4.6, 24), []);
 
-  const groupedCurr = useMemo(() => {
-    const g: Record<VehicleClass, VehicleState[]> = {
-      car: [],
-      bus: [],
-      lorry: [],
-      police: [],
-      ambulance: [],
-    };
-    if (currSnapshot) {
-      for (const v of currSnapshot.vehicles) {
-        if (g[v.vehicle_class].length < MAX_PER_CLASS) {
-          g[v.vehicle_class].push(v);
+  useFrame(({ gl }) => {
+    const currSnap = telemetryStore.currSnapshot;
+    const prevSnap = telemetryStore.prevSnapshot;
+    if (!currSnap) return;
+
+    if (currSnap.sequence !== lastProcessedSeqRef.current) {
+      lastProcessedSeqRef.current = currSnap.sequence;
+      _prevMap.clear();
+      if (prevSnap) {
+        for (let i = 0; i < prevSnap.vehicles.length; i++) {
+          _prevMap.set(prevSnap.vehicles[i].vehicle_id, prevSnap.vehicles[i]);
+        }
+      }
+      for (const c of CLASSES) {
+        _grouped[c].length = 0;
+        idLookupRef.current[c].length = 0;
+      }
+      for (let i = 0; i < currSnap.vehicles.length; i++) {
+        const v = currSnap.vehicles[i];
+        const arr = _grouped[v.vehicle_class];
+        if (arr.length < MAX_PER_CLASS) {
+          arr.push(v);
+          idLookupRef.current[v.vehicle_class].push(v.vehicle_id);
         }
       }
     }
-    for (const c of CLASSES) {
-      idLookupRef.current[c] = g[c].map((v) => v.vehicle_id);
-    }
-    return g;
-  }, [currSnapshot]);
 
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const colorObj = useMemo(() => new THREE.Color(), []);
-
-  useFrame(() => {
-    const elapsed = performance.now() - lastUpdateMs;
-    const alpha = Math.max(0, Math.min(1, elapsed / 160));
-    let selectedPos: [number, number, number] | null = null;
+    const elapsed = performance.now() - telemetryStore.lastUpdateMs;
+    const alpha = Math.max(0, Math.min(1, elapsed / 170));
+    let selectedX = 0;
+    let selectedZ = 0;
+    let hasSelected = false;
 
     for (const cls of CLASSES) {
       const mesh = meshRefs.current[cls];
       if (!mesh) continue;
-      const list = groupedCurr[cls];
-      const meta = CLASS_META[cls];
+      const list = _grouped[cls];
       mesh.count = list.length;
 
       for (let i = 0; i < list.length; i++) {
         const v = list[i];
-        const pv = prevMap.get(v.vehicle_id);
-        const currP = toThreePos(v.position, meta.dims[1] * 0.5 + 0.08);
+        const pv = _prevMap.get(v.vehicle_id);
+        const cx = v.position.x_m;
+        const cz = -v.position.y_m;
         const currYaw = headingDegToThreeYaw(v.heading_deg);
 
-        let px = currP[0];
-        let py = currP[1];
-        let pz = currP[2];
+        let px = cx;
+        let pz = cz;
         let yaw = currYaw;
 
         if (pv) {
-          const prevP = toThreePos(pv.position, meta.dims[1] * 0.5 + 0.08);
           const prevYaw = headingDegToThreeYaw(pv.heading_deg);
-          px = prevP[0] + (currP[0] - prevP[0]) * alpha;
-          pz = prevP[2] + (currP[2] - prevP[2]) * alpha;
+          px = pv.position.x_m + (cx - pv.position.x_m) * alpha;
+          pz = -pv.position.y_m + (cz + pv.position.y_m) * alpha;
           yaw = lerpAngle(prevYaw, currYaw, alpha);
         }
 
-        dummy.position.set(px, py, pz);
-        dummy.rotation.set(0, yaw, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
+        _dummy.position.set(px, 0.12, pz);
+        _dummy.rotation.set(0, yaw, 0);
+        _dummy.scale.set(1, 1, 1);
+        _dummy.updateMatrix();
+        mesh.setMatrixAt(i, _dummy.matrix);
 
         if (v.state === "stopped_incident") {
-          colorObj.set(meta.incidentColor);
+          _color.set("#ef4444");
         } else if (v.vehicle_id === selectedVehicleId) {
-          colorObj.set("#22d3ee");
+          _color.set("#67e8f9");
+        } else if (cls === "car") {
+          _color.set(hashColor(v.vehicle_id));
+        } else if (cls === "bus") {
+          _color.set("#fbbf24");
+        } else if (cls === "lorry") {
+          _color.set(i % 2 === 0 ? "#e2e8f0" : "#93c5fd");
+        } else if (cls === "police") {
+          _color.set(showEmergencyHighlight ? "#ffffff" : "#e2e8f0");
         } else {
-          colorObj.set(meta.color);
+          _color.set(showEmergencyHighlight ? "#ffffff" : "#f1f5f9");
         }
-        mesh.setColorAt(i, colorObj);
+        mesh.setColorAt(i, _color);
 
         if (v.vehicle_id === selectedVehicleId) {
-          selectedPos = [px, 0.25, pz];
+          selectedX = px;
+          selectedZ = pz;
+          hasSelected = true;
         }
       }
 
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      if (!mesh.boundingSphere || mesh.boundingSphere.radius < 1200) {
+        mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1400);
+      }
     }
 
     if (selRingRef.current) {
-      if (selectedPos) {
-        selRingRef.current.visible = true;
-        selRingRef.current.position.set(selectedPos[0], selectedPos[1], selectedPos[2]);
-      } else {
-        selRingRef.current.visible = false;
+      selRingRef.current.visible = hasSelected;
+      if (hasSelected) {
+        selRingRef.current.position.set(selectedX, 0.25, selectedZ);
       }
     }
+
+    telemetryStore.updateRenderPerf({
+      drawCalls: gl.info.render.calls,
+      geometries: gl.info.memory.geometries,
+    });
   });
 
   const handleClick = (cls: VehicleClass) => (e: ThreeEvent<MouseEvent> & { instanceId?: number }) => {
@@ -162,27 +181,23 @@ export function InstancedVehicles({
 
   return (
     <group>
-      {CLASSES.map((cls) => {
-        const [w, h, l] = CLASS_META[cls].dims;
-        return (
-          <instancedMesh
-            key={cls}
-            ref={(el) => {
-              meshRefs.current[cls] = el;
-            }}
-            args={[undefined, undefined, MAX_PER_CLASS]}
-            frustumCulled={false}
-            castShadow
-            onClick={handleClick(cls)}
-          >
-            <boxGeometry args={[w, h, l]} />
-            <meshStandardMaterial roughness={0.35} metalness={0.25} />
-          </instancedMesh>
-        );
-      })}
+      {CLASSES.map((cls) => (
+        <instancedMesh
+          key={cls}
+          ref={(el) => {
+            meshRefs.current[cls] = el;
+          }}
+          geometry={vehicleGeos[cls]}
+          args={[vehicleGeos[cls], undefined, MAX_PER_CLASS]}
+          frustumCulled={false}
+          castShadow
+          onClick={handleClick(cls)}
+        >
+          <meshStandardMaterial vertexColors roughness={0.35} metalness={0.2} />
+        </instancedMesh>
+      ))}
 
-      <mesh ref={selRingRef} visible={false} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[3.2, 4.4, 24]} />
+      <mesh ref={selRingRef} geometry={sharedSelGeo} visible={false} rotation={[-Math.PI / 2, 0, 0]}>
         <meshBasicMaterial color="#22d3ee" />
       </mesh>
     </group>

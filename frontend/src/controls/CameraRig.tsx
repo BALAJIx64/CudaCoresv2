@@ -14,6 +14,8 @@ interface CameraRigProps {
   followTarget: [number, number, number] | null;
 }
 
+const _followVec = new THREE.Vector3();
+
 export function CameraRig({ command, followTarget }: CameraRigProps) {
   const { camera, gl } = useThree();
   const controlsRef = useRef<OrbitControls | null>(null);
@@ -22,14 +24,29 @@ export function CameraRig({ command, followTarget }: CameraRigProps) {
     const controls = new OrbitControls(camera, gl.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.maxPolarAngle = Math.PI * 0.48;
-    controls.minDistance = 25;
-    controls.maxDistance = 1600;
-    controls.target.set(0, 0, 0);
-    camera.position.set(0, 420, 520);
+    // Prevent camera from penetrating roads or buildings
+    controls.maxPolarAngle = Math.PI * 0.42;
+    controls.minPolarAngle = 0.08;
+    controls.minDistance = 24;
+    controls.maxDistance = 1450;
+    controls.target.set(0, 4, 0);
+    camera.position.set(0, 390, 480);
     controls.update();
     controlsRef.current = controls;
+    (window as unknown as { __setCameraView?: (tx: number, ty: number, tz: number, cx: number, cy: number, cz: number) => void }).__setCameraView = (
+      tx,
+      ty,
+      tz,
+      cx,
+      cy,
+      cz
+    ) => {
+      controls.target.set(tx, ty, tz);
+      camera.position.set(cx, cy, cz);
+      controls.update();
+    };
     return () => {
+      delete (window as unknown as { __setCameraView?: unknown }).__setCameraView;
       controls.dispose();
     };
   }, [camera, gl]);
@@ -38,15 +55,15 @@ export function CameraRig({ command, followTarget }: CameraRigProps) {
     const controls = controlsRef.current;
     if (!command || !controls) return;
     if (command.type === "reset" || command.type === "perspective") {
-      controls.target.set(0, 0, 0);
-      camera.position.set(0, 420, 520);
+      controls.target.set(0, 4, 0);
+      camera.position.set(0, 390, 480);
     } else if (command.type === "top_down") {
       controls.target.set(0, 0, 0);
-      camera.position.set(0, 980, 12);
+      camera.position.set(0, 1180, 20);
     } else if (command.type === "focus_point") {
       const [tx, ty, tz] = command.target;
       controls.target.set(tx, ty, tz);
-      camera.position.set(tx + 65, ty + 75, tz + 85);
+      camera.position.set(tx + 48, Math.max(42, ty + 48), tz + 58);
     }
     controls.update();
   }, [command, camera]);
@@ -55,7 +72,8 @@ export function CameraRig({ command, followTarget }: CameraRigProps) {
     const controls = controlsRef.current;
     if (!controls) return;
     if (followTarget) {
-      controls.target.lerp(new THREE.Vector3(...followTarget), 0.12);
+      _followVec.set(followTarget[0], followTarget[1], followTarget[2]);
+      controls.target.lerp(_followVec, 0.12);
     }
     controls.update();
   });

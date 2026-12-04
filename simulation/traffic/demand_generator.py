@@ -28,24 +28,25 @@ class TripSpec:
 
 
 class DemandGenerator:
-    """Generates legal, deterministic, class-restricted trips across the urban district."""
+    """Generates legal, deterministic, distributed trips across the urban district."""
 
     def __init__(
         self,
         network: NetworkDefinition,
         seed: int = 42,
-        target_active_vehicles: int = 180,
+        target_active_vehicles: int = 150,
     ) -> None:
         self._network = network
         self._rng = random.Random(seed)
         self._target_active = target_active_vehicles
         self._road_map = {r.road_id: r for r in network.roads}
         self._spawn_counter = 0
+        self._rr_idx = 0
         self._surge_roads: dict[str, float] = {}
 
-        # Build class-specific directed road graphs (edge = road_id -> next_road_id)
         self._class_graphs: dict[VehicleClass, nx.DiGraph] = {}
         self._od_pools: dict[VehicleClass, list[tuple[str, ...]]] = {}
+        self._od_by_origin: dict[VehicleClass, list[list[tuple[str, ...]]]] = {}
         self._build_graphs_and_pools()
 
     def _build_graphs_and_pools(self) -> None:
@@ -60,10 +61,12 @@ class DemandGenerator:
                     g.add_edge(t.from_road_id, t.to_road_id, weight=w)
             self._class_graphs[vclass] = g
 
-            # Precompute legal multi-hop routes from entry gateways to exit gateways
             pool: list[tuple[str, ...]] = []
+            by_origin: dict[str, list[tuple[str, ...]]] = {}
             entries = [e for e in self._network.entry_gateways if e in g]
             exits = [x for x in self._network.exit_gateways if x in g]
+
+            # Gateway -> Gateway OD pairs
             for orig in entries:
                 for dest in exits:
                     if orig == dest:
@@ -73,11 +76,36 @@ class DemandGenerator:
                         if len(path) >= 2:
                             ok, _ = self._network.validate_route(path, vclass)
                             if ok:
-                                pool.append(tuple(path))
+                                tup = tuple(path)
+                                pool.append(tup)
+                                by_origin.setdefault(orig, []).append(tup)
                     except nx.NetworkXNoPath:
                         continue
-            # Also add internal hospital/police/commercial routes if pool is small
+
+            # Distributed internal district origins (prevents gateway insertion bottlenecks at 300 veh)
+            internal_origins = [
+                r.road_id
+                for r in self._network.roads
+                if r.road_id in g and r.road_id not in entries and r.road_id not in exits and r.length_m >= 120.0
+            ]
+            sampled_internal = internal_origins[:10]
+            for orig in sampled_internal:
+                for dest in exits[:4]:
+                    if orig == dest:
+                        continue
+                    try:
+                        path = nx.shortest_path(g, orig, dest, weight="weight")
+                        if len(path) >= 3:
+                            ok, _ = self._network.validate_route(path, vclass)
+                            if ok:
+                                tup = tuple(path)
+                                pool.append(tup)
+                                by_origin.setdefault(orig, []).append(tup)
+                    except nx.NetworkXNoPath:
+                        continue
+
             self._od_pools[vclass] = pool
+            self._od_by_origin[vclass] = list(by_origin.values())
 
     def set_demand_surge(self, road_ids: list[str], multiplier: float) -> None:
         for rid in road_ids:
@@ -89,29 +117,38 @@ class DemandGenerator:
     def clear_demand_surges(self) -> None:
         self._surge_roads.clear()
 
-    def next_vehicle_batch(self, active_count: int, max_spawn_per_step: int = 4) -> list[tuple[str, TripSpec]]:
-        """Return (vehicle_id, TripSpec) pairs to spawn this step."""
+    def next_vehicle_batch(
+        self,
+        in_system_count: int,
+        max_spawn_per_step: int = 6,
+    ) -> list[tuple[str, TripSpec]]:
+        """Spawn vehicles smoothly based on total in-system vehicles (active + pending insertion)."""
         effective_target = self._target_active
         if self._surge_roads:
             effective_target = int(self._target_active * min(1.5, max(self._surge_roads.values()) * 0.65))
 
-        deficit = effective_target - active_count
+        deficit = effective_target - in_system_count
         if deficit <= 0:
             return []
 
-        to_spawn = min(max_spawn_per_step, max(1, deficit // 4 + 1))
+        to_spawn = min(max_spawn_per_step, deficit)
         batch: list[tuple[str, TripSpec]] = []
 
         for _ in range(to_spawn):
             vclass = self._pick_vehicle_class()
+            groups = self._od_by_origin.get(vclass, [])
             pool = self._od_pools.get(vclass, [])
             if not pool:
                 continue
 
-            # Prefer surge-affected origin roads when active
             if self._surge_roads and self._rng.random() < 0.6:
                 surge_pool = [r for r in pool if any(sr in r for sr in self._surge_roads)]
                 route = self._rng.choice(surge_pool) if surge_pool else self._rng.choice(pool)
+            elif groups:
+                # Round-robin across origin buckets so spawns spread evenly over the entire city
+                bucket = groups[self._rr_idx % len(groups)]
+                self._rr_idx += 1
+                route = self._rng.choice(bucket)
             else:
                 route = self._rng.choice(pool)
 
@@ -149,7 +186,6 @@ class DemandGenerator:
         vclass: VehicleClass,
         blocked_roads: set[str],
     ) -> list[str] | None:
-        """Compute a legal alternative route avoiding blocked_roads."""
         base_g = self._class_graphs.get(vclass)
         if base_g is None or from_road_id not in base_g or to_road_id not in base_g:
             return None

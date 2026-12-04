@@ -60,10 +60,11 @@ def test_network_topology_and_reachability(district_bundle: tuple[NetworkDefinit
     net, _ = district_bundle
     managed = [j for j in net.junctions if j.is_managed]
     assert len(managed) == 8
-    assert 12 <= len([j for j in net.junctions if j.junction_type.value != "gateway"]) <= 16
+    passive = [j for j in net.junctions if not j.is_managed and j.junction_type.value != "gateway"]
+    assert len(passive) == 6
     assert 35 <= len(net.roads) <= 60
-    assert 6 <= len(net.entry_gateways) <= 10
-    assert 6 <= len(net.exit_gateways) <= 10
+    assert len(net.entry_gateways) == 8
+    assert len(net.exit_gateways) == 8
 
     # Verify lorry restriction on narrow residential 1-way street
     ok_car, _ = net.validate_route(["R_P5_M8_1W", "R_M8_M7"], VehicleClass.CAR)
@@ -221,7 +222,7 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
                 affected_road_ids=[target_veh.road_id],
                 affected_lane_ids=[target_veh.lane_id],
                 severity=IncidentSeverity.HIGH,
-                duration_s=5.0,
+                duration_s=6.0,
                 cause_label=f"vehicle_accident:{target_veh.vehicle_id}",
             )
         )
@@ -244,7 +245,7 @@ def test_modes_commands_signal_transitions_and_incidents(district_bundle: tuple[
             )
         )
 
-        for _ in range(18):
+        for _ in range(20):
             snap = eng.step()
 
         # Verify blocked road is unobservable and accident vehicle is stopped

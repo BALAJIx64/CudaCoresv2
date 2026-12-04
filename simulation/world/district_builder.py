@@ -1,4 +1,4 @@
-"""Authoritative 1.5km x 1.5km irregular urban district builder (SUMO + NetworkDefinition)."""
+"""Authoritative 1.5km x 1.5km irregular urban district builder (8 managed junctions, 6 passive intersections, LHT)."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def _arc_points(
 
 
 def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], list[str]]:
-    """Return node specs, directed edge specs, entry gateways, and exit gateways."""
+    """Return 8 managed junctions, 6 passive intersections (incl. 4-node roundabout), 8 gateways, and roads."""
     nodes: list[NodeSpec] = [
         # 8 Managed Signalized Junctions
         NodeSpec("J_M1", "Central Commercial Plaza", 0.0, 0.0, JunctionType.FOUR_WAY, True, True),
@@ -118,7 +118,7 @@ def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], lis
         NodeSpec("J_M6", "South-East Industrial Freight Hub", 360.0, -410.0, JunctionType.T_JUNCTION, True, True),
         NodeSpec("J_M7", "South Bypass Interchange", -40.0, -430.0, JunctionType.IRREGULAR, True, True),
         NodeSpec("J_M8", "South-West Parkside Junction", -410.0, -350.0, JunctionType.T_JUNCTION, True, True),
-        # 6 Passive Intersections (4-node Roundabout + 2 Unsignalized T-junctions)
+        # 6 Passive Intersections (4-node Clockwise LHT Roundabout + 2 Unsignalized T-junctions)
         NodeSpec("J_P1", "Central Park Roundabout South", -60.0, 175.0, JunctionType.ROUNDABOUT, False, False),
         NodeSpec("J_P2", "Central Park Roundabout West", -125.0, 240.0, JunctionType.ROUNDABOUT, False, False),
         NodeSpec("J_P3", "Central Park Roundabout North", -60.0, 305.0, JunctionType.ROUNDABOUT, False, False),
@@ -171,7 +171,7 @@ def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], lis
     add_two_way("R_G7_IN", "R_G7_OUT", "J_G7", "J_M7", 2, 16.67, zone="bypass", is_gateway=True)
     add_two_way("R_G8_IN", "R_G8_OUT", "J_G8", "J_M8", 2, 13.89, zone="residential", is_gateway=True)
 
-    # Central E-W Arterial (3 lanes, gentle curve)
+    # Central E-W Arterial (3 lanes per direction)
     add_two_way("R_M2_M1", "R_M1_M2", "J_M2", "J_M1", 3, 13.89, curve_offset=18.0, zone="commercial")
     add_two_way("R_M1_M5", "R_M5_M1", "J_M1", "J_M5", 3, 13.89, curve_offset=-14.0, zone="commercial")
 
@@ -179,13 +179,14 @@ def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], lis
     add_two_way("R_M1_P1", "R_P1_M1", "J_M1", "J_P1", 2, 13.89, curve_offset=-22.0, zone="park")
     add_two_way("R_M1_M7", "R_M7_M1", "J_M1", "J_M7", 2, 13.89, curve_offset=20.0, zone="commercial")
 
-    # Clockwise Roundabout Ring (Left-Hand Traffic: 4 one-way curved segments)
+    # Clockwise Roundabout Ring (Left-Hand Traffic: 4 one-way curved segments around (-60, 240), r=65m)
     rc = (-60.0, 240.0)
     r_rad = 65.0
+
     def _rb_arc(a0_deg: float, a1_deg: float) -> tuple[tuple[float, float], ...]:
         pts = []
-        for i in range(6):
-            ang = math.radians(a0_deg + (a1_deg - a0_deg) * (i / 5.0))
+        for i in range(7):
+            ang = math.radians(a0_deg + (a1_deg - a0_deg) * (i / 6.0))
             pts.append((round(rc[0] + r_rad * math.cos(ang), 2), round(rc[1] + r_rad * math.sin(ang), 2)))
         return tuple(pts)
 
@@ -211,7 +212,7 @@ def get_district_specs() -> tuple[list[NodeSpec], list[EdgeSpec], list[str], lis
     add_two_way("R_M7_M8", "R_M8_M7", "J_M7", "J_M8", 2, 13.89, curve_offset=22.0, zone="bypass")
     add_two_way("R_M8_M2", "R_M2_M8", "J_M8", "J_M2", 2, 13.89, curve_offset=-26.0, zone="civic")
 
-    # One-way relief / local streets (adds realistic asymmetry & alternative routing)
+    # One-way relief / local streets
     edges.append(EdgeSpec("R_M5_P4_1W", "J_M5", "J_P4", 1, 11.11, True, tuple(NO_LORRY_CLASSES), _arc_points(pos["J_M5"], pos["J_P4"], -25.0), "commercial"))
     edges.append(EdgeSpec("R_P5_M8_1W", "J_P5", "J_M8", 1, 8.33, True, tuple(LOCAL_LIGHT_CLASSES), _arc_points(pos["J_P5"], pos["J_M8"], -45.0), "residential"))
 
@@ -223,7 +224,7 @@ def _vclass_str(classes: Iterable[VehicleClass]) -> str:
 
 
 def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition, SignalPlan]:
-    """Compile SUMO .net.xml with netconvert (--lefthand true) and extract NetworkDefinition."""
+    """Compile SUMO .net.xml with netconvert (--lefthand true, unshifted) and extract NetworkDefinition."""
     output_dir.mkdir(parents=True, exist_ok=True)
     nodes, edges, entry_gateways, exit_gateways = get_district_specs()
 
@@ -233,14 +234,14 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
     net_json_path = output_dir / "urban_district_v2.network.json"
     meta_json_path = output_dir / "urban_district_v2.metadata.json"
 
-    nod_lines = ['<nodes>']
+    nod_lines = ["<nodes>"]
     for n in nodes:
         ntype = "traffic_light" if n.has_signal else "priority"
         nod_lines.append(f'  <node id="{n.junction_id}" x="{n.x:.2f}" y="{n.y:.2f}" type="{ntype}"/>')
-    nod_lines.append('</nodes>')
+    nod_lines.append("</nodes>")
     nod_path.write_text("\n".join(nod_lines), encoding="utf-8")
 
-    edg_lines = ['<edges>']
+    edg_lines = ["<edges>"]
     for e in edges:
         allow = _vclass_str(e.allowed_classes)
         shape_attr = ""
@@ -251,7 +252,7 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
             f'  <edge id="{e.road_id}" from="{e.from_id}" to="{e.to_id}" '
             f'numLanes="{e.num_lanes}" speed="{e.speed_mps:.2f}" allow="{allow}"{shape_attr}/>'
         )
-    edg_lines.append('</edges>')
+    edg_lines.append("</edges>")
     edg_path.write_text("\n".join(edg_lines), encoding="utf-8")
 
     subprocess.run(
@@ -262,6 +263,7 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
             "-o", str(net_path),
             "--lefthand", "true",
             "--no-turnarounds", "true",
+            "--offset.disable-normalization", "true",
             "--tls.yellow.time", "3",
             "--tls.allred.time", "1",
             "--junctions.corner-detail", "5",
@@ -272,7 +274,6 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
     )
 
     sumo_net = sumolib.net.readNet(str(net_path), withPrograms=True)
-    node_spec_map = {n.junction_id: n for n in nodes}
     edge_spec_map = {e.road_id: e for e in edges}
 
     junction_defs: list[JunctionDef] = []
@@ -323,7 +324,6 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
         )
 
     turns: list[TurnDef] = []
-    # Map (from_lane_id, to_lane_id) -> movement_id for TLS phase mapping
     conn_to_mid: dict[tuple[str, str], str] = {}
     for e in edges:
         se = sumo_net.getEdge(e.road_id)
@@ -334,7 +334,7 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
             allowed = [c for c in e.allowed_classes if c in edge_spec_map[to_id].allowed_classes]
             if not allowed:
                 allowed = list(e.allowed_classes)
-            for c_idx, conn in enumerate(conns):
+            for conn in conns:
                 fl = conn.getFromLane().getID()
                 tl = conn.getToLane().getID()
                 mid = f"M_{fl}_TO_{tl}"
@@ -362,11 +362,9 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
         tls = sumo_net.getTLSSecure(n.junction_id)
         progs = tls.getPrograms()
         prog = progs.get("0") or next(iter(progs.values()))
-        # Build link index -> movement_id
         link_to_mid: dict[int, str] = {}
         for link_idx, link_list in tls.getLinks().items():
             for link in link_list:
-                # link tuple: (fromLane, toLane, linkIdx)
                 fl = link[0].getID()
                 tl = link[1].getID()
                 if (fl, tl) in conn_to_mid:
@@ -374,8 +372,7 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
 
         phases: list[SignalPhaseDef] = []
         green_idx = 0
-        raw_phases = prog.getPhases()
-        for rp in raw_phases:
+        for rp in prog.getPhases():
             state = rp.state
             if "G" not in state and "g" not in state:
                 continue
@@ -398,7 +395,6 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
             green_idx += 1
 
         if not phases:
-            # Fallback single phase covering all movements at this junction
             jmids = [t.movement_id for t in turns if t.junction_id == n.junction_id]
             phases.append(
                 SignalPhaseDef(
@@ -441,11 +437,22 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
         entries=plan_entries,
     )
 
+    junction_shapes: dict[str, list[list[float]]] = {}
+    for n in nodes:
+        if n.junction_type == JunctionType.GATEWAY:
+            continue
+        sn = sumo_net.getNode(n.junction_id)
+        raw_shape = sn.getShape()
+        if raw_shape and len(raw_shape) >= 3:
+            junction_shapes[n.junction_id] = [[round(px, 2), round(py, 2)] for px, py in raw_shape]
+
     net_json_path.write_text(network.model_dump_json(indent=2), encoding="utf-8")
     meta = {
         "network_id": network.network_id,
         "traffic_convention": "left_hand_traffic",
         "bounds_m": {"min_x": -750, "max_x": 750, "min_y": -750, "max_y": 750},
+        "roundabout": {"center_x": -60.0, "center_y": 240.0, "ring_radius_m": 65.0, "island_radius_m": 46.0},
+        "junction_shapes": junction_shapes,
         "zones": {e.road_id: e.zone for e in edges},
         "landmarks": [
             {"id": "hospital_main", "type": "hospital", "name": "City General Hospital", "x_m": 440.0, "y_m": 460.0},
@@ -464,10 +471,11 @@ def build_district_artifacts(output_dir: Path) -> tuple[Path, NetworkDefinition,
 if __name__ == "__main__":
     out = Path("data/networks")
     net_path, net_def, plan = build_district_artifacts(out)
+    managed = sum(1 for j in net_def.junctions if j.is_managed)
+    passive = sum(1 for j in net_def.junctions if not j.is_managed and j.junction_type.value != "gateway")
     print(
         f"Built {net_def.network_id}: "
-        f"{len(net_def.junctions)} junctions ({sum(1 for j in net_def.junctions if j.is_managed)} managed), "
+        f"{managed} managed junctions, {passive} passive intersections, "
         f"{len(net_def.roads)} roads, {len(net_def.permitted_turns)} turns, "
-        f"{len(net_def.signal_groups)} signal groups, "
         f"{len(net_def.entry_gateways)} entry / {len(net_def.exit_gateways)} exit gateways"
     )

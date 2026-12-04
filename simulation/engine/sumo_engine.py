@@ -1,12 +1,15 @@
-"""Authoritative Eclipse SUMO + TraCI implementation of SimulatorEngine."""
+"""Authoritative Eclipse SUMO + TraCI implementation of SimulatorEngine using bulk subscriptions."""
 
 from __future__ import annotations
 
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from uuid import uuid4
+
+import traci.constants as tc
 
 from shared.constants import (
     AuthorizationStatus,
@@ -43,7 +46,20 @@ NETCONVERT_EXE = str(Path(SUMO_HOME) / "bin" / "netconvert.exe")
 
 DEFAULT_DISTRICT_NET = Path("data/networks/urban_district_v2.net.xml")
 
-_SUMO_TO_VCLASS = {v: k for k, v in SUMO_VCLASS_MAP.items()}
+_VEH_SUB_VARS = [
+    tc.VAR_POSITION,
+    tc.VAR_ANGLE,
+    tc.VAR_SPEED,
+    tc.VAR_ROAD_ID,
+    tc.VAR_LANE_ID,
+    tc.VAR_ROUTE_INDEX,
+]
+_EDGE_SUB_VARS = [
+    tc.LAST_STEP_VEHICLE_HALTING_NUMBER,
+    tc.LAST_STEP_OCCUPANCY,
+    tc.LAST_STEP_MEAN_SPEED,
+    tc.LAST_STEP_VEHICLE_NUMBER,
+]
 
 
 def _build_temp_net_from_def(network: NetworkDefinition, out_dir: Path) -> Path:
@@ -82,6 +98,7 @@ def _build_temp_net_from_def(network: NetworkDefinition, out_dir: Path) -> Path:
             "-o", str(net_path),
             "--lefthand", "true",
             "--no-turnarounds", "true",
+            "--offset.disable-normalization", "true",
             "--tls.yellow.time", "3",
             "--tls.allred.time", "1",
         ],
@@ -93,9 +110,9 @@ def _build_temp_net_from_def(network: NetworkDefinition, out_dir: Path) -> Path:
 
 
 class SumoSimulatorEngine:
-    """Single-owner authoritative SUMO/TraCI simulator implementing SimulatorEngine."""
+    """Single-owner authoritative SUMO/TraCI simulator using bulk subscriptions."""
 
-    def __init__(self, target_active_vehicles: int = 180) -> None:
+    def __init__(self, target_active_vehicles: int = 150) -> None:
         self._target_active_vehicles = target_active_vehicles
         self._config: SimulationConfig | None = None
         self._running = False
@@ -112,11 +129,17 @@ class SumoSimulatorEngine:
         self._commands: dict[str, CommandAcknowledgement] = {}
         self._pending_commands: dict[str, SimulatorCommand] = {}
         self._rerouted_vehicles: set[str] = set()
+        self._vehicle_routes: dict[str, list[str]] = {}
         self._vehicle_destinations: dict[str, str] = {}
         self._vehicle_classes: dict[str, VehicleClass] = {}
         self._prev_speeds: dict[str, float] = {}
+        self._subscribed_vehicles: set[str] = set()
+
         self._spawned_count = 0
         self._completed_count = 0
+        self._in_system_count = 0
+        self.last_sumo_step_ms = 0.0
+        self.last_telemetry_build_ms = 0.0
 
         self._tmp_dir: tempfile.TemporaryDirectory[str] | None = None
         self._traci_label: str | None = None
@@ -197,11 +220,14 @@ class SumoSimulatorEngine:
         self._commands.clear()
         self._pending_commands.clear()
         self._rerouted_vehicles.clear()
+        self._vehicle_routes.clear()
         self._vehicle_destinations.clear()
         self._vehicle_classes.clear()
         self._prev_speeds.clear()
+        self._subscribed_vehicles.clear()
         self._spawned_count = 0
         self._completed_count = 0
+        self._in_system_count = 0
 
         self._signals = SafeSignalController(cfg.network, cfg.initial_signal_plan)
         self._demand = DemandGenerator(cfg.network, seed=cfg.seed, target_active_vehicles=self._target_active_vehicles)
@@ -243,6 +269,11 @@ class SumoSimulatorEngine:
         )
         traci.switch(self._traci_label)
         self._signals.bind_sumo_tls(traci)
+
+        # Subscribe to all edges once for zero-overhead telemetry extraction
+        for road in cfg.network.roads:
+            traci.edge.subscribe(road.road_id, _EDGE_SUB_VARS)
+
         self._last_snapshot = self._build_snapshot()
 
     def _switch_traci(self):
@@ -376,7 +407,6 @@ class SumoSimulatorEngine:
             self._pending_commands[command.command_id] = command
             return ack
 
-        # Validate domain legality before scheduling
         if isinstance(command, RerouteVehicleCommand):
             vclass = self._vehicle_classes.get(command.vehicle_id)
             ok, msg = cfg.network.validate_route(command.new_route_road_ids, vclass)
@@ -431,14 +461,14 @@ class SumoSimulatorEngine:
         # 1. Process scheduled commands
         self._apply_pending_commands(traci)
 
-        # 2. Spawn continuous deterministic OD vehicles
-        active_ids = list(traci.vehicle.getIDList())
+        # 2. Spawn continuous deterministic OD vehicles using accurate in-system count
         if self._demand is not None:
-            batch = self._demand.next_vehicle_batch(len(active_ids))
+            batch = self._demand.next_vehicle_batch(self._in_system_count)
             for vid, trip in batch:
                 route_id = f"rt_{vid}"
                 try:
-                    traci.route.add(route_id, list(trip.route_road_ids))
+                    route_list = list(trip.route_road_ids)
+                    traci.route.add(route_id, route_list)
                     traci.vehicle.add(
                         vid,
                         route_id,
@@ -447,9 +477,11 @@ class SumoSimulatorEngine:
                         departLane="best",
                         departSpeed="max",
                     )
+                    self._vehicle_routes[vid] = route_list
                     self._vehicle_destinations[vid] = trip.destination_road_id
                     self._vehicle_classes[vid] = trip.vehicle_class
                     self._spawned_count += 1
+                    self._in_system_count += 1
                 except Exception:
                     continue
 
@@ -459,19 +491,40 @@ class SumoSimulatorEngine:
         if self._signals is not None:
             self._signals.step(cfg.step_duration_s, traci)
 
-        # 4. Advance SUMO physics
+        # 4. Advance SUMO physics (1 IPC step)
+        t_sumo0 = time.perf_counter()
         traci.simulationStep()
+        self.last_sumo_step_ms = round((time.perf_counter() - t_sumo0) * 1000.0, 2)
+
         self._sequence += 1
         self._sim_time_s = float(traci.simulation.getTime())
-        self._completed_count += int(traci.simulation.getArrivedNumber())
 
+        # Subscribe newly departed vehicles once; clean up arrived vehicles
+        for vid in traci.simulation.getDepartedIDList():
+            if vid not in self._subscribed_vehicles:
+                traci.vehicle.subscribe(vid, _VEH_SUB_VARS)
+                self._subscribed_vehicles.add(vid)
+
+        arrived_ids = traci.simulation.getArrivedIDList()
+        if arrived_ids:
+            self._completed_count += len(arrived_ids)
+            self._in_system_count = max(0, self._in_system_count - len(arrived_ids))
+            for vid in arrived_ids:
+                self._subscribed_vehicles.discard(vid)
+                self._vehicle_routes.pop(vid, None)
+                self._vehicle_destinations.pop(vid, None)
+                self._vehicle_classes.pop(vid, None)
+                self._prev_speeds.pop(vid, None)
+
+        t_tel0 = time.perf_counter()
         self._last_snapshot = self._build_snapshot()
+        self.last_telemetry_build_ms = round((time.perf_counter() - t_tel0) * 1000.0, 2)
         return self._last_snapshot
 
     def _apply_pending_commands(self, traci) -> None:
         if not self._pending_commands:
             return
-        active_ids = set(traci.vehicle.getIDList())
+        active_subs = traci.vehicle.getAllSubscriptionResults()
         for cmd_id, cmd in list(self._pending_commands.items()):
             if cmd.expires_at_s <= self._sim_time_s:
                 self._commands[cmd_id] = CommandAcknowledgement(
@@ -488,7 +541,7 @@ class SumoSimulatorEngine:
                 continue
 
             if isinstance(cmd, RerouteVehicleCommand):
-                if cmd.vehicle_id not in active_ids:
+                if cmd.vehicle_id not in active_subs:
                     self._commands[cmd_id] = CommandAcknowledgement(
                         command_id=cmd_id,
                         run_id=cmd.run_id,
@@ -499,11 +552,12 @@ class SumoSimulatorEngine:
                     self._pending_commands.pop(cmd_id, None)
                     continue
                 try:
-                    cur_road = traci.vehicle.getRoadID(cmd.vehicle_id)
+                    cur_road = active_subs[cmd.vehicle_id].get(tc.VAR_ROAD_ID, "")
                     new_route = list(cmd.new_route_road_ids)
                     if cur_road and not cur_road.startswith(":") and new_route[0] != cur_road:
                         new_route = [cur_road] + new_route
                     traci.vehicle.setRoute(cmd.vehicle_id, new_route)
+                    self._vehicle_routes[cmd.vehicle_id] = new_route
                     self._vehicle_destinations[cmd.vehicle_id] = new_route[-1]
                     self._rerouted_vehicles.add(cmd.vehicle_id)
                     self._commands[cmd_id] = CommandAcknowledgement(
@@ -575,71 +629,71 @@ class SumoSimulatorEngine:
         stopped_incidents = self._incidents.get_stopped_vehicle_ids() if self._incidents else set()
         blocked_roads = self._incidents.get_blocked_road_ids() if self._incidents else set()
 
+        veh_subs = traci.vehicle.getAllSubscriptionResults()
+        edge_subs = traci.edge.getAllSubscriptionResults()
+        tls_subs = traci.trafficlight.getAllSubscriptionResults()
+
         vehicles: list[VehicleState] = []
-        road_veh_counts: dict[str, int] = {}
+        default_entry = cfg.network.entry_gateways[0]
 
-        for vid in traci.vehicle.getIDList():
-            try:
-                x, y = traci.vehicle.getPosition(vid)
-                angle = float(traci.vehicle.getAngle(vid)) % 360.0
-                speed = max(0.0, float(traci.vehicle.getSpeed(vid)))
-                prev_spd = self._prev_speeds.get(vid, speed)
-                accel = (speed - prev_spd) / dt
-                self._prev_speeds[vid] = speed
+        for vid, data in veh_subs.items():
+            x, y = data[tc.VAR_POSITION]
+            angle = float(data[tc.VAR_ANGLE]) % 360.0
+            speed = max(0.0, float(data[tc.VAR_SPEED]))
+            prev_spd = self._prev_speeds.get(vid, speed)
+            accel = (speed - prev_spd) / dt
+            self._prev_speeds[vid] = speed
 
-                route = list(traci.vehicle.getRoute(vid))
-                r_idx = max(0, int(traci.vehicle.getRouteIndex(vid)))
-                raw_road = traci.vehicle.getRoadID(vid)
-                raw_lane = traci.vehicle.getLaneID(vid)
+            route = self._vehicle_routes.get(vid) or []
+            r_idx = max(0, int(data.get(tc.VAR_ROUTE_INDEX, 0)))
+            raw_road = data.get(tc.VAR_ROAD_ID, "")
+            raw_lane = data.get(tc.VAR_LANE_ID, "")
 
-                if raw_road.startswith(":") or not raw_road:
-                    road_id = route[min(r_idx, len(route) - 1)] if route else cfg.network.entry_gateways[0]
-                    lane_id = f"{road_id}_0"
-                else:
-                    road_id = raw_road
-                    lane_id = raw_lane if raw_lane and not raw_lane.startswith(":") else f"{road_id}_0"
+            if raw_road.startswith(":") or not raw_road:
+                road_id = route[min(r_idx, len(route) - 1)] if route else default_entry
+                lane_id = f"{road_id}_0"
+            else:
+                road_id = raw_road
+                lane_id = raw_lane if raw_lane and not raw_lane.startswith(":") else f"{road_id}_0"
 
-                rem_route = route[r_idx:] if route else [road_id]
-                dest_road = self._vehicle_destinations.get(vid) or (route[-1] if route else road_id)
-                vtype_str = traci.vehicle.getTypeID(vid)
-                vclass = self._vehicle_classes.get(vid) or _SUMO_TO_VCLASS.get(vtype_str, VehicleClass.CAR)
+            rem_route = route[r_idx:] if route else [road_id]
+            dest_road = self._vehicle_destinations.get(vid) or (route[-1] if route else road_id)
+            vclass = self._vehicle_classes.get(vid, VehicleClass.CAR)
 
-                if vid in stopped_incidents:
-                    vstate = VehicleLifecycleState.STOPPED_INCIDENT
-                elif speed < 0.25:
-                    vstate = VehicleLifecycleState.WAITING
-                elif accel < -0.5:
-                    vstate = VehicleLifecycleState.BRAKING
-                else:
-                    vstate = VehicleLifecycleState.MOVING
+            if vid in stopped_incidents:
+                vstate = VehicleLifecycleState.STOPPED_INCIDENT
+            elif speed < 0.25:
+                vstate = VehicleLifecycleState.WAITING
+            elif accel < -0.5:
+                vstate = VehicleLifecycleState.BRAKING
+            else:
+                vstate = VehicleLifecycleState.MOVING
 
-                road_veh_counts[road_id] = road_veh_counts.get(road_id, 0) + 1
-                vehicles.append(
-                    VehicleState(
-                        vehicle_id=vid,
-                        vehicle_class=vclass,
-                        position=Point3D(x_m=round(x, 3), y_m=round(y, 3), z_m=0.0),
-                        heading_deg=round(angle, 2),
-                        speed_mps=round(speed, 3),
-                        acceleration_mps2=round(accel, 3),
-                        road_id=road_id,
-                        lane_id=lane_id,
-                        destination_road_id=dest_road,
-                        remaining_route=rem_route,
-                        state=vstate,
-                        simulation_time_s=round(self._sim_time_s, 3),
-                    )
+            vehicles.append(
+                VehicleState(
+                    vehicle_id=vid,
+                    vehicle_class=vclass,
+                    position=Point3D(x_m=round(x, 3), y_m=round(y, 3), z_m=0.0),
+                    heading_deg=round(angle, 2),
+                    speed_mps=round(speed, 3),
+                    acceleration_mps2=round(accel, 3),
+                    road_id=road_id,
+                    lane_id=lane_id,
+                    destination_road_id=dest_road,
+                    remaining_route=rem_route,
+                    state=vstate,
+                    simulation_time_s=round(self._sim_time_s, 3),
                 )
-            except Exception:
-                continue
+            )
 
         road_states: list[RoadState] = []
         for r in cfg.network.roads:
-            try:
-                halt = int(traci.edge.getLastStepHaltingNumber(r.road_id))
-                occ = min(1.0, max(0.0, float(traci.edge.getLastStepOccupancy(r.road_id))))
-                avg_spd = max(0.0, float(traci.edge.getLastStepMeanSpeed(r.road_id)))
-                veh_n = int(traci.edge.getLastStepVehicleNumber(r.road_id))
+            edata = edge_subs.get(r.road_id)
+            if edata:
+                halt = int(edata[tc.LAST_STEP_VEHICLE_HALTING_NUMBER])
+                occ = min(1.0, max(0.0, float(edata[tc.LAST_STEP_OCCUPANCY])))
+                avg_spd = max(0.0, float(edata[tc.LAST_STEP_MEAN_SPEED]))
+                veh_n = int(edata[tc.LAST_STEP_VEHICLE_NUMBER])
                 flow = round((veh_n * avg_spd / max(r.length_m, 1.0)) * 3600.0, 2)
                 road_states.append(
                     RoadState(
@@ -651,11 +705,11 @@ class SumoSimulatorEngine:
                         observable=r.road_id not in blocked_roads,
                     )
                 )
-            except Exception:
+            else:
                 road_states.append(RoadState(road_id=r.road_id, observable=r.road_id not in blocked_roads))
 
         j_states, s_states = (
-            self._signals.get_states(traci) if self._signals is not None else ([], [])
+            self._signals.get_states(tls_subs) if self._signals is not None else ([], [])
         )
 
         return TrafficSnapshot(

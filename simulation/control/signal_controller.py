@@ -1,8 +1,8 @@
-"""Safe traffic signal controller enforcing min/max green, yellow, and all-red clearance."""
+"""Safe traffic signal controller using event-driven TraCI updates and TLS subscriptions."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from shared.contracts import (
     JunctionState,
@@ -23,11 +23,13 @@ class _JunctionSignalRuntime:
     valid_transitions: set[tuple[str, str]]
     manual_durations: dict[str, float]
     active_durations: dict[str, float]
+    n_links: int = 4
     current_idx: int = 0
     stage: str = "green"  # "green" | "yellow" | "all_red" | "failed"
     stage_elapsed_s: float = 0.0
     pending_target_idx: int | None = None
-    last_sumo_phase: int = -1
+    last_sent_stage: str = ""
+    last_sent_idx: int = -1
 
 
 class SafeSignalController:
@@ -56,7 +58,6 @@ class SafeSignalController:
                 d = plan_map.get((jid, p.phase_id), p.default_green_s)
                 d = max(p.min_green_s, min(p.max_green_s, d))
                 manual_durs[p.phase_id] = d
-                # netconvert generates (green, yellow, [allred]) per phase; we map via TLS logic on bind
                 sumo_idx[p.phase_id] = i * 2
             self._runtimes[jid] = _JunctionSignalRuntime(
                 junction_id=jid,
@@ -69,60 +70,63 @@ class SafeSignalController:
             )
 
     def bind_sumo_tls(self, traci_mod) -> None:
-        """Bind our logical green phases to the actual SUMO TLS green phase indices."""
+        """Bind logical phases to SUMO TLS indices and subscribe to TLS state updates."""
+        import traci.constants as tc
+
         tls_ids = set(traci_mod.trafficlight.getIDList())
         for jid, rt in self._runtimes.items():
             if jid not in tls_ids:
                 continue
             logics = traci_mod.trafficlight.getAllProgramLogics(jid)
-            if not logics:
-                continue
-            green_indices = [
-                idx
-                for idx, ph in enumerate(logics[0].phases)
-                if ("G" in ph.state or "g" in ph.state)
-            ]
-            for i, p in enumerate(rt.phases):
-                if i < len(green_indices):
-                    rt.sumo_green_indices[p.phase_id] = green_indices[i]
-                elif green_indices:
-                    rt.sumo_green_indices[p.phase_id] = green_indices[0]
-            # Start in phase 0 with our configured duration
+            if logics and logics[0].phases:
+                rt.n_links = len(logics[0].phases[0].state)
+                green_indices = [
+                    idx
+                    for idx, ph in enumerate(logics[0].phases)
+                    if ("G" in ph.state or "g" in ph.state)
+                ]
+                for i, p in enumerate(rt.phases):
+                    if i < len(green_indices):
+                        rt.sumo_green_indices[p.phase_id] = green_indices[i]
+                    elif green_indices:
+                        rt.sumo_green_indices[p.phase_id] = green_indices[0]
+            traci_mod.trafficlight.subscribe(jid, [tc.TL_RED_YELLOW_GREEN_STATE])
             self._apply_sumo_green(traci_mod, rt, 0)
 
     def _apply_sumo_green(self, traci_mod, rt: _JunctionSignalRuntime, phase_idx: int) -> None:
+        if rt.last_sent_stage == "green" and rt.last_sent_idx == phase_idx:
+            return
         p = rt.phases[phase_idx]
         s_idx = rt.sumo_green_indices.get(p.phase_id, 0)
         try:
-            traci_mod.trafficlight.setProgram(rt.junction_id, "0")
+            if rt.last_sent_stage in ("yellow", "all_red", "failed"):
+                traci_mod.trafficlight.setProgram(rt.junction_id, "0")
             traci_mod.trafficlight.setPhase(rt.junction_id, s_idx)
-            traci_mod.trafficlight.setPhaseDuration(rt.junction_id, rt.active_durations[p.phase_id] + 10.0)
-            rt.last_sumo_phase = s_idx
+            traci_mod.trafficlight.setPhaseDuration(rt.junction_id, 1000.0)
+            rt.last_sent_stage = "green"
+            rt.last_sent_idx = phase_idx
         except Exception:
             pass
 
     def _apply_sumo_yellow(self, traci_mod, rt: _JunctionSignalRuntime) -> None:
+        if rt.last_sent_stage == "yellow":
+            return
         try:
-            logics = traci_mod.trafficlight.getAllProgramLogics(rt.junction_id)
-            if logics:
-                n_links = len(logics[0].phases[0].state)
-                yellow_str = "y" * n_links
-                traci_mod.trafficlight.setRedYellowGreenState(rt.junction_id, yellow_str)
+            traci_mod.trafficlight.setRedYellowGreenState(rt.junction_id, "y" * rt.n_links)
+            rt.last_sent_stage = "yellow"
         except Exception:
             pass
 
-    def _apply_sumo_all_red(self, traci_mod, rt: _JunctionSignalRuntime) -> None:
+    def _apply_sumo_all_red(self, traci_mod, rt: _JunctionSignalRuntime, stage_name: str = "all_red") -> None:
+        if rt.last_sent_stage == stage_name:
+            return
         try:
-            logics = traci_mod.trafficlight.getAllProgramLogics(rt.junction_id)
-            if logics:
-                n_links = len(logics[0].phases[0].state)
-                red_str = "r" * n_links
-                traci_mod.trafficlight.setRedYellowGreenState(rt.junction_id, red_str)
+            traci_mod.trafficlight.setRedYellowGreenState(rt.junction_id, "r" * rt.n_links)
+            rt.last_sent_stage = stage_name
         except Exception:
             pass
 
     def set_manual_plan(self, plan: SignalPlan) -> None:
-        """Validate and update the manual signal plan without abrupt unsafe jumps."""
         if plan.network_id != self._network.network_id:
             raise ValueError(f"SignalPlan network_id {plan.network_id} != {self._network.network_id}")
         for entry in plan.entries:
@@ -143,7 +147,6 @@ class SafeSignalController:
             rt.active_durations[entry.phase_id] = entry.green_duration_s
 
     def restore_manual_plan(self) -> None:
-        """Restore manual durations safely without resetting phase timers."""
         for rt in self._runtimes.values():
             rt.active_durations = dict(rt.manual_durations)
             rt.pending_target_idx = None
@@ -154,7 +157,6 @@ class SafeSignalController:
         phase_id: str,
         green_duration_s: float,
     ) -> tuple[bool, str]:
-        """Validate and schedule a safe signal timing adjustment."""
         rt = self._runtimes.get(junction_id)
         if rt is None:
             return False, f"Junction {junction_id} is not signalized"
@@ -183,7 +185,7 @@ class SafeSignalController:
             rt.stage = "failed"
             rt.stage_elapsed_s = 0.0
             if traci_mod is not None:
-                self._apply_sumo_all_red(traci_mod, rt)
+                self._apply_sumo_all_red(traci_mod, rt, "failed")
         else:
             rt.stage = "green"
             rt.stage_elapsed_s = 0.0
@@ -191,11 +193,10 @@ class SafeSignalController:
                 self._apply_sumo_green(traci_mod, rt, rt.current_idx)
 
     def step(self, dt_s: float, traci_mod=None) -> None:
-        """Advance all signal state machines by dt_s and sync SUMO TLS states."""
         for rt in self._runtimes.values():
             if rt.stage == "failed":
                 if traci_mod is not None:
-                    self._apply_sumo_all_red(traci_mod, rt)
+                    self._apply_sumo_all_red(traci_mod, rt, "failed")
                 continue
 
             rt.stage_elapsed_s += dt_s
@@ -214,7 +215,6 @@ class SafeSignalController:
                 elif should_switch:
                     rt.stage_elapsed_s = 0.0
                 elif traci_mod is not None:
-                    # Keep SUMO in the active green phase
                     self._apply_sumo_green(traci_mod, rt, rt.current_idx)
 
             elif rt.stage == "yellow":
@@ -223,7 +223,7 @@ class SafeSignalController:
                         rt.stage = "all_red"
                         rt.stage_elapsed_s = 0.0
                         if traci_mod is not None:
-                            self._apply_sumo_all_red(traci_mod, rt)
+                            self._apply_sumo_all_red(traci_mod, rt, "all_red")
                     else:
                         self._advance_to_next_green(rt, traci_mod)
 
@@ -242,7 +242,9 @@ class SafeSignalController:
         if traci_mod is not None:
             self._apply_sumo_green(traci_mod, rt, rt.current_idx)
 
-    def get_states(self, traci_mod=None) -> tuple[list[JunctionState], list[SignalState]]:
+    def get_states(self, tls_sub_results: dict | None = None) -> tuple[list[JunctionState], list[SignalState]]:
+        import traci.constants as tc
+
         j_states: list[JunctionState] = []
         s_states: list[SignalState] = []
         for jid, rt in self._runtimes.items():
@@ -266,11 +268,15 @@ class SafeSignalController:
                 )
             )
             state_str = "r"
-            if traci_mod is not None:
-                try:
-                    state_str = traci_mod.trafficlight.getRedYellowGreenState(jid) or "r"
-                except Exception:
-                    state_str = "r"
+            if tls_sub_results and jid in tls_sub_results:
+                state_str = tls_sub_results[jid].get(tc.TL_RED_YELLOW_GREEN_STATE) or "r"
+            elif rt.stage == "green":
+                state_str = "G" * rt.n_links
+            elif rt.stage == "yellow":
+                state_str = "y" * rt.n_links
+            else:
+                state_str = "r" * rt.n_links
+
             s_states.append(
                 SignalState(
                     junction_id=jid,

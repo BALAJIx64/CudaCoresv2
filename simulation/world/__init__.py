@@ -1,4 +1,4 @@
-﻿"""Urban district network builder and world definitions."""
+"""Urban district network builder and world definitions."""
 
 from simulation.world.district_builder import build_district_artifacts, get_district_specs
 

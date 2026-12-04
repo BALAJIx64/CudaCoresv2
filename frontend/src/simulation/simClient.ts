@@ -37,6 +37,8 @@ export interface WorldMetadata {
   network_id: string;
   traffic_convention: string;
   bounds_m: { min_x: number; max_x: number; min_y: number; max_y: number };
+  roundabout?: { center_x: number; center_y: number; ring_radius_m: number; island_radius_m: number };
+  junction_shapes?: Record<string, [number, number][]>;
   zones: Record<string, string>;
   landmarks: WorldLandmark[];
 }
@@ -47,12 +49,26 @@ export interface SimCounters {
   rerouted_vehicles: number;
 }
 
+export interface PerfMetrics {
+  step_ms: number;
+  step_avg_ms: number;
+  step_p95_ms: number;
+  step_max_ms: number;
+  sumo_step_ms: number;
+  telemetry_build_ms: number;
+  serialize_ms: number;
+  cpu_percent: number;
+  rss_mb: number;
+  sent_at_ms: number;
+}
+
 export interface TelemetryPacket {
   type: "telemetry";
   snapshot: TrafficSnapshot;
   counters: SimCounters;
   incidents: IncidentRecord[];
   step_ms: number;
+  perf?: PerfMetrics;
 }
 
 async function reqJson<T>(path: string, init?: RequestInit): Promise<T> {
