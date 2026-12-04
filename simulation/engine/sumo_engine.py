@@ -770,7 +770,7 @@ class SumoSimulatorEngine:
 
         for vid, data in veh_subs.items():
             x, y = data[tc.VAR_POSITION]
-            angle = float(data[tc.VAR_ANGLE]) % 360.0
+            angle = round(float(data[tc.VAR_ANGLE]), 2) % 360.0
             speed = max(0.0, float(data[tc.VAR_SPEED]))
             prev_spd = self._prev_speeds.get(vid, speed)
             accel = (speed - prev_spd) / dt
@@ -806,7 +806,7 @@ class SumoSimulatorEngine:
                     vehicle_id=vid,
                     vehicle_class=vclass,
                     position=Point3D(x_m=round(x, 3), y_m=round(y, 3), z_m=0.0),
-                    heading_deg=round(angle, 2),
+                    heading_deg=angle,
                     speed_mps=round(speed, 3),
                     acceleration_mps2=round(accel, 3),
                     road_id=road_id,
