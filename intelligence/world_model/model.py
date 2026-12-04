@@ -122,6 +122,28 @@ class WorldModel:
             return [getattr(self.readings.get(r), field, None) for r in self.road_ids]
         counts = Counter(v.lane_id for v in s.vehicles if v.state != "arrived")
         destinations = Counter(v.destination_road_id for v in s.vehicles if v.state != "arrived")
+        outgoing_by_junction: dict[str, list[str]] = {}
+        for r in self.roads.values():
+            outgoing_by_junction.setdefault(r.from_junction_id, []).append(r.road_id)
+        congestion_pressure = []
+        downstream_risk = []
+        predicted_spillback = []
+        for r_id in self.road_ids:
+            road = self.roads[r_id]
+            rd = self.readings.get(r_id)
+            if rd is None or rd.queue is None or rd.congestion is None:
+                congestion_pressure.append(None)
+            else:
+                congestion_pressure.append(round((rd.queue / road.capacity_vehicles) * (1.0 + rd.congestion), 4))
+            ds_roads = outgoing_by_junction.get(road.to_junction_id, [])
+            ds_occ = [self.readings[d].occupancy for d in ds_roads if d in self.readings and self.readings[d].occupancy is not None]
+            ds_val = round(max(ds_occ), 4) if ds_occ else None
+            downstream_risk.append(ds_val)
+            if rd is None or rd.occupancy is None or rd.queue is None:
+                predicted_spillback.append(None)
+            else:
+                predicted_spillback.append(bool(rd.queue > 0 and (rd.occupancy >= 0.85 or (ds_val is not None and ds_val >= 0.85))))
+        active_speeds = [v.speed_mps for v in s.vehicles if v.state != "arrived"]
         return dict(sequence=s.sequence, received_at=self.received_at, missing_sequences=self.missing_sequences,
                     road_ids=self.road_ids, lane_ids=self.lane_ids, junction_ids=self.junction_ids,
                     adjacency=nx.to_numpy_array(self.road_graph, nodelist=self.junction_ids, dtype=int).tolist(),
@@ -137,6 +159,11 @@ class WorldModel:
                     flow_veh_per_h=vector("flow"), occupancy_ratio=vector("occupancy"),
                     speed_mps=vector("speed"), queue_vehicles=vector("queue"), travel_time_s=vector("cost"),
                     residual_capacity_vehicles=vector("residual"), speed_deficit_ratio=vector("congestion"),
+                    congestion_pressure=congestion_pressure,
+                    downstream_congestion_risk=downstream_risk,
+                    predicted_spillback=predicted_spillback,
+                    network_mean_speed_mps=(sum(active_speeds) / len(active_speeds)) if active_speeds else None,
+                    total_active_vehicles=len(active_speeds),
                     signal_state={row.junction_id: row.state_string for row in s.signal_states})
 
     def road_open(self, rid):

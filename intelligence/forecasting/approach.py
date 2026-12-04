@@ -30,8 +30,9 @@ class Approach:
         self.recoveries = deque(maxlen=16)
         self.forecast = None
         self.last_time = None
+        self.lifecycle_stage = "normal"
 
-    def observe(self, time, reading, road, discharge_expected=True):
+    def observe(self, time, reading, road, discharge_expected=True, active_intervention=False):
         if self.last_time is not None and time <= self.last_time:
             return
         gap = self.last_time is not None and time-self.last_time > self.horizon
@@ -40,6 +41,7 @@ class Approach:
             self.samples.clear()
             self.pending.clear()
             self.forecast = self.slow_since = self.hypothesis = None
+            self.lifecycle_stage = "normal"
         if reading is None or reading.queue is None:
             return
         while self.pending and self.pending[0].made_at_s + self.horizon <= time:
@@ -77,15 +79,25 @@ class Approach:
                                        onset_s=self.slow_since, severity_ratio=reading.occupancy,
                                        evidence_score=min(1., .6 + duration/60), speed_mps=reading.speed,
                                        occupancy_ratio=reading.occupancy, flow_veh_h=reading.flow)
+                self.lifecycle_stage = "active_intervention" if active_intervention else "persistent_disruption"
+            else:
+                self.lifecycle_stage = "emerging_abnormality"
         elif discharge_expected:
             if self.hypothesis and None not in (reading.speed, reading.occupancy, reading.flow):
                 self.recoveries.append(dict(**self.hypothesis, recovered_at_s=time))
+                self.lifecycle_stage = "recovery"
+            else:
+                self.lifecycle_stage = "normal"
             self.slow_since = self.hypothesis = None
         elif self.hypothesis is None:
             self.slow_since = None
+            self.lifecycle_stage = "normal"
+        elif active_intervention:
+            self.lifecycle_stage = "active_intervention"
 
     def report(self):
         return dict(forecast=asdict(self.forecast) if self.forecast else None,
                     queue_mae_vehicles=mean(self.errors) if self.errors else None,
                     matched_predictions=len(self.errors), hypothesis=self.hypothesis,
+                    lifecycle_stage=self.lifecycle_stage,
                     recoveries=list(self.recoveries))

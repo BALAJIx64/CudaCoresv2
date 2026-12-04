@@ -10,7 +10,13 @@ from intelligence.optimization.signals import signal_option
 from intelligence.routing.routes import RouteEvaluator
 from intelligence.safety.commands import validate_envelope
 from shared.constants import AuthorizationStatus as Auth, CommandStatus, ManagementMode
-from shared.contracts import AgentMessage, DecisionRecord, RerouteVehicleCommand, SetSignalTimingCommand
+from shared.contracts import (
+    AgentMessage,
+    DecisionRecord,
+    EmergencyPriorityCommand,
+    RerouteVehicleCommand,
+    SetSignalTimingCommand,
+)
 
 
 @dataclass
@@ -41,6 +47,7 @@ class Coordinator:
         self.messages = deque(maxlen=512)
         self.decisions = {}
         self.cooldowns = {}
+        self.reroute_cooldowns = {}
         self.applied = 0
         self.rejected = 0
         self.last_evaluation = None
@@ -104,6 +111,8 @@ class Coordinator:
         params = p.target_parameters
         if p.action_type == "reroute_vehicle":
             return ("vehicle", params["vehicle_id"]), [r for r in params["route"][1:] if r not in params["old_route"]]
+        if p.action_type == "emergency_priority":
+            return ("signal", params["corridor_junction_ids"][0]), [params["downstream_road"]]
         return ("signal", params["junction_id"]), list(Counter(params["receiving_slots"]).elements())
 
     def safety(self, review):
@@ -120,14 +129,19 @@ class Coordinator:
         forecasts = {r: a.forecast.predicted_storage_ratio for agent in self.agents.values()
                      for r,a in agent.approaches.items() if a.forecast}
         if p.action_type == "set_signal_timing":
-            choice = signal_option(w, params["junction_id"])
+            peer_load = self.agents[params["junction_id"]].peer_load if params["junction_id"] in self.agents else {}
+            choice = signal_option(w, params["junction_id"], peer_load=peer_load)
             if not self.caps.supports_signal_timing or not choice or choice["phase_id"] != params["phase_id"]:
                 return "Current green phase or downstream clearance unverified"
-            if not choice["previous_duration_s"] < params["green_duration_s"] <= choice["green_duration_s"]:
-                return "Green duration exceeds current pressure or fairness bound"
-            if any(w.readings[r].residual-reserved[r] <= slots or forecasts.get(r, 0) >= .9
-                   for r,slots in params["receiving_slots"].items()):
-                return "Receiving road lacks spare storage"
+            if params.get("intent") == "upstream_metering":
+                if not choice.get("min_green_s", 3.0) <= params["green_duration_s"] < choice["previous_duration_s"]:
+                    return "Metered green duration violates minimum green or is not a reduction"
+            else:
+                if not choice["previous_duration_s"] < params["green_duration_s"] <= choice["green_duration_s"]:
+                    return "Green duration exceeds current pressure or fairness bound"
+                if any(w.readings[r].residual-reserved[r] <= slots or forecasts.get(r, 0) >= .9
+                       for r,slots in params["receiving_slots"].items()):
+                    return "Receiving road lacks spare storage"
         elif p.action_type == "reroute_vehicle":
             v = next((v for v in s.vehicles if v.vehicle_id == params["vehicle_id"] and v.state != "arrived"), None)
             risks = {r:a.hypothesis["evidence_score"] for agent in self.agents.values()
@@ -135,11 +149,23 @@ class Coordinator:
             evaluator = RouteEvaluator(w, forecasts, risks)
             if not self.caps.supports_vehicle_rerouting or not v or v.remaining_route != params["old_route"]:
                 return "Vehicle route or engine capability changed"
+            has_blocked = any(w.road_open(r) is False for r in v.remaining_route[1:])
+            if not has_blocked and self.reroute_cooldowns.get(v.vehicle_id, 0.0) > s.simulation_time_s:
+                return "Vehicle reroute cooldown active to prevent oscillation"
             if not evaluator.check_path(v, params["route"], reserved):
                 return "Route lacks legal continuous lanes or receiving capacity"
             fresh = evaluator.alternatives(v, reserved)
             if not fresh or fresh["route"] != params["route"]:
                 return "Route no longer meets improvement threshold"
+        elif p.action_type == "emergency_priority":
+            if not self.caps.supports_emergency_priority:
+                return "Unsupported capability: supports_emergency_priority=False"
+            v = next((v for v in s.vehicles if v.vehicle_id == params["vehicle_id"] and v.state != "arrived"), None)
+            if not v or v.vehicle_class not in ("ambulance", "police"):
+                return "Emergency vehicle is no longer active"
+            ds = params.get("downstream_road")
+            if ds and ds in w.readings and w.readings[ds].residual is not None and w.readings[ds].residual < 1:
+                return "Downstream road lacks capacity for emergency priority"
         else:
             return "Unsupported intervention"
         return None
@@ -156,8 +182,13 @@ class Coordinator:
         if self.last_evaluation and self.last_evaluation[0] == s.mode_epoch and s.simulation_time_s-self.last_evaluation[1] < 2:
             return
         self.last_evaluation = (s.mode_epoch, s.simulation_time_s)
+        active_roads = {
+            r
+            for rev in list(self.pending.values()) + list(self.outcomes.values())
+            for r in rev.proposal.affected_road_ids
+        }
         for agent in self.agents.values():
-            agent.observe(self.world)
+            agent.observe(self.world, active_roads=active_roads)
         self.exchange()
         if s.management_mode == ManagementMode.MANUAL:
             return
@@ -178,9 +209,11 @@ class Coordinator:
             return
         self.deliver(agent.message("coordinator", p.action_type, "proposal_request",
                                    {"proposal_id": p.proposal_id, "score": score}, decision_id))
-        # Human review for changes to an emergency vehicle itinerary.
-        emergency = any(v.vehicle_id == p.target_parameters.get("vehicle_id") and v.vehicle_class in ("ambulance", "police")
-                        for v in s.vehicles)
+        # Human review for changes to an emergency vehicle itinerary or emergency signal priority.
+        emergency = p.action_type == "emergency_priority" or any(
+            v.vehicle_id == p.target_parameters.get("vehicle_id") and v.vehicle_class in ("ambulance", "police")
+            for v in s.vehicles
+        )
         record = DecisionRecord(decision_id=decision_id, run_id=s.run_id, simulation_time_s=s.simulation_time_s,
                                 agent_id=agent.id, observation_ids=p.supporting_observation_ids,
                                 forecasts={r:a.forecast.queue_vehicles for r,a in agent.approaches.items() if a.forecast},
@@ -243,6 +276,13 @@ class Coordinator:
         data = p.target_parameters
         if p.action_type == "reroute_vehicle":
             cmd = RerouteVehicleCommand(**fields, vehicle_id=data["vehicle_id"], new_route_road_ids=data["route"])
+        elif p.action_type == "emergency_priority":
+            cmd = EmergencyPriorityCommand(
+                **fields,
+                vehicle_id=data["vehicle_id"],
+                corridor_junction_ids=data["corridor_junction_ids"],
+                target_phase_ids=data["target_phase_ids"],
+            )
         else:
             cmd = SetSignalTimingCommand(**fields, junction_id=data["junction_id"], phase_id=data["phase_id"],
                                          green_duration_s=data["green_duration_s"])
@@ -279,6 +319,8 @@ class Coordinator:
             key, roads = self.resource(review.proposal)
             duration = review.proposal.target_parameters.get("cycle_s", 30.)
             self.cooldowns[key] = (ack.timestamp_s+duration, roads)
+            if review.proposal.action_type == "reroute_vehicle":
+                self.reroute_cooldowns[review.proposal.target_parameters["vehicle_id"]] = ack.timestamp_s + 20.0
             self.outcomes[ack.command_id] = review
         elif ack.is_terminal:
             self.rejected += 1

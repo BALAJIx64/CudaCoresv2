@@ -65,7 +65,7 @@ export function AnalyticsPage() {
         ...(m.hypothesis ? [<tr key={road}><td>{road}</td><td>{format(m.hypothesis.detected_at_s)} s</td><td>Active</td></tr>] : [])
       ]))}</tbody></table></article>}
     <article className="brain-panel"><h2>Matched experiments</h2>{!comparisons.length && <p>No matched experiments have been recorded.</p>}
-    {comparisons.map((c,i)=><details key={i}><summary>{c.network_id} · {c.pairs.length} seeds · {c.is_mock ? "synthetic replay" : "simulator execution"}</summary>
+    {comparisons.map((c,i)=><details key={i}><summary>{c.network_id} · {c.pairs.length} seeds · {c.is_mock ? "synthetic replay (non-causal)" : "matched simulator comparison"}</summary>
     <table><thead><tr><th>Seed / policy</th><th>Throughput · veh/h</th><th>Mean peak queue</th><th>Unfinished</th><th>Applied</th></tr></thead><tbody>
     {c.pairs.flatMap(p=>(["MANUAL","AI_INJECTOR"] as const).map(mode=><tr key={p.seed+mode}><td>{p.seed} / {mode}<br/>{p.comparison_status}</td><td>{format(p[mode].throughput_veh_h)}</td><td>{format(p[mode].mean_max_queue)}</td><td>{p[mode].unfinished}</td><td>{p[mode].applied}</td></tr>))}</tbody></table>
     <details><summary>Trip distributions and incident measurements</summary><pre>{JSON.stringify(c.pairs,null,2)}</pre></details></details>)}</article>

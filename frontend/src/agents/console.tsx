@@ -5,6 +5,7 @@ import "./console.css";
 export interface Approach {
   forecast: { queue_vehicles: number; horizon_s: number; predicted_storage_ratio: number; samples: number } | null;
   hypothesis: { kind: string; detected_at_s: number; evidence_score: number } | null;
+  lifecycle_stage?: "normal" | "emerging_abnormality" | "persistent_disruption" | "active_intervention" | "recovery";
   queue_mae_vehicles: number | null;
   recoveries: {road_id: string; detected_at_s: number; recovered_at_s: number}[];
 }
