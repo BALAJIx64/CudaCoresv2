@@ -1,0 +1,22 @@
+{
+  "scenario_id": "incident_b",
+  "mode": "ai",
+  "seed": 42,
+  "duration_s": 300,
+  "demand": [
+    {
+      "origin_edge": "A_W_A",
+      "destination_edge": "B_B_N",
+      "vehicles_per_min": 20
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc_b",
+      "edge_id": "B_B_N",
+      "start_s": 60,
+      "end_s": 180,
+      "capacity_factor": 0.5
+    }
+  ]
+}

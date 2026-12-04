@@ -1,0 +1,14 @@
+{
+  "decision_id": "decision1",
+  "command": {
+    "command_id": "cmd1",
+    "type": "set_green_duration",
+    "junction_id": "A",
+    "phase_id": "A:p0",
+    "duration_s": 15,
+    "reason": "Reduce inflow to B"
+  },
+  "requires_approval": false,
+  "reason": "Reduce inflow to B",
+  "status": "proposed"
+}

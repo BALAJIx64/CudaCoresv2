@@ -1,0 +1,6 @@
+{
+  "agent_id": "B",
+  "message": "Request upstream metering because the northbound exit is restricted.",
+  "simulation_time_s": 120,
+  "event_id": "event1"
+}

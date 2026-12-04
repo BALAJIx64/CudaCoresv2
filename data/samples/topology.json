@@ -1,0 +1,146 @@
+{
+  "junctions": [
+    {
+      "junction_id": "A",
+      "x": 0,
+      "y": 200
+    },
+    {
+      "junction_id": "B",
+      "x": 200,
+      "y": 200
+    },
+    {
+      "junction_id": "C",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "junction_id": "D",
+      "x": 200,
+      "y": 0
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "A_B",
+      "from_node": "A",
+      "to_node": "B"
+    },
+    {
+      "edge_id": "B_A",
+      "from_node": "B",
+      "to_node": "A"
+    },
+    {
+      "edge_id": "A_C",
+      "from_node": "A",
+      "to_node": "C"
+    },
+    {
+      "edge_id": "C_A",
+      "from_node": "C",
+      "to_node": "A"
+    },
+    {
+      "edge_id": "B_D",
+      "from_node": "B",
+      "to_node": "D"
+    },
+    {
+      "edge_id": "D_B",
+      "from_node": "D",
+      "to_node": "B"
+    },
+    {
+      "edge_id": "C_D",
+      "from_node": "C",
+      "to_node": "D"
+    },
+    {
+      "edge_id": "D_C",
+      "from_node": "D",
+      "to_node": "C"
+    },
+    {
+      "edge_id": "A_N_A",
+      "from_node": "A_N",
+      "to_node": "A"
+    },
+    {
+      "edge_id": "A_A_N",
+      "from_node": "A",
+      "to_node": "A_N"
+    },
+    {
+      "edge_id": "A_W_A",
+      "from_node": "A_W",
+      "to_node": "A"
+    },
+    {
+      "edge_id": "A_A_W",
+      "from_node": "A",
+      "to_node": "A_W"
+    },
+    {
+      "edge_id": "B_N_B",
+      "from_node": "B_N",
+      "to_node": "B"
+    },
+    {
+      "edge_id": "B_B_N",
+      "from_node": "B",
+      "to_node": "B_N"
+    },
+    {
+      "edge_id": "B_E_B",
+      "from_node": "B_E",
+      "to_node": "B"
+    },
+    {
+      "edge_id": "B_B_E",
+      "from_node": "B",
+      "to_node": "B_E"
+    },
+    {
+      "edge_id": "C_S_C",
+      "from_node": "C_S",
+      "to_node": "C"
+    },
+    {
+      "edge_id": "C_C_S",
+      "from_node": "C",
+      "to_node": "C_S"
+    },
+    {
+      "edge_id": "C_W_C",
+      "from_node": "C_W",
+      "to_node": "C"
+    },
+    {
+      "edge_id": "C_C_W",
+      "from_node": "C",
+      "to_node": "C_W"
+    },
+    {
+      "edge_id": "D_S_D",
+      "from_node": "D_S",
+      "to_node": "D"
+    },
+    {
+      "edge_id": "D_D_S",
+      "from_node": "D",
+      "to_node": "D_S"
+    },
+    {
+      "edge_id": "D_E_D",
+      "from_node": "D_E",
+      "to_node": "D"
+    },
+    {
+      "edge_id": "D_D_E",
+      "from_node": "D",
+      "to_node": "D_E"
+    }
+  ]
+}

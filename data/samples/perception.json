@@ -1,0 +1,25 @@
+{
+  "junction_id": "B",
+  "source": "recorded_video",
+  "duration_s": 60,
+  "observations": [
+    {
+      "timestamp_s": 60,
+      "window_s": 60,
+      "vehicle_count": 45,
+      "stationary_vehicles": 20,
+      "incoming_vehicles_per_min": 30,
+      "outgoing_vehicles_per_min": 15,
+      "directional_flows": [
+        {
+          "edge_id": "A_B",
+          "vehicles_per_min": 12
+        }
+      ],
+      "incident_suspected": true,
+      "incident_reason": "persistent stationary tracks"
+    }
+  ],
+  "annotated_video_path": null,
+  "warnings": []
+}
