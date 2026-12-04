@@ -62,7 +62,7 @@ BRAIN addresses this with a **simulation-first architecture** built around:
 | **Intelligence Monitoring & Decision Tracking (`/agents`)** | **Implemented & Browser-Verified (Mock)** | Displays agent connectivity topology, per-agent inspection, explainable `DecisionRecord` history, and filterable inter-agent message timelines. |
 | **Performance Analytics (`/analytics`)** | **Implemented & Browser-Verified** | Displays current/historical run KPIs, queue/speed trend charts, telemetry samples, and matched-seed `MANUAL` vs. `AI_INJECTOR` baseline comparisons. |
 | **Specialized 8-Agent Role Architecture** | **Implemented & Live-Verified** | Eight network-wide specialized agents (`Perception`, `Incident`, `Prediction`, `Signal`, `Routing`, `Emergency`, `Safety`, `Coordinator`) decoupled from junction count, with `/api/v1/ml/records` feature export. |
-| **Trained Predictive ML Models** | **Planned (Next Phase)** | Statistical linear + conservation baselines and `PredictorProtocol` are active; trained ML regressors/classifiers are planned for the next phase. |
+| **Trained Predictive ML Models** | **Implemented & Live-Verified** | `RandomForestRegressor` (10s/30s/60s queue forecasting) and `HistGradientBoostingClassifier` (incident detection) trained on 48 SUMO runs (112,276 rows), with SHA-256 registry & statistical fallback. |
 
 ---
 

@@ -1,0 +1,143 @@
+{
+  "split": {
+    "train_runs": [
+      "run_000_normal_s1000",
+      "run_001_low_demand_s1017",
+      "run_002_moderate_demand_s1034",
+      "run_003_high_demand_s1051",
+      "run_004_demand_surge_s1068",
+      "run_005_breakdown_s1085",
+      "run_006_accident_s1102",
+      "run_007_lane_obstruction_s1119",
+      "run_008_road_blockage_s1136",
+      "run_009_signal_failure_s1153",
+      "run_010_emergency_corridor_s1170",
+      "run_011_multi_disruption_s1187",
+      "run_012_normal_s1204",
+      "run_013_low_demand_s1221",
+      "run_014_moderate_demand_s1238",
+      "run_015_high_demand_s1255",
+      "run_016_demand_surge_s1272",
+      "run_017_breakdown_s1289",
+      "run_018_accident_s1306",
+      "run_019_lane_obstruction_s1323",
+      "run_020_road_blockage_s1340",
+      "run_021_signal_failure_s1357",
+      "run_022_emergency_corridor_s1374",
+      "run_023_multi_disruption_s1391"
+    ],
+    "val_runs": [
+      "run_024_normal_s1408",
+      "run_025_low_demand_s1425",
+      "run_026_moderate_demand_s1442",
+      "run_027_high_demand_s1459",
+      "run_028_demand_surge_s1476",
+      "run_029_breakdown_s1493",
+      "run_030_accident_s1510",
+      "run_031_lane_obstruction_s1527",
+      "run_032_road_blockage_s1544",
+      "run_033_signal_failure_s1561",
+      "run_034_emergency_corridor_s1578",
+      "run_035_multi_disruption_s1595"
+    ],
+    "test_runs": [
+      "run_036_normal_s1612",
+      "run_037_low_demand_s1629",
+      "run_038_moderate_demand_s1646",
+      "run_039_high_demand_s1663",
+      "run_040_demand_surge_s1680",
+      "run_041_breakdown_s1697",
+      "run_042_accident_s1714",
+      "run_043_lane_obstruction_s1731",
+      "run_044_road_blockage_s1748",
+      "run_045_signal_failure_s1765",
+      "run_046_emergency_corridor_s1782",
+      "run_047_multi_disruption_s1799"
+    ],
+    "train_rows": 56138,
+    "val_rows": 28069,
+    "test_rows": 28069
+  },
+  "test_sim_hours": 0.3,
+  "selected": "hist_gradient_boosting_binary",
+  "promoted": true,
+  "candidates": {
+    "statistical_baseline": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          27874,
+          1
+        ],
+        [
+          194,
+          0
+        ]
+      ],
+      "false_alarms_per_sim_hour": 3.33,
+      "missed_disruption_rows": 194
+    },
+    "hist_gradient_boosting_binary": {
+      "precision": 0.4121,
+      "recall": 0.3866,
+      "f1": 0.3989,
+      "confusion_matrix": [
+        [
+          27768,
+          107
+        ],
+        [
+          119,
+          75
+        ]
+      ],
+      "false_alarms_per_sim_hour": 356.67,
+      "missed_disruption_rows": 119,
+      "train_duration_s": 1.609
+    },
+    "hist_gradient_boosting_multiclass": {
+      "macro_f1": 0.7832,
+      "weighted_f1": 0.9913,
+      "per_class": {
+        "abnormal_slowdown": {
+          "precision": 0.3846,
+          "recall": 0.3866,
+          "f1-score": 0.3856,
+          "support": 194.0
+        },
+        "normal": {
+          "precision": 0.9957,
+          "recall": 0.9954,
+          "f1-score": 0.9956,
+          "support": 27768.0
+        },
+        "ordinary_congestion": {
+          "precision": 0.9386,
+          "recall": 1.0,
+          "f1-score": 0.9683,
+          "support": 107.0
+        }
+      }
+    },
+    "isolation_forest": {
+      "precision": 0.0153,
+      "recall": 0.1289,
+      "f1": 0.0274,
+      "confusion_matrix": [
+        [
+          26267,
+          1608
+        ],
+        [
+          169,
+          25
+        ]
+      ],
+      "false_alarms_per_sim_hour": 5360.0,
+      "missed_disruption_rows": 169,
+      "train_duration_s": 0.395
+    }
+  }
+}

@@ -6,6 +6,7 @@ from collections import deque
 from typing import Any
 
 from intelligence.agents.base import BaseSpecializedAgent, identifier
+from intelligence.ml.inference import SafeMLIncidentClassifier
 from shared.constants import MessageType
 from shared.contracts import AgentObservation
 
@@ -118,16 +119,23 @@ class IncidentAgent(BaseSpecializedAgent):
         "observable traffic behaviour while distinguishing normal red-signal queues."
     )
 
-    def __init__(self) -> None:
+    def __init__(self, ml_classifier: SafeMLIncidentClassifier | None = None) -> None:
         super().__init__()
         self.trackers: dict[str, RoadIncidentTracker] = {}
+        self.ml_classifier = ml_classifier if ml_classifier is not None else SafeMLIncidentClassifier()
 
-    def run(self, world: Any, active_roads: set[str] | None = None) -> list:
+    def run(
+        self,
+        world: Any,
+        active_roads: set[str] | None = None,
+        features_by_road: dict[str, dict[str, float]] | None = None,
+    ) -> list:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
         active_roads = active_roads or set()
         messages = []
         try:
+            ml_scores = self.ml_classifier.score_batch(world.road_ids, features_by_road) if features_by_road else {}
             green_roads = self._green_approach_roads(world)
             sig_juncs = {g for g in world.groups}
             transitions: list[tuple[str, str, dict[str, Any] | None]] = []
@@ -149,6 +157,8 @@ class IncidentAgent(BaseSpecializedAgent):
                     discharge_expected=discharge_expected,
                     active_intervention=rid in active_roads,
                 )
+                if tracker.hypothesis is not None and rid in ml_scores:
+                    tracker.hypothesis["ml_score"] = ml_scores[rid]
                 if changed:
                     transitions.append((rid, changed, tracker.hypothesis))
 
@@ -160,6 +170,7 @@ class IncidentAgent(BaseSpecializedAgent):
                 for rid, tr in self.trackers.items()
                 if tr.lifecycle_stage != "normal"
             }
+            ml_status = self.ml_classifier.status_summary()
             self.observation = AgentObservation(
                 observation_id=identifier(s.run_id, s.sequence, s.mode_epoch, self.agent_id),
                 agent_id=self.agent_id,
@@ -168,14 +179,16 @@ class IncidentAgent(BaseSpecializedAgent):
                 local_road_states=[r for r in s.road_states if r.road_id in active_hypotheses],
                 abnormal_measurements=sorted(stages.keys()),
                 observable_obstructions=sorted(rid for rid in world.road_ids if world.road_open(rid) is False),
-                network_context={"sequence": s.sequence, "active_disruptions": len(active_hypotheses)},
+                network_context={"sequence": s.sequence, "active_disruptions": len(active_hypotheses), "ml_mode": ml_status["mode"]},
             )
             self.network_entities = sorted(active_hypotheses.keys())
-            self.recent_inputs = {"roads_evaluated": len(world.road_ids), "green_approaches": len(green_roads)}
+            self.recent_inputs = {"roads_evaluated": len(world.road_ids), "green_approaches": len(green_roads), "ml_mode": ml_status["mode"]}
             self.recent_outputs = {
                 "active_disruptions": len(active_hypotheses),
                 "non_normal_roads": stages,
                 "hypotheses": active_hypotheses,
+                "ml_status": ml_status,
+                "top_ml_scores": dict(sorted(ml_scores.items(), key=lambda x: -x[1])[:5]),
             }
             for rid, stage, hyp in transitions:
                 if stage in ("persistent_disruption", "emerging_abnormality"):

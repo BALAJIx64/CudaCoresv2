@@ -32,6 +32,7 @@ export function AgentsPage() {
     junction_observations = [],
     incidents_observed = [],
     prediction_accuracy = {},
+    ml_status,
   } = session.data ?? {};
 
   const mergedMessages = useMemo(() => {
@@ -281,6 +282,23 @@ export function AgentsPage() {
 
         <article className="brain-panel">
           <h2>Incident Lifecycle &amp; Multi-Horizon Forecasts</h2>
+          <div className="brain-tools">
+            <span className="brain-badge">
+              Forecast ML:{" "}
+              {ml_status?.live_prediction_ml?.mode === "ml_active"
+                ? `${ml_status.live_prediction_ml.model_id} v${ml_status.live_prediction_ml.model_version}`
+                : "Statistical Fallback"}
+            </span>
+            <span className="brain-badge">
+              Incident ML:{" "}
+              {ml_status?.live_incident_ml?.mode === "ml_active"
+                ? `${ml_status.live_incident_ml.model_id} v${ml_status.live_incident_ml.model_version}`
+                : "Statistical Fallback"}
+            </span>
+            {ml_status?.live_prediction_ml?.last_inference_ms != null && (
+              <span className="brain-badge">ML Latency: {format(ml_status.live_prediction_ml.last_inference_ms, 2)} ms</span>
+            )}
+          </div>
           <table>
             <thead>
               <tr>

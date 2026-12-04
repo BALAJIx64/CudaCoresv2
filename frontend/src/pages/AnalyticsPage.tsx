@@ -253,6 +253,79 @@ export function AnalyticsPage() {
       )}
 
       <article className="brain-panel">
+        <h2>Offline ML Model Evaluation &amp; Dataset Provenance</h2>
+        {session.data?.ml_status?.dataset_manifest ? (
+          <>
+            <p>
+              Dataset: <strong>{session.data.ml_status.dataset_manifest.dataset_id}</strong> (synthetic SUMO simulation ·{" "}
+              {session.data.ml_status.dataset_manifest.num_runs_completed} independent runs ·{" "}
+              {session.data.ml_status.dataset_manifest.total_rows.toLocaleString()} aligned rows · schema v
+              {session.data.ml_status.dataset_manifest.feature_schema_version}). Held-out offline metrics are distinct from live traffic outcomes.
+            </p>
+            {session.data.ml_status.forecast_evaluation && (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Horizon</th>
+                    <th>Selected</th>
+                    <th>Persistence MAE</th>
+                    <th>Linear MAE</th>
+                    <th>HGBR MAE / RMSE</th>
+                    <th>RF MAE</th>
+                    <th>PyTorch MLP MAE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(session.data.ml_status.forecast_evaluation.horizons).map(([h, info]) => (
+                    <tr key={h}>
+                      <td>{h}</td>
+                      <td>{info.selected}</td>
+                      <td>{format(info.candidates.persistence?.overall?.mae, 3)}</td>
+                      <td>{format(info.candidates.linear_conservation?.overall?.mae, 3)}</td>
+                      <td>
+                        {format(info.candidates.hist_gradient_boosting?.overall?.mae, 3)} /{" "}
+                        {format(info.candidates.hist_gradient_boosting?.overall?.rmse, 3)}
+                      </td>
+                      <td>{format(info.candidates.random_forest?.overall?.mae, 3)}</td>
+                      <td>{format(info.candidates.pytorch_mlp?.overall?.mae, 3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {session.data.ml_status.incident_evaluation && (
+              <table style={{ marginTop: 10 }}>
+                <thead>
+                  <tr>
+                    <th>Incident Detector ({session.data.ml_status.incident_evaluation.test_sim_hours} sim-hr test)</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                    <th>False Alarms / sim-hr</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(session.data.ml_status.incident_evaluation.candidates)
+                    .filter(([, m]) => m.f1 != null)
+                    .map(([name, m]) => (
+                      <tr key={name}>
+                        <td>{name}</td>
+                        <td>{format(m.precision, 3)}</td>
+                        <td>{format(m.recall, 3)}</td>
+                        <td>{format(m.f1, 3)}</td>
+                        <td>{format(m.false_alarms_per_sim_hour, 2)}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        ) : (
+          <p>No offline ML evaluation manifest found yet. Run the offline SUMO ML pipeline to populate held-out metrics.</p>
+        )}
+      </article>
+
+      <article className="brain-panel">
         <h2>Matched Baseline Comparisons ({comparisons.length})</h2>
         {!comparisons.length && <p>No matched experiments have been recorded.</p>}
         {comparisons.map((c, i) => (

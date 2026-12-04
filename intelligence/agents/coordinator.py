@@ -14,6 +14,7 @@ from intelligence.agents.prediction import PredictionAgent
 from intelligence.agents.routing import RoutingAgent
 from intelligence.agents.safety import SafetyAgent
 from intelligence.agents.signal import SignalAgent
+from intelligence.ml.features import RollingFeatureExtractor
 from shared.constants import AuthorizationStatus as Auth, CommandStatus, ManagementMode, MessageType
 from shared.contracts import (
     AgentMessage,
@@ -69,6 +70,7 @@ class CoordinatorAgent(BaseSpecializedAgent):
         self.routing_agent = RoutingAgent()
         self.emergency_agent = EmergencyAgent()
         self.safety_agent = SafetyAgent()
+        self.feature_extractor = RollingFeatureExtractor()
         self.agents: dict[str, BaseSpecializedAgent] = {
             "perception_agent": self.perception_agent,
             "incident_agent": self.incident_agent,
@@ -194,9 +196,16 @@ class CoordinatorAgent(BaseSpecializedAgent):
                 for rev in list(self.pending.values()) + list(self.outcomes.values())
                 for r in rev.proposal.affected_road_ids
             }
-            for msg in self.incident_agent.run(self.world, active_roads=active_roads):
+            applied_by_road: dict[str, int] = {}
+            for rev in self.decisions.values():
+                if rev.ack and rev.ack.status == CommandStatus.APPLIED:
+                    for r in rev.proposal.affected_road_ids:
+                        applied_by_road[r] = applied_by_road.get(r, 0) + 1
+            features_by_road = self.feature_extractor.extract(self.world, applied_by_road)
+
+            for msg in self.incident_agent.run(self.world, active_roads=active_roads, features_by_road=features_by_road):
                 self.deliver(msg)
-            for msg in self.prediction_agent.run(self.world):
+            for msg in self.prediction_agent.run(self.world, features_by_road=features_by_road):
                 self.deliver(msg)
 
             cap_req = self.signal_agent.message(

@@ -1,0 +1,378 @@
+{
+  "split": {
+    "train_runs": [
+      "run_000_normal_s1000",
+      "run_001_low_demand_s1017",
+      "run_002_moderate_demand_s1034",
+      "run_003_high_demand_s1051",
+      "run_004_demand_surge_s1068",
+      "run_005_breakdown_s1085",
+      "run_006_accident_s1102",
+      "run_007_lane_obstruction_s1119",
+      "run_008_road_blockage_s1136",
+      "run_009_signal_failure_s1153",
+      "run_010_emergency_corridor_s1170",
+      "run_011_multi_disruption_s1187",
+      "run_012_normal_s1204",
+      "run_013_low_demand_s1221",
+      "run_014_moderate_demand_s1238",
+      "run_015_high_demand_s1255",
+      "run_016_demand_surge_s1272",
+      "run_017_breakdown_s1289",
+      "run_018_accident_s1306",
+      "run_019_lane_obstruction_s1323",
+      "run_020_road_blockage_s1340",
+      "run_021_signal_failure_s1357",
+      "run_022_emergency_corridor_s1374",
+      "run_023_multi_disruption_s1391"
+    ],
+    "val_runs": [
+      "run_024_normal_s1408",
+      "run_025_low_demand_s1425",
+      "run_026_moderate_demand_s1442",
+      "run_027_high_demand_s1459",
+      "run_028_demand_surge_s1476",
+      "run_029_breakdown_s1493",
+      "run_030_accident_s1510",
+      "run_031_lane_obstruction_s1527",
+      "run_032_road_blockage_s1544",
+      "run_033_signal_failure_s1561",
+      "run_034_emergency_corridor_s1578",
+      "run_035_multi_disruption_s1595"
+    ],
+    "test_runs": [
+      "run_036_normal_s1612",
+      "run_037_low_demand_s1629",
+      "run_038_moderate_demand_s1646",
+      "run_039_high_demand_s1663",
+      "run_040_demand_surge_s1680",
+      "run_041_breakdown_s1697",
+      "run_042_accident_s1714",
+      "run_043_lane_obstruction_s1731",
+      "run_044_road_blockage_s1748",
+      "run_045_signal_failure_s1765",
+      "run_046_emergency_corridor_s1782",
+      "run_047_multi_disruption_s1799"
+    ],
+    "train_rows": 56138,
+    "val_rows": 28069,
+    "test_rows": 28069
+  },
+  "horizons": {
+    "10s": {
+      "selected": "random_forest",
+      "promoted": true,
+      "candidates": {
+        "persistence": {
+          "overall": {
+            "mae": 0.3473,
+            "rmse": 1.1348,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.3309,
+            "rmse": 1.0787,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 2.8062,
+            "rmse": 3.8836,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.732,
+            "rmse": 1.4069,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "linear_conservation": {
+          "overall": {
+            "mae": 0.5397,
+            "rmse": 1.3283,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.5194,
+            "rmse": 1.2572,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 3.1836,
+            "rmse": 4.4085,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.9426,
+            "rmse": 1.7061,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "hist_gradient_boosting": {
+          "overall": {
+            "mae": 0.198,
+            "rmse": 0.523,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.1907,
+            "rmse": 0.4952,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.905,
+            "rmse": 1.4582,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.74,
+            "rmse": 1.2158,
+            "samples": 194
+          },
+          "train_duration_s": 0.635,
+          "inference_ms_52roads": 0.041
+        },
+        "random_forest": {
+          "overall": {
+            "mae": 0.1693,
+            "rmse": 0.5192,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.1596,
+            "rmse": 0.4631,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.8586,
+            "rmse": 1.5768,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.7674,
+            "rmse": 1.2622,
+            "samples": 194
+          },
+          "train_duration_s": 3.13,
+          "inference_ms_52roads": 0.062
+        },
+        "pytorch_mlp": {
+          "error": "No module named 'torch'"
+        }
+      }
+    },
+    "30s": {
+      "selected": "random_forest",
+      "promoted": true,
+      "candidates": {
+        "persistence": {
+          "overall": {
+            "mae": 0.8607,
+            "rmse": 2.263,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.8236,
+            "rmse": 2.1607,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 6.1858,
+            "rmse": 7.1983,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 1.3402,
+            "rmse": 2.2613,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "linear_conservation": {
+          "overall": {
+            "mae": 1.6183,
+            "rmse": 3.8277,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 1.5656,
+            "rmse": 3.6775,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 10.1398,
+            "rmse": 13.0045,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 2.0753,
+            "rmse": 3.9015,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "hist_gradient_boosting": {
+          "overall": {
+            "mae": 0.3111,
+            "rmse": 0.7029,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.3035,
+            "rmse": 0.686,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.8608,
+            "rmse": 1.59,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.8502,
+            "rmse": 1.312,
+            "samples": 194
+          },
+          "train_duration_s": 0.674,
+          "inference_ms_52roads": 0.05
+        },
+        "random_forest": {
+          "overall": {
+            "mae": 0.2867,
+            "rmse": 0.7198,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.2777,
+            "rmse": 0.6954,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.9274,
+            "rmse": 1.7874,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 1.0134,
+            "rmse": 1.651,
+            "samples": 194
+          },
+          "train_duration_s": 3.249,
+          "inference_ms_52roads": 0.063
+        },
+        "pytorch_mlp": {
+          "error": "No module named 'torch'"
+        }
+      }
+    },
+    "60s": {
+      "selected": "random_forest",
+      "promoted": true,
+      "candidates": {
+        "persistence": {
+          "overall": {
+            "mae": 0.9873,
+            "rmse": 2.6224,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.9507,
+            "rmse": 2.5268,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 5.9957,
+            "rmse": 6.9862,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 1.6082,
+            "rmse": 2.6458,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "linear_conservation": {
+          "overall": {
+            "mae": 2.8822,
+            "rmse": 7.0206,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 2.8091,
+            "rmse": 6.8015,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 16.3837,
+            "rmse": 22.4916,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 3.8763,
+            "rmse": 7.8967,
+            "samples": 194
+          },
+          "train_duration_s": 0.0,
+          "inference_ms_52roads": 0.05
+        },
+        "hist_gradient_boosting": {
+          "overall": {
+            "mae": 0.4395,
+            "rmse": 1.103,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.4353,
+            "rmse": 1.0979,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.823,
+            "rmse": 1.527,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.751,
+            "rmse": 1.2786,
+            "samples": 194
+          },
+          "train_duration_s": 0.758,
+          "inference_ms_52roads": 0.046
+        },
+        "random_forest": {
+          "overall": {
+            "mae": 0.4057,
+            "rmse": 1.149,
+            "samples": 28069
+          },
+          "normal": {
+            "mae": 0.3979,
+            "rmse": 1.1273,
+            "samples": 27768
+          },
+          "congested": {
+            "mae": 0.8905,
+            "rmse": 1.8591,
+            "samples": 1383
+          },
+          "incident": {
+            "mae": 0.8199,
+            "rmse": 1.4916,
+            "samples": 194
+          },
+          "train_duration_s": 3.331,
+          "inference_ms_52roads": 0.062
+        },
+        "pytorch_mlp": {
+          "error": "No module named 'torch'"
+        }
+      }
+    }
+  }
+}

@@ -144,6 +144,61 @@ export interface ConsoleData {
   junction_observations?: JunctionObservation[];
   incidents_observed?: ObservedIncident[];
   prediction_accuracy?: Record<string, HorizonAccuracy>;
+  ml_status?: {
+    dataset_manifest?: {
+      dataset_id: string;
+      num_runs_completed: number;
+      total_rows: number;
+      feature_schema_version: string;
+    } | null;
+    forecast_evaluation?: {
+      horizons: Record<
+        string,
+        {
+          selected: string;
+          promoted: boolean;
+          candidates: Record<
+            string,
+            {
+              overall?: { mae: number | null; rmse: number | null; samples: number };
+              inference_ms_52roads?: number;
+              train_duration_s?: number;
+            }
+          >;
+        }
+      >;
+    } | null;
+    incident_evaluation?: {
+      selected: string;
+      promoted: boolean;
+      test_sim_hours: number;
+      candidates: Record<
+        string,
+        {
+          precision?: number;
+          recall?: number;
+          f1?: number;
+          false_alarms_per_sim_hour?: number;
+        }
+      >;
+    } | null;
+    live_prediction_ml?: {
+      mode: string;
+      model_id: string | null;
+      model_version: string | null;
+      model_type: string | null;
+      last_inference_ms: number | null;
+      fallback_reasons: Record<string, string>;
+    } | null;
+    live_incident_ml?: {
+      mode: string;
+      model_id: string | null;
+      model_version: string | null;
+      model_type: string | null;
+      last_inference_ms: number | null;
+      fallback_reason: string | null;
+    } | null;
+  } | null;
 }
 
 const host =

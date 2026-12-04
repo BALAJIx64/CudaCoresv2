@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv-ml/
 venv/
 *.egg-info/
 .pytest_cache/
@@ -27,5 +28,8 @@ logs/
 tmp/
 data/results/*.json
 data/results/*.csv
+data/ml/*.parquet
+intelligence/ml/artifacts/*.joblib
+intelligence/ml/artifacts/*.pt
 .DS_Store
 Thumbs.db

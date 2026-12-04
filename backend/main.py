@@ -260,6 +260,24 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def junction_observations():
         return list(observed().world.junction_observations.values())
 
+    @app.get("/api/v1/ml/status")
+    async def ml_status():
+        rt = runtime()
+        from intelligence.ml.registry import DEFAULT_ARTIFACTS_DIR, ModelRegistry
+
+        reg = ModelRegistry(DEFAULT_ARTIFACTS_DIR).load_index()
+        f_eval_p = DEFAULT_ARTIFACTS_DIR / "forecast_evaluation.json"
+        i_eval_p = DEFAULT_ARTIFACTS_DIR / "incident_evaluation.json"
+        m_path = ROOT / "data/ml/manifest.json"
+        return {
+            "registry": reg,
+            "dataset_manifest": json.loads(m_path.read_text(encoding="utf-8")) if m_path.is_file() else None,
+            "forecast_evaluation": json.loads(f_eval_p.read_text(encoding="utf-8")) if f_eval_p.is_file() else None,
+            "incident_evaluation": json.loads(i_eval_p.read_text(encoding="utf-8")) if i_eval_p.is_file() else None,
+            "live_prediction_ml": rt.control.prediction_agent.ml_forecaster.status_summary() if rt.control else None,
+            "live_incident_ml": rt.control.incident_agent.ml_classifier.status_summary() if rt.control else None,
+        }
+
     @app.get("/api/v1/ml/records")
     async def ml_records(limit: int = Query(500, ge=1, le=5000)):
         rt = observed()
@@ -325,7 +343,7 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         if not rt.world or not rt.world.snapshot:
             return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[],
                         network=None, matrices=None, junction_observations=[], incidents_observed=[],
-                        prediction_accuracy={})
+                        prediction_accuracy={}, ml_status=await ml_status())
         net = rt.world.network
         net_summary = {
             "network_id": net.network_id,
@@ -371,6 +389,7 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
             junction_observations=list(rt.world.junction_observations.values()),
             incidents_observed=inc_obs,
             prediction_accuracy=rt.control.prediction_agent.accuracy_summary(),
+            ml_status=await ml_status(),
         )
 
     @app.websocket("/ws/v1/{channel}")

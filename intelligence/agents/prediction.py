@@ -11,6 +11,7 @@ from typing import Any, Protocol
 import numpy as np
 
 from intelligence.agents.base import BaseSpecializedAgent, identifier
+from intelligence.ml.inference import SafeMLForecaster
 from shared.constants import MessageType
 from shared.contracts import AgentObservation
 
@@ -84,7 +85,14 @@ class RoadMultiHorizonTracker:
         self.forecasts: dict[float, HorizonForecast] = {}
         self.last_time: float | None = None
 
-    def observe(self, sim_time_s: float, reading: Any, road: Any, temporal: Any) -> None:
+    def observe(
+        self,
+        sim_time_s: float,
+        reading: Any,
+        road: Any,
+        temporal: Any,
+        ml_queues: dict[float, float] | None = None,
+    ) -> None:
         if self.last_time is not None and sim_time_s <= self.last_time:
             return
         gap = self.last_time is not None and sim_time_s - self.last_time > max(self.horizons)
@@ -109,6 +117,24 @@ class RoadMultiHorizonTracker:
         sample_list = list(self.samples)
         for h in self.horizons:
             fc = self.predictor.predict(sample_list, reading, road, temporal, h)
+            if ml_queues and h in ml_queues:
+                ml_q = round(max(0.0, float(ml_queues[h])), 3)
+                ratio = min(1.0, ml_q / max(1, road.capacity_vehicles))
+                travel = fc.travel_time_s
+                if reading.cost is not None and reading.flow:
+                    travel = round(max(road.length_m / road.speed_limit_mps, reading.cost + (ml_q - reading.queue) * 3600.0 / reading.flow), 2)
+                fc = HorizonForecast(
+                    made_at_s=fc.made_at_s,
+                    horizon_s=h,
+                    queue_vehicles=ml_q,
+                    persistence_queue_vehicles=fc.persistence_queue_vehicles,
+                    growth_veh_s=fc.growth_veh_s,
+                    predicted_storage_ratio=round(ratio, 4),
+                    travel_time_s=travel,
+                    spillback_risk=round(min(1.0, max(ratio, reading.occupancy or 0.0)), 4),
+                    residual_error_vehicles=fc.residual_error_vehicles,
+                    samples=fc.samples,
+                )
             self.forecasts[h] = fc
             self.pending[h].append(fc)
 
@@ -141,26 +167,39 @@ class PredictionAgent(BaseSpecializedAgent):
         "across the network and tracks MAE/RMSE against persistence baselines."
     )
 
-    def __init__(self, horizons: tuple[float, ...] = (10.0, 30.0, 60.0), predictor: PredictorProtocol | None = None) -> None:
+    def __init__(
+        self,
+        horizons: tuple[float, ...] = (10.0, 30.0, 60.0),
+        predictor: PredictorProtocol | None = None,
+        ml_forecaster: SafeMLForecaster | None = None,
+    ) -> None:
         super().__init__()
         self.horizons = horizons
         self.predictor = predictor or StatisticalConservationPredictor()
+        self.ml_forecaster = ml_forecaster if ml_forecaster is not None else SafeMLForecaster()
         self.trackers: dict[str, RoadMultiHorizonTracker] = {}
         self._last_alert_seq: int = -10
 
-    def run(self, world: Any) -> list:
+    def run(self, world: Any, features_by_road: dict[str, dict[str, float]] | None = None) -> list:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
         messages = []
         try:
+            ml_preds = (
+                self.ml_forecaster.predict_batch(world.road_ids, features_by_road)
+                if features_by_road
+                else {}
+            )
             high_risk: dict[str, float] = {}
             for rid in world.road_ids:
                 tr = self.trackers.setdefault(rid, RoadMultiHorizonTracker(self.horizons, self.predictor))
-                tr.observe(s.simulation_time_s, world.readings.get(rid), world.roads[rid], world.temporal.get(rid))
+                road_ml = {h: preds[rid] for h, preds in ml_preds.items() if rid in preds}
+                tr.observe(s.simulation_time_s, world.readings.get(rid), world.roads[rid], world.temporal.get(rid), ml_queues=road_ml or None)
                 fc10 = tr.forecasts.get(self.horizons[0])
                 if fc10 and fc10.spillback_risk >= 0.8:
                     high_risk[rid] = fc10.spillback_risk
 
+            ml_status = self.ml_forecaster.status_summary()
             self.observation = AgentObservation(
                 observation_id=identifier(s.run_id, s.sequence, s.mode_epoch, self.agent_id),
                 agent_id=self.agent_id,
@@ -168,12 +207,13 @@ class PredictionAgent(BaseSpecializedAgent):
                 simulation_time_s=s.simulation_time_s,
                 local_road_states=[r for r in s.road_states if r.road_id in high_risk],
                 abnormal_measurements=sorted(high_risk.keys()),
-                network_context={"sequence": s.sequence, "horizons_s": list(self.horizons), "ml_model_trained": False},
+                network_context={"sequence": s.sequence, "horizons_s": list(self.horizons), "ml_mode": ml_status["mode"]},
             )
             self.network_entities = sorted(high_risk.keys())
-            self.recent_inputs = {"roads_tracked": len(self.trackers), "horizons_s": list(self.horizons)}
+            self.recent_inputs = {"roads_tracked": len(self.trackers), "horizons_s": list(self.horizons), "ml_mode": ml_status["mode"]}
             self.recent_outputs = {
                 "high_risk_roads": high_risk,
+                "ml_status": ml_status,
                 "accuracy_summary": self.accuracy_summary(),
             }
             if high_risk and s.sequence - self._last_alert_seq >= 5:
