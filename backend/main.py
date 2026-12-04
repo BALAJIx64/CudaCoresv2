@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import Field
 
 from backend.runtime.owner import Runtime
 from backend.storage.journal import Journal
@@ -28,6 +29,10 @@ class ModeRequest(StrictModel):
 
 class ApprovalRequest(StrictModel):
     approved: bool
+
+
+class TargetVehiclesRequest(StrictModel):
+    target_active_vehicles: int = Field(ge=1, le=2000)
 
 
 def fixture_network():
@@ -120,6 +125,31 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def plan(body: SignalPlan):
         return runtime().manual_plan(body)
 
+    @app.post("/api/v1/simulation/signal-plan/reset")
+    async def reset_signal_plan():
+        rt = runtime()
+        rt.require("running", "paused")
+        if rt.mode_transfer or rt.world.snapshot.management_mode != ManagementMode.MANUAL:
+            raise HTTPException(409, "Signal plan reset requires confirmed MANUAL mode")
+        if not hasattr(rt.engine, "_signals") or rt.engine._signals is None:
+            raise HTTPException(409, "Active engine does not expose a manual signal plan reset")
+        rt.engine._signals.restore_manual_plan()
+        return {"status": "reset"}
+
+    @app.post("/api/v1/simulation/step")
+    async def simulation_step():
+        runtime().step()
+        return _packet()
+
+    @app.post("/api/v1/simulation/target-vehicles")
+    async def set_target_vehicles(body: TargetVehiclesRequest):
+        rt = runtime()
+        rt.require("running", "paused")
+        if not hasattr(rt.engine, "_target_active_vehicles"):
+            raise HTTPException(409, "Active engine does not support dynamic target_active_vehicles")
+        rt.engine._target_active_vehicles = body.target_active_vehicles
+        return {"target_active_vehicles": rt.engine._target_active_vehicles}
+
     @app.post("/api/v1/simulation/{action}")
     async def lifecycle(action: str):
         return runtime().lifecycle(action)
@@ -156,6 +186,22 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
             "completed_trips": 0,
             "rerouted_vehicles": 0,
         }
+        list_incidents = getattr(rt.engine, "list_active_incidents", None)
+        incidents = [
+            {
+                "incident_id": inc.incident_id,
+                "incident_type": inc.incident_type.value,
+                "affected_road_ids": inc.affected_road_ids,
+                "affected_lane_ids": inc.affected_lane_ids,
+                "affected_junction_ids": inc.affected_junction_ids,
+                "activated_at_s": inc.activated_at_s,
+                "severity": inc.severity.value,
+                "status": inc.status.value,
+                "resolved_at_s": inc.resolved_at_s,
+                "cause_label": "redacted",
+            }
+            for inc in (list_incidents() if list_incidents else [])
+        ]
         return {
             "type": "telemetry",
             "snapshot": rt.world.snapshot.model_dump(mode="json"),
@@ -164,7 +210,7 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
                 "completed_trips": counters.get("completed_trips", 0),
                 "rerouted_vehicles": counters.get("rerouted_vehicles", 0),
             },
-            "incidents": [],
+            "incidents": incidents,
             "step_ms": 0.0,
         }
 
@@ -173,33 +219,15 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         meta_path = ROOT / "data/networks/urban_district_v2.metadata.json"
         if not meta_path.is_file():
             raise HTTPException(404, "World metadata unavailable")
-        return json.loads(meta_path.read_text(encoding="utf-8"))
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        rt = runtime()
+        if rt.world and rt.world.network.network_id != meta.get("network_id"):
+            raise HTTPException(404, "World metadata unavailable for active network")
+        return meta
 
     @app.get("/api/v1/snapshot")
     async def snapshot_packet():
         return _packet()
-
-    @app.post("/api/v1/simulation/step")
-    async def simulation_step():
-        runtime().step()
-        return _packet()
-
-    @app.post("/api/v1/simulation/target-vehicles")
-    async def set_target_vehicles(body: dict):
-        rt = runtime()
-        target = int(body.get("target_active_vehicles", 150))
-        if not hasattr(rt.engine, "_target_active_vehicles"):
-            raise HTTPException(409, "Active engine does not support dynamic target_active_vehicles")
-        rt.engine._target_active_vehicles = max(1, target)
-        return {"target_active_vehicles": rt.engine._target_active_vehicles}
-
-    @app.post("/api/v1/simulation/signal-plan/reset")
-    async def reset_signal_plan():
-        rt = runtime()
-        if not hasattr(rt.engine, "_signals") or rt.engine._signals is None:
-            raise HTTPException(409, "Active engine does not expose a manual signal plan reset")
-        rt.engine._signals.restore_manual_plan()
-        return {"status": "reset"}
 
     @app.get("/api/v1/matrices")
     async def matrices():

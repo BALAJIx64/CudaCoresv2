@@ -142,9 +142,14 @@ export const simClient = {
       ws.onmessage = (ev) => {
         try {
           const data = JSON.parse(ev.data) as Record<string, unknown>;
-          if (data.type === "telemetry") {
+          if (data.type === "telemetry" && data.snapshot && typeof data.snapshot === "object") {
             onPacket(data as unknown as TelemetryPacket);
-          } else if ("vehicles" in data && "sequence" in data) {
+          } else if (
+            typeof data.run_id === "string" &&
+            typeof data.network_id === "string" &&
+            typeof data.sequence === "number" &&
+            Array.isArray(data.vehicles)
+          ) {
             onPacket({
               type: "telemetry",
               snapshot: data as unknown as TrafficSnapshot,
