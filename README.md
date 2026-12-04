@@ -1,38 +1,20 @@
-# TrafficGrid AI
+# Brain
 
-CudaCores' software-only traffic control centre for COMPUTE 50 PS2. This scaffold
-contains the shared contracts, mock data, and a health endpoint. Start with
-[docs/START_HERE.md](docs/START_HERE.md) and [AGENTS.md](AGENTS.md).
+**Intelligent Multi-Agent Traffic Management and Road Safety System**
 
-## Local setup
+Brain is an intelligent, collaborative, adaptive, and explainable multi-agent traffic management system built for **COMPUTE 50 Round 2 (Problem Statement 2)**.
 
-From the repository root in PowerShell, with Python 3.11 installed:
+## Direction
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests/integration -v
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
+Brain operates inside a **fully autonomous, synthetic 3D urban traffic environment**. The simulation serves as the testing environment; the multi-agent intelligence system is the core product. There is no CCTV or computer vision dependency.
 
-In a second terminal, run `Invoke-RestMethod http://127.0.0.1:8000/api/health`.
-The response is `{"status":"ok"}`.
+## Team Structure
 
-## Contracts and fixtures
+- **LEGION** — Project lead, intelligence, backend, and integration.
+- **LOQ** — 3D environment, traffic simulation, and frontend.
 
-Import Pydantic models from `backend.contracts`. Validate the `Command` and
-`WebSocketEnvelope` discriminated unions with `pydantic.TypeAdapter`. See
-[the wire contract](docs/API_CONTRACT.md) and [fixture notes](data/samples/README.md)
-for payloads and bootstrap conventions.
+## Current Status
 
-All sample values are mock data for independent development. Member 2 owns
-SUMO route validation, lane and phase mappings, and the capacity approximation.
-Member 1 validates the footage and perception calibration. Member 3 scaffolds Vite.
-Keep videos in `data/videos/`, generated output in `data/processed/`, and weights
-in `models/`. Git tracks the starter specification in `docs/`.
+**Architectural Reset:** This repository has been reset to a clean baseline. **No new implementation has started yet.** Technology selection and detailed architecture will be decided in the next phase.
 
-## Team workflow
-
-Clone the repository, switch to your assigned branch, and read the matching
-member prompt in `docs/`. Use [AGENTS.md](AGENTS.md) for ownership and
-[GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) for the pull request workflow.
+See [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) and [docs/PROJECT_DIRECTION.md](docs/PROJECT_DIRECTION.md) for the official problem statement and revised architectural direction.

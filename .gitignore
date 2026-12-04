@@ -1,48 +1,26 @@
-# Supplied source copies stay local. The repository copies are in docs/.
-/TrafficGrid_Starter/
-
-.env
-.env.*
-!.env.example
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
+
+# Node / Frontend
 node_modules/
 dist/
-*.sqlite*
-*.db
-*.mp4
-*.avi
-*.mov
-*.mkv
-*.webm
-*.mpeg
-*.mpg
-*.pt
-*.pth
-*.onnx
-*.weights
-*.safetensors
-/data/videos/*
-!/data/videos/.gitkeep
-/data/processed/*
-!/data/processed/.gitkeep
-/models/*
-!/models/.gitkeep
+build/
+*.tsbuildinfo
 
-!/models/perception/
-/models/perception/*
-!/models/perception/.gitkeep
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
 
-# Local datasets and commonly used secret files
-/data/raw/
-/data/datasets/
-/datasets/
-*.pem
-*.key
-*.p12
-*.pfx
+# Generated artifacts, logs & caches
+*.log
+logs/
+tmp/
+.DS_Store
+Thumbs.db
