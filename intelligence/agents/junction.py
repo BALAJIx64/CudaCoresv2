@@ -1,0 +1,91 @@
+"""Independent local memories and proposals, delivered through contract messages."""
+from collections import deque
+from uuid import NAMESPACE_URL, uuid5
+
+from shared.contracts import AgentMessage, AgentObservation, InterventionProposal
+from intelligence.forecasting.approach import Approach
+from intelligence.optimization.signals import signal_option
+from intelligence.routing.routes import RouteEvaluator
+
+
+def identifier(*parts):
+    import json
+    return uuid5(NAMESPACE_URL, json.dumps(parts, separators=(",", ":"))).hex
+
+
+class JunctionAgent:
+    def __init__(self, world, junction):
+        self.junction = junction
+        self.id = "agent_"+junction if len(junction) <= 58 else identifier("agent", junction)
+        self.approaches = {rid: Approach() for rid, r in world.roads.items() if r.to_junction_id == junction}
+        self.neighbors = sorted(set(world.road_graph.predecessors(junction)) | set(world.road_graph.successors(junction)))
+        self.inbox = deque(maxlen=64)
+        self.outbox = deque(maxlen=64)
+        self.feedback = deque(maxlen=32)
+        self.peer_load = {}
+        self.observation = None
+
+    def observe(self, world):
+        s = world.snapshot
+        self.peer_load.clear()
+        self.observation = AgentObservation(
+            observation_id=identifier(s.run_id, s.sequence, s.mode_epoch, self.id),
+            agent_id=self.id, junction_id=self.junction, simulation_time_s=s.simulation_time_s,
+            local_road_states=[r for r in s.road_states if r.observable and r.road_id in self.approaches],
+            network_context={"sequence": s.sequence, "is_mock": s.is_mock})
+        for rid, model in self.approaches.items():
+            model.observe(s.simulation_time_s, world.readings.get(rid), world.roads[rid])
+
+    def receive(self, msg):
+        if any(m.message_id == msg.message_id for m in self.inbox):
+            return False
+        self.inbox.append(msg)
+        if msg.payload["kind"] == "capacity_response":
+            self.peer_load.update(msg.payload["predicted_storage_ratio"])
+        return True
+
+    def message(self, recipient, kind, category, payload, correlation=None):
+        obs = self.observation
+        msg = AgentMessage(message_id=identifier(obs.observation_id, recipient, kind, correlation, payload),
+                           sender_agent_id=self.id, recipient_id=recipient, message_type=category,
+                           simulation_time_s=obs.simulation_time_s, correlation_id=correlation or obs.observation_id,
+                           payload=dict(kind=kind, junction_id=self.junction, **payload),
+                           evidence_refs=[obs.observation_id])
+        self.outbox.append(msg)
+        return msg
+
+    def candidates(self, world, capabilities, reserved):
+        s = world.snapshot
+        local = {r: a.forecast.predicted_storage_ratio for r, a in self.approaches.items() if a.forecast}
+        risk = {r: a.hypothesis["evidence_score"] for r, a in self.approaches.items() if a.hypothesis}
+        routes = RouteEvaluator(world, local | self.peer_load, risk)
+        options = []
+        if capabilities.supports_signal_timing:
+            choice = signal_option(world, self.junction)
+            if choice and all(self.peer_load.get(r, 0) < .9 for r in choice["downstream"]):
+                options.append(("set_signal_timing", choice, choice["approach_roads"]+choice["downstream"],
+                                choice["pressure_vehicles"]*(choice["green_duration_s"]-choice["previous_duration_s"])))
+        if capabilities.supports_vehicle_rerouting:
+            vehicles = [v for v in s.vehicles if v.road_id in self.approaches and v.state != "arrived"
+                        and any((world.readings.get(r) and (world.readings[r].congestion or 0) >= .5)
+                                or self.peer_load.get(r, 0) >= .75 for r in v.remaining_route[1:])]
+            for v in sorted(vehicles, key=lambda v: (v.vehicle_class not in ("ambulance", "police"), v.vehicle_id))[:12]:
+                choice = routes.alternatives(v, reserved)
+                if choice:
+                    weight = 2 if v.vehicle_class in ("ambulance", "police") else 1
+                    options.append(("reroute_vehicle", choice, choice["route"], choice["saving_s"]*weight))
+        for kind, params, roads, score in options:
+            yield InterventionProposal(proposal_id=identifier(self.observation.observation_id, kind, params),
+                                       proposing_agent_id=self.id, affected_road_ids=roads,
+                                       affected_junction_ids=[self.junction], action_type=kind,
+                                       target_parameters=params, expected_benefit=f"Estimated priority score {score:.2f}",
+                                       estimated_downstream_impact="Uses observed spare downstream storage",
+                                       safety_constraints=["current telemetry", "legal movement", "spare receiving capacity"],
+                                       supporting_observation_ids=[self.observation.observation_id],
+                                       expires_at_s=s.simulation_time_s+8), score
+
+    def report(self):
+        return dict(agent_id=self.id, junction_id=self.junction, neighbors=self.neighbors,
+                    observation=self.observation, approaches={r:a.report() for r,a in self.approaches.items()},
+                    received=[m.message_id for m in self.inbox], sent=[m.message_id for m in self.outbox],
+                    feedback=list(self.feedback))
