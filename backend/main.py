@@ -7,28 +7,38 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
 from backend.contracts import DecisionApproval, HealthResponse, RunRequest
+from backend.api import catalog, videos
+from backend.core.records import STORE
+from backend.core.remote_sumo import RemoteSumo
 from backend.core.manager import RunManager
 from backend.core.perception_adapter import annotated_video_path, configured_path
 from backend.core.test_controller import DeterministicTestController
-from backend.core.sumo_adapter import SumoAdapter, sumo_scenarios
+from backend.core.sumo_adapter import SumoAdapter
 
 
 @asynccontextmanager
 async def lifespan(app):
     mode = os.environ.get("TRAFFICGRID_SIMULATOR", "sumo")
-    if mode == "sumo":
-        app.state.manager = RunManager(simulator_factory=SumoAdapter, scenario_provider=sumo_scenarios)
+    app.state.catalog = catalog.Catalog()
+    app.state.videos = videos.Videos()
+    app.state.mode = mode
+    if mode in ("sumo", "remote"):
+        app.state.manager = RunManager(simulator_factory=RemoteSumo if mode == "remote" else SumoAdapter,
+                                       scenario_provider=app.state.catalog.scenarios, archive=STORE / "runs")
     elif mode == "test":
         app.state.manager = RunManager(simulator_factory=lambda: DeterministicTestController(start_s=5, end_s=90))
     elif mode == "mock":
         app.state.manager = RunManager()
     else:
-        raise RuntimeError("TRAFFICGRID_SIMULATOR must be sumo, mock or test")
+        raise RuntimeError("TRAFFICGRID_SIMULATOR must be sumo, remote, mock or test")
     yield
+    await asyncio.to_thread(app.state.videos.pool.shutdown, wait=True)
     await asyncio.to_thread(app.state.manager.call, 'shutdown')
 
 
 app = FastAPI(title='Brain', lifespan=lifespan)
+app.include_router(videos.router)
+app.include_router(catalog.router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'],
@@ -44,7 +54,7 @@ async def invoke(action, *args):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
-    except OSError as exc:
+    except (RuntimeError, OSError) as exc:
         raise HTTPException(status_code=503, detail=f"Simulator unavailable: {exc}") from exc
 
 
@@ -91,6 +101,13 @@ async def control_run(run_id: str, action: str):
 
 @app.get('/api/runs/{run_id}/{field}')
 async def run_data(run_id: str, field: str):
+    if field == "renderer":
+        return await invoke("renderer", run_id)
+    if field == "geometry":
+        geometry = await invoke("snapshot", run_id, "geometry")
+        if geometry is None:
+            raise HTTPException(409, "Live SUMO geometry unavailable")
+        return geometry
     if field not in ('state', 'events', 'decisions', 'metrics'):
         raise HTTPException(status_code=404, detail='Unknown resource')
     if field == 'metrics':
@@ -131,3 +148,39 @@ async def stream(websocket: WebSocket, run_id: str):
                 pass
     except (WebSocketDisconnect, RuntimeError):
         return
+
+
+@app.get('/api/readiness')
+def readiness(scenario_id: str = "incident_b"):
+    record = app.state.catalog.get(scenario_id)
+    mode = app.state.mode
+    simulator = None
+    versions = None
+    error = None
+    try:
+        if mode in ("sumo", "remote"):
+            simulator = RemoteSumo() if mode == "remote" else SumoAdapter()
+            versions = simulator.probe()
+    except Exception as exc:
+        error = str(exc)
+    finally:
+        if simulator:
+            simulator.close()
+    jobs = [videos.read(p) for p in app.state.videos.root.glob("*/job.json")]
+    related = [j for j in jobs if j.get("config", {}).get("scenario_id") == scenario_id]
+    return {"simulation_mode": mode, "sumo_available": bool(versions), "sumo_versions": versions,
+            "simulator_error": error, "network_id": catalog.NETWORK, "network_available": scenario_id in app.state.catalog.ids(),
+            "scenario_validated": scenario_id == "incident_b" or bool(record and record.get("config")),
+            "intelligence_available": True, "video_jobs": related,
+            "perception_available": any(j["status"] == "completed" for j in related),
+            "calibration_available": any(j["config"].get("calibration_reference") for j in related if j["status"] == "completed")}
+
+
+@app.get('/api/runs')
+async def list_runs():
+    return await invoke("list_runs")
+
+
+@app.get('/api/experiments/comparison')
+async def experiment(baseline_id: str, ai_id: str):
+    return await invoke("analysis", baseline_id, ai_id)

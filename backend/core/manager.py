@@ -12,18 +12,21 @@ from backend.agents.safety import validate_command
 from backend.analytics.comparison import compare
 from backend.contracts import CommandResult, Decision, RunRequest, SimulationState
 from backend.core.mock_adapters import MockSimulator, scenarios
+from backend.core.records import read, save
+from backend.core.rendering import prepare_renderer_snapshot
 from backend.core.perception_adapter import load_perceptions
 
 
 class RunManager:
     def __init__(self, simulator_factory=MockSimulator, tick_interval=1.0, policy=DEFAULT_POLICY,
-                 scenario_provider=scenarios):
+                 scenario_provider=scenarios, archive=None):
         self.simulator_factory = simulator_factory
         self.tick_interval = tick_interval
         self.policy = policy
         self.scenario_provider = scenario_provider
         self.requests = queue.Queue()
-        self.runs = {}
+        self.archive = archive
+        self.runs = {r['run_id']: r for path in archive.glob('*.json') for r in [read(path)]} if archive else {}
         self.active = None
         self.simulator = None
         self.worker = threading.Thread(target=self._worker, daemon=True, name="trafficgrid-simulator")
@@ -112,6 +115,12 @@ class RunManager:
                "restore_targets": {}, "stream": [], "sequence": 0,
                "pending_commands": {},
                "mock": isinstance(simulator, MockSimulator) or getattr(simulator, "is_test_controller", False)}
+        try:
+            run["geometry"] = simulator.geometry() if hasattr(simulator, "geometry") else None
+            run["telemetry"] = simulator.telemetry() if hasattr(simulator, "telemetry") else {}
+        except Exception:
+            simulator.close()
+            raise
         self.runs[run_id] = run
         self.active = run_id
         self.simulator = simulator
@@ -129,6 +138,8 @@ class RunManager:
         state["run_id"] = run["run_id"]
         state = SimulationState.model_validate(state).model_dump(mode="json")
         run["state"] = state
+        if hasattr(self.simulator, "telemetry"):
+            run["telemetry"] = self.simulator.telemetry()
         self._execution_feedback(run)
         self._publish(run, "state", state)
         self._publish(run, "metrics", state["metrics"])
@@ -261,6 +272,8 @@ class RunManager:
         decision = next((d for d in run["decisions"] if d["decision_id"] == decision_id), None)
         if decision is None:
             raise KeyError("Decision not found")
+        if self.active != run_id or run["status"] != "running":
+            raise ValueError("Approval requires an active running simulation")
         if decision["status"] != "pending":
             raise ValueError("Decision is not pending approval")
         if not approve:
@@ -273,12 +286,31 @@ class RunManager:
     def _finish(self, run, status):
         run["status"] = status
         run["state"]["status"] = status
+        for decision in run["decisions"]:
+            if decision["status"] in ("pending", "approved"):
+                decision["status"] = "failed"
+                self._event(run, "system", "Run ended without confirmed application of " + decision["decision_id"])
+                self._publish(run, "decision", decision)
         self._publish(run, "status", {"status": status})
         try:
             self.simulator.close()
         finally:
             self.simulator = None
             self.active = None
+        if self.archive:
+            save(self.archive / (run["run_id"] + ".json"), {**run, "stream": [], "restore_targets": {}})
+
+    def _list_runs(self):
+        return [{k: run[k] for k in ("run_id", "status", "config", "mock")} for run in self.runs.values()]
+
+    def _renderer(self, run_id):
+        run = self._get(run_id)
+        return {**prepare_renderer_snapshot(run["state"], "four-junction-v1"),
+                **run["telemetry"], "simulator_source": "development" if run["mock"] else "sumo"}
+
+    def _analysis(self, baseline_id, ai_id):
+        from backend.analytics.comparison import experiment
+        return experiment(self._get(baseline_id), self._get(ai_id))
 
     def _fail(self, exc):
         if self.active:

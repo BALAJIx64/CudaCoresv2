@@ -1,6 +1,10 @@
 """Adapt Member 2's controller to run management and execution receipts."""
 
 import os
+import subprocess
+
+from backend.contracts.topology import EDGE_ENDPOINTS, JUNCTION_COORDINATES
+from backend.simulation.controller import _binary
 
 from backend.simulation.controller import SimulationController
 from backend.simulation.scenarios import default_scenario
@@ -16,7 +20,8 @@ class SumoAdapter:
         self.pending = {}
         self.feedback = []
 
-    def start(self, config):
+    @staticmethod
+    def configure():
         # The official wheel provides SUMO_HOME. Respect an explicit installation.
         if not os.environ.get("SUMO_HOME"):
             try:
@@ -24,6 +29,36 @@ class SumoAdapter:
                 os.environ["SUMO_HOME"] = sumo.SUMO_HOME
             except ImportError:
                 pass
+
+    def probe(self):
+        self.configure()
+        versions = {}
+        for name in ("sumo", "netconvert"):
+            result = subprocess.run([_binary(name), "--version"], check=True, capture_output=True, text=True, timeout=4)
+            versions[name] = result.stdout.splitlines()[0]
+        return versions
+
+    def geometry(self):
+        con = self.controller.connection
+        lanes = {lane: {"edge_id": con.lane.getEdgeID(lane), "shape": con.lane.getShape(lane),
+                        "width_m": con.lane.getWidth(lane)} for lane in con.lane.getIDList()}
+        roads = {edge: {"from": nodes[0], "to": nodes[1], "centerline": lanes[edge + "_0"]["shape"]}
+                 for edge, nodes in EDGE_ENDPOINTS.items()}
+        return {"network_id": "four-junction-v1", "coordinates": "SUMO Cartesian metres",
+                "junctions": {j: con.junction.getPosition(j) for j in JUNCTION_COORDINATES},
+                "roads": roads, "lanes": lanes, "signal_links": {
+                    j: con.trafficlight.getControlledLinks(j) for j in JUNCTION_COORDINATES}}
+
+    def telemetry(self):
+        con = self.controller.connection
+        return {"signals": {j: con.trafficlight.getRedYellowGreenState(j) for j in JUNCTION_COORDINATES},
+                "vehicle_details": {v: {"heading_deg": con.vehicle.getAngle(v),
+                                        "vehicle_class": con.vehicle.getVehicleClass(v),
+                                        "length_m": con.vehicle.getLength(v), "width_m": con.vehicle.getWidth(v)}
+                                    for v in con.vehicle.getIDList()}}
+
+    def start(self, config):
+        self.configure()
         self.pending.clear()
         self.feedback.clear()
         return self.controller.start(config)
