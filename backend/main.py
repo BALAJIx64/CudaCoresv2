@@ -107,7 +107,12 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
 
     @app.get("/api/v1/network")
     async def network():
-        return observed().world.network
+        rt = runtime()
+        if rt.world:
+            return rt.world.network
+        if default_network is not None:
+            return default_network()
+        raise HTTPException(409, "No telemetry received")
 
     @app.post("/api/v1/simulation/start")
     async def start(config: SimulationConfig | None=None):

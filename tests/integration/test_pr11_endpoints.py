@@ -35,8 +35,9 @@ class _SignalCapableScenario(Scenario):
 def test_pr11_endpoints_respect_single_owner_and_mode_boundaries():
     app = create_app(_SignalCapableScenario, ":memory:", lambda: network(8), lambda e: e.observed_lanes, automatic_steps=False)
     with TestClient(app) as client:
-        # Before start: world-metadata returns 200 (idle) or 404 when mismatched, snapshot/step return 409
+        # Before start: world-metadata & network return 200 (idle) using default_network, snapshot/step return 409
         assert client.get("/api/v1/world-metadata").status_code == 200
+        assert client.get("/api/v1/network").status_code == 200
         assert client.get("/api/v1/snapshot").status_code == 409
         assert client.post("/api/v1/simulation/step").status_code == 409
         assert client.post("/api/v1/simulation/target-vehicles", json={"target_active_vehicles": 180}).status_code == 409
