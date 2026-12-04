@@ -247,9 +247,14 @@ def test_emergency_priority_safety_envelope():
     assert validate_envelope(approved, snap, caps, {}) is None
 
 
-def test_live_app_fails_explicitly_without_sumo_adapter():
-    with pytest.raises(ModuleNotFoundError):
-        create_live_app()
+def test_live_app_creates_app_and_returns_503_when_sumo_missing():
+    app = create_live_app()
+    with TestClient(app) as client:
+        health = client.get("/api/v1/health").json()
+        assert health["engine"]["engine_name"] == "eclipse-sumo-traci"
+        assert health["engine"]["is_mock"] is False
+        resp = client.post("/api/v1/simulation/start")
+        assert resp.status_code == 503
 
 
 def test_oserror_from_engine_maps_to_503_and_health_reports_availability():

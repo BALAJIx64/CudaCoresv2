@@ -148,6 +148,59 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def telemetry():
         return observed().world.snapshot
 
+    def _packet():
+        rt = observed()
+        get_counters = getattr(rt.engine, "get_counters", None)
+        counters = get_counters() if get_counters else {
+            "spawned_vehicles": 0,
+            "completed_trips": 0,
+            "rerouted_vehicles": 0,
+        }
+        return {
+            "type": "telemetry",
+            "snapshot": rt.world.snapshot.model_dump(mode="json"),
+            "counters": {
+                "spawned_vehicles": counters.get("spawned_vehicles", 0),
+                "completed_trips": counters.get("completed_trips", 0),
+                "rerouted_vehicles": counters.get("rerouted_vehicles", 0),
+            },
+            "incidents": [],
+            "step_ms": 0.0,
+        }
+
+    @app.get("/api/v1/world-metadata")
+    async def world_metadata():
+        meta_path = ROOT / "data/networks/urban_district_v2.metadata.json"
+        if not meta_path.is_file():
+            raise HTTPException(404, "World metadata unavailable")
+        return json.loads(meta_path.read_text(encoding="utf-8"))
+
+    @app.get("/api/v1/snapshot")
+    async def snapshot_packet():
+        return _packet()
+
+    @app.post("/api/v1/simulation/step")
+    async def simulation_step():
+        runtime().step()
+        return _packet()
+
+    @app.post("/api/v1/simulation/target-vehicles")
+    async def set_target_vehicles(body: dict):
+        rt = runtime()
+        target = int(body.get("target_active_vehicles", 150))
+        if not hasattr(rt.engine, "_target_active_vehicles"):
+            raise HTTPException(409, "Active engine does not support dynamic target_active_vehicles")
+        rt.engine._target_active_vehicles = max(1, target)
+        return {"target_active_vehicles": rt.engine._target_active_vehicles}
+
+    @app.post("/api/v1/simulation/signal-plan/reset")
+    async def reset_signal_plan():
+        rt = runtime()
+        if not hasattr(rt.engine, "_signals") or rt.engine._signals is None:
+            raise HTTPException(409, "Active engine does not expose a manual signal plan reset")
+        rt.engine._signals.restore_manual_plan()
+        return {"status": "reset"}
+
     @app.get("/api/v1/matrices")
     async def matrices():
         rt = observed()
