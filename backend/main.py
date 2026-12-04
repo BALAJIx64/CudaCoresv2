@@ -223,10 +223,35 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         status = rt.status()
         status["default_start"] = default_network is not None
         if not rt.world or not rt.world.snapshot:
-            return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[])
+            return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[],
+                        network=None, matrices=None)
+        net = rt.world.network
+        net_summary = {
+            "network_id": net.network_id,
+            "junctions": [
+                {
+                    "junction_id": j.junction_id,
+                    "name": j.name,
+                    "is_managed": j.is_managed,
+                    "x_m": j.position.x_m,
+                    "y_m": j.position.y_m,
+                }
+                for j in net.junctions
+            ],
+            "roads": [
+                {
+                    "road_id": r.road_id,
+                    "from_junction_id": r.from_junction_id,
+                    "to_junction_id": r.to_junction_id,
+                    "capacity_vehicles": r.capacity_vehicles,
+                }
+                for r in net.roads
+            ],
+        }
         return dict(status=status, agents=await agents(), messages=list(rt.control.messages)[-64:],
                     decisions=await traces(), metrics=rt.measure.report,
-                    samples=rt.journal.samples(rt.config.run_id,120))
+                    samples=rt.journal.samples(rt.config.run_id,120),
+                    network=net_summary, matrices=await matrices())
 
     @app.websocket("/ws/v1/{channel}")
     async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None):

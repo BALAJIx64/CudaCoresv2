@@ -136,6 +136,9 @@ class Coordinator:
             if params.get("intent") == "upstream_metering":
                 if not choice.get("min_green_s", 3.0) <= params["green_duration_s"] < choice["previous_duration_s"]:
                     return "Metered green duration violates minimum green or is not a reduction"
+                if any(v.road_id in params.get("approach_roads", []) and v.vehicle_class in ("ambulance", "police")
+                       and v.state != "arrived" for v in s.vehicles):
+                    return "Emergency vehicle on approach precludes upstream metering"
             else:
                 if not choice["previous_duration_s"] < params["green_duration_s"] <= choice["green_duration_s"]:
                     return "Green duration exceeds current pressure or fairness bound"
