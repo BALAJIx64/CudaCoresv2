@@ -83,6 +83,8 @@ class WorldModel:
             if len(set(ids)) != len(ids) or (known is not None and set(ids).difference(known)):
                 raise ValueError(f"Duplicate or unknown {key}")
         for v in s.vehicles:
+            if abs(v.simulation_time_s-s.simulation_time_s) > 1e-3:
+                raise ValueError("Vehicle sample has a different simulation timestamp")
             if (self.lane_road.get(v.lane_id) != v.road_id or v.destination_road_id not in self.roads
                     or set(v.remaining_route).difference(self.roads)):
                 raise ValueError("Vehicle references unknown lane or road")
@@ -115,7 +117,6 @@ class WorldModel:
         return True
 
     def matrices(self):
-        import networkx as nx
         s = self.snapshot
         def vector(field):
             return [getattr(self.readings.get(r), field, None) for r in self.road_ids]
@@ -129,7 +130,14 @@ class WorldModel:
                     destination_demand_vehicles=[destinations[r] for r in self.road_ids],
                     lane_vehicles=[counts[lane] for lane in self.lane_ids],
                     lane_open=[self.access.get(lane) for lane in self.lane_ids],
+                    road_open=[self.road_open(r) for r in self.road_ids],
                     flow_veh_per_h=vector("flow"), occupancy_ratio=vector("occupancy"),
                     speed_mps=vector("speed"), queue_vehicles=vector("queue"), travel_time_s=vector("cost"),
                     residual_capacity_vehicles=vector("residual"), speed_deficit_ratio=vector("congestion"),
                     signal_state={row.junction_id: row.state_string for row in s.signal_states})
+
+    def road_open(self, rid):
+        statuses = [self.access.get(lane.lane_id) for lane in self.roads[rid].lanes]
+        if any(statuses):
+            return True
+        return None if None in statuses else False

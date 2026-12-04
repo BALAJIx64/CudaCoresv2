@@ -1,0 +1,97 @@
+import { useCallback, useEffect, useState } from "react";
+import type { AgentMessage, AgentObservation, CommandAcknowledgement, DecisionRecord, EngineCapabilities, InterventionProposal, ManagementMode, SimulatorCommand } from "../types/contracts";
+import "./console.css";
+
+export interface Approach {
+  forecast: { queue_vehicles: number; horizon_s: number; predicted_storage_ratio: number; samples: number } | null;
+  hypothesis: { kind: string; detected_at_s: number; evidence_score: number } | null;
+  queue_mae_vehicles: number | null;
+}
+export interface Agent {
+  agent_id: string; junction_id: string; neighbors: string[]; observation: AgentObservation | null;
+  approaches: Record<string, Approach>;
+}
+export interface Decision {
+  record: DecisionRecord; proposal: InterventionProposal; evidence: Record<string, unknown>;
+  acknowledgement: CommandAcknowledgement | null; history: string[];
+  command: SimulatorCommand | null; measured: Record<string, unknown> | null;
+}
+export interface Metrics {
+  simulation_time_s: number; active_vehicles: number; completed_trips: number; is_mock: boolean;
+  avg_speed_mps: number | null; avg_waiting_time_s: number | null; avg_observed_trip_time_s: number | null;
+  max_queue_length_vehicles: number | null; throughput_veh_per_h: number | null; congestion_score: number | null;
+  avg_observed_emergency_trip_s: number | null; applied_interventions: number; rejected_interventions: number;
+  safety_violations: number | null; unfinished_or_unconfirmed: number;
+}
+interface ConsoleData {
+  status: { engine: EngineCapabilities; state: string; mode: ManagementMode | null; run_id: string | null;
+    default_start: boolean; simulation_time_s: number | null; error: string | null };
+  agents: Agent[]; messages: AgentMessage[]; decisions: Decision[]; metrics: Metrics | null; samples: Metrics[];
+}
+const host = (import.meta as ImportMeta & {env?: {VITE_API_BASE?: string}}).env?.VITE_API_BASE ?? `${location.protocol}//${location.hostname}:8000`;
+export async function read<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(host + "/api/v1/" + path, init);
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(typeof data.detail === "string" ? data.detail : `Request failed (${response.status})`);
+  }
+  return response.json();
+}
+export function useConsole() {
+  const [data, setData] = useState<ConsoleData>();
+  const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      try {
+        const next = await read<ConsoleData>("console", {signal: controller.signal});
+        if (!controller.signal.aborted) { setData(next); setError(""); }
+      } catch (e) {
+        if (!controller.signal.aborted) setError(String(e));
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(refresh, 1000);
+      }
+    };
+    void refresh();
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, []);
+  const act = useCallback(async (path: string, body?: unknown) => {
+    setBusy(true); setActionError("");
+    try {
+      await read(path, {method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body)});
+      setData(await read<ConsoleData>("console"));
+    } catch (e) { setActionError(String(e)); } finally { setBusy(false); }
+  }, []);
+  return {data, error: actionError || error, busy, act};
+}
+export function format(value: number | undefined | null, digits = 1) {
+  return value == null ? "Unavailable" : value.toLocaleString(undefined, {maximumFractionDigits: digits});
+}
+export function RunHeader({title, session}: {title: string; session: ReturnType<typeof useConsole>}) {
+  const status = session.data?.status;
+  return <header className="brain-head"><div><h1>{title}</h1><p>{status ?
+    <>{status.engine.is_mock ? "Synthetic telemetry" : status.engine.engine_name} · {status.state}
+    {status.mode && ` · ${status.mode} · ${format(status.simulation_time_s)} s`}</> : "Connecting to Brain…"}</p></div>
+    {status && <div className="brain-tools">{(status.state === "idle" || status.state === "stopped") && status.default_start &&
+      <button disabled={session.busy} onClick={() => session.act("simulation/start")}>Start {status.engine.is_mock ? "synthetic run" : "run"}</button>}
+      {["running","paused"].includes(status.state) && <>
+        <button disabled={session.busy} onClick={() => session.act("simulation/mode", {mode: status.mode === "MANUAL" ? "AI_INJECTOR" : "MANUAL"})}>
+          {status.mode === "MANUAL" ? "Enable AI Injector" : "Switch to manual"}</button>
+        <button disabled={session.busy} onClick={() => session.act("simulation/" + (status.state === "running" ? "pause" : "resume"))}>
+          {status.state === "running" ? "Pause" : "Resume"}</button></>}</div>}
+    {(session.error || status?.error) && <p role="alert">{session.error || status?.error}</p>}</header>;
+}
+export function Trace({decision, act, busy}: {decision: Decision; act: ReturnType<typeof useConsole>["act"]; busy: boolean}) {
+  const d = decision;
+  return <details className="brain-trace"><summary>{d.proposal.action_type.replace(/_/g," ")} · {d.record.agent_id} · {format(d.record.simulation_time_s)} s · {d.record.outcome}</summary>
+    <ol>{d.history.map((h,i) => <li key={i}>{h}</li>)}</ol>
+    {d.record.outcome === "awaiting approval" && <div className="brain-tools">{[true,false].map(approved =>
+      <button key={String(approved)} disabled={busy} onClick={() => act(`decisions/${d.record.decision_id}/authorize`,{approved})}>{approved ? "Approve" : "Reject"}</button>)}</div>}
+    <dl>{Object.entries({"Observed evidence":d.evidence,"Estimated alternatives":d.proposal.target_parameters,
+      "Forecast queue (vehicles)":d.record.forecasts,"Safety checks":d.record.safety_checks,"Rejections":d.record.rejection_reasons,
+      "Authorization":d.record.authorization_status,"Simulator acknowledgement":d.acknowledgement,
+      "Subsequent observation":d.measured}).map(([k,v]) => <div key={k}><dt>{k}</dt><dd><pre>{v == null ? "Awaiting observation" : JSON.stringify(v,null,2)}</pre></dd></div>)}</dl></details>;
+}

@@ -1,27 +1,261 @@
-"""Minimal FastAPI application shell for Brain V2."""
+"""Brain API. Run one worker per authoritative simulator instance."""
+import asyncio
+import json
+import logging
+from contextlib import asynccontextmanager, suppress
+from pathlib import Path
+from uuid import uuid4
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-from shared.constants import SCHEMA_VERSION
+from backend.runtime.owner import Runtime
+from backend.storage.journal import Journal
+from shared.constants import ManagementMode, SCHEMA_VERSION
+from shared.contracts import IncidentRequest, NetworkDefinition, SignalPlan
+from shared.contracts.network import StrictModel
 from simulation.adapters.mock_simulator import MockSimulator
+from simulation.interface import SimulationConfig
 
-app = FastAPI(title="Brain V2", version=SCHEMA_VERSION)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-_engine = MockSimulator()
+LOG = logging.getLogger(__name__)
+ROOT = Path(__file__).resolve().parents[1]
 
 
-@app.get("/api/v1/health")
-def health() -> dict[str, str]:
-    return {"status": "ok", "schema_version": SCHEMA_VERSION}
+class ModeRequest(StrictModel):
+    mode: ManagementMode
 
 
-@app.get("/api/v1/capabilities")
-def capabilities() -> dict:
-    return _engine.get_capabilities().model_dump(mode="json")
+class ApprovalRequest(StrictModel):
+    approved: bool
+
+
+def fixture_network():
+    fixture = json.loads((ROOT/"data/fixtures/synthetic_sample.json").read_text(encoding="utf-8"))
+    return NetworkDefinition.model_validate(fixture["network"])
+
+
+def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", default_network=None,
+               availability=None, automatic_steps=True):
+    @asynccontextmanager
+    async def lifespan(app):
+        engine = engine_factory()
+        rt = Runtime(engine, Journal(db_path), availability(engine) if availability else None)
+        app.state.runtime = rt
+        async def advance():
+            while True:
+                await asyncio.sleep(rt.config.step_duration_s if rt.config and rt.state=="running" else .1)
+                if rt.state == "running":
+                    try:
+                        rt.step()
+                    except Exception:
+                        LOG.exception("Simulation step failed", extra={"run_id":rt.config.run_id})
+        task = asyncio.create_task(advance()) if automatic_steps else None
+        try:
+            yield
+        finally:
+            if task:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task
+            try:
+                if rt.state in ("running","paused","faulted"):
+                    rt.lifecycle("stop")
+            finally:
+                rt.journal.close()
+
+    app = FastAPI(title="Brain V2",version=SCHEMA_VERSION,lifespan=lifespan)
+    app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],
+                       allow_methods=["*"],allow_headers=["*"])
+
+    def runtime():
+        return app.state.runtime
+
+    def observed():
+        rt = runtime()
+        if not rt.world or not rt.world.snapshot:
+            raise HTTPException(409,"No telemetry received")
+        return rt
+
+    @app.exception_handler(ValueError)
+    async def invalid(request: Request, exc: ValueError):
+        return JSONResponse(status_code=409,content={"detail":str(exc)})
+
+    @app.exception_handler(KeyError)
+    async def missing(request: Request, exc: KeyError):
+        return JSONResponse(status_code=404,content={"detail":str(exc)})
+
+    @app.get("/api/v1/health")
+    async def health():
+        rt = runtime()
+        return dict(status="degraded" if rt.state=="faulted" else "ok",schema_version=SCHEMA_VERSION,**rt.status())
+
+    @app.get("/api/v1/capabilities")
+    async def capabilities():
+        return runtime().engine.get_capabilities()
+
+    @app.get("/api/v1/network")
+    async def network():
+        return observed().world.network
+
+    @app.post("/api/v1/simulation/start")
+    async def start(config: SimulationConfig | None=None):
+        if config is None:
+            if not default_network:
+                raise HTTPException(422,"Supply a SimulationConfig for this engine")
+            config = SimulationConfig(run_id=uuid4().hex,network=default_network())
+        return runtime().start(config)
+
+    @app.post("/api/v1/simulation/mode")
+    async def mode(body: ModeRequest):
+        return runtime().mode(body.mode)
+
+    @app.put("/api/v1/simulation/signal-plan")
+    async def plan(body: SignalPlan):
+        return runtime().manual_plan(body)
+
+    @app.post("/api/v1/simulation/{action}")
+    async def lifecycle(action: str):
+        return runtime().lifecycle(action)
+
+    @app.post("/api/v1/incidents")
+    async def create_incident(body: IncidentRequest):
+        return runtime().incident(body)
+
+    @app.delete("/api/v1/incidents/{incident_id}")
+    async def clear_incident(incident_id: str):
+        return runtime().incident(incident_id=incident_id)
+
+    @app.get("/api/v1/vehicles")
+    async def vehicles():
+        return observed().world.snapshot.vehicles
+
+    @app.get("/api/v1/roads")
+    async def roads():
+        return observed().world.snapshot.road_states
+
+    @app.get("/api/v1/junctions")
+    async def junctions():
+        return observed().world.snapshot.junction_states
+
+    @app.get("/api/v1/telemetry")
+    async def telemetry():
+        return observed().world.snapshot
+
+    @app.get("/api/v1/matrices")
+    async def matrices():
+        rt = observed()
+        data = rt.world.matrices()
+        models = {r:m for a in rt.control.agents.values() for r,m in a.approaches.items()}
+        data["predicted_storage_ratio"] = [models[r].forecast.predicted_storage_ratio if r in models and models[r].forecast else None
+                                            for r in rt.world.road_ids]
+        data["incident_evidence_score"] = [models[r].hypothesis["evidence_score"] if r in models and models[r].hypothesis else None
+                                          for r in rt.world.road_ids]
+        return data
+
+    @app.get("/api/v1/agents")
+    async def agents():
+        return [a.report() for a in observed().control.agents.values()]
+
+    @app.get("/api/v1/agents/messages")
+    async def messages():
+        return list(observed().control.messages)
+
+    @app.get("/api/v1/forecasts")
+    async def forecasts():
+        return {r:a.report() for agent in observed().control.agents.values() for r,a in agent.approaches.items()}
+
+    @app.get("/api/v1/decisions")
+    async def decisions():
+        return [d.record for d in list(observed().control.decisions.values())[-100:]]
+
+    @app.get("/api/v1/decision-traces")
+    async def traces():
+        return [d.report() for d in list(observed().control.decisions.values())[-100:]]
+
+    @app.get("/api/v1/approvals")
+    async def approvals():
+        return [d.report() for d in observed().control.decisions.values() if d.record.outcome=="awaiting approval"]
+
+    @app.post("/api/v1/decisions/{decision_id}/authorize")
+    async def authorize(decision_id: str, body: ApprovalRequest):
+        return observed().authorize(decision_id,body.approved)
+
+    @app.get("/api/v1/commands/{command_id}")
+    async def command(command_id: str):
+        review = observed().control.commands[command_id]
+        return review.ack or {"command_id":command_id,"status":"unconfirmed"}
+
+    @app.get("/api/v1/metrics")
+    async def metrics():
+        measure = observed().measure
+        return measure.contract or Response(status_code=204)
+
+    @app.get("/api/v1/metrics/observed")
+    async def observed_metrics():
+        return observed().measure.report
+
+    @app.get("/api/v1/runs")
+    async def runs():
+        return runtime().journal.runs()
+
+    @app.get("/api/v1/runs/{run_id}/metrics")
+    async def samples(run_id: str, limit: int=Query(120,ge=1,le=3600)):
+        return runtime().journal.samples(run_id,limit)
+
+    @app.get("/api/v1/runs/{run_id}/events")
+    async def events(run_id: str, after: int=Query(0,ge=0)):
+        return runtime().journal.events(run_id,after)
+
+    @app.get("/api/v1/comparisons")
+    async def comparisons():
+        return runtime().journal.comparisons()
+
+    @app.get("/api/v1/console")
+    async def console():
+        rt = runtime()
+        status = rt.status()
+        status["default_start"] = default_network is not None
+        if not rt.world or not rt.world.snapshot:
+            return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[])
+        return dict(status=status, agents=await agents(), messages=list(rt.control.messages)[-64:],
+                    decisions=await traces(), metrics=rt.measure.report,
+                    samples=rt.journal.samples(rt.config.run_id,120))
+
+    @app.websocket("/ws/v1/{channel}")
+    async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None):
+        await ws.accept()
+        if channel not in ("telemetry","events"):
+            await ws.close(code=1008)
+            return
+        rt = runtime()
+        last = None
+        try:
+            while True:
+                s = rt.world.snapshot if rt.world else None
+                selected = run_id or (s.run_id if s else None)
+                if channel == "events" and selected:
+                    batch = rt.journal.events(selected,after)
+                    for event in batch:
+                        await asyncio.wait_for(ws.send_json(event),timeout=2.)
+                        after = event["cursor"]
+                elif s and selected == s.run_id:
+                    key = (s.run_id,s.sequence,s.mode_epoch)
+                    if key != last:
+                        await asyncio.wait_for(ws.send_json(s.model_dump(mode="json")),timeout=2.)
+                        last = key
+                # Detect disconnects even while idle. Telemetry readers coalesce to the latest snapshot.
+                try:
+                    msg = await asyncio.wait_for(ws.receive(),timeout=.15)
+                    if msg["type"]=="websocket.disconnect":
+                        return
+                except asyncio.TimeoutError:
+                    pass
+        except (WebSocketDisconnect,RuntimeError):
+            return
+        except asyncio.TimeoutError:
+            await ws.close(code=1013)
+    return app
+
+
+app = create_app(default_network=fixture_network)

@@ -31,7 +31,7 @@ class Approach:
         self.forecast = None
         self.last_time = None
 
-    def observe(self, time, reading, road):
+    def observe(self, time, reading, road, discharge_expected=True):
         if self.last_time is not None and time <= self.last_time:
             return
         gap = self.last_time is not None and time-self.last_time > self.horizon
@@ -67,7 +67,7 @@ class Approach:
         slow = reading.congestion is not None and reading.congestion >= .8
         occupied = reading.occupancy is not None and reading.occupancy >= .6
         low_discharge = reading.flow is not None and reading.flow < 180*road.lane_count
-        if slow and occupied and low_discharge and reading.queue > 0:
+        if discharge_expected and slow and occupied and low_discharge and reading.queue > 0:
             if self.slow_since is None:
                 self.slow_since = time
             duration = time-self.slow_since
@@ -77,10 +77,12 @@ class Approach:
                                        onset_s=self.slow_since, severity_ratio=reading.occupancy,
                                        evidence_score=min(1., .6 + duration/60), speed_mps=reading.speed,
                                        occupancy_ratio=reading.occupancy, flow_veh_h=reading.flow)
-        else:
+        elif discharge_expected:
             if self.hypothesis and None not in (reading.speed, reading.occupancy, reading.flow):
                 self.recoveries.append(dict(**self.hypothesis, recovered_at_s=time))
             self.slow_since = self.hypothesis = None
+        elif self.hypothesis is None:
+            self.slow_since = None
 
     def report(self):
         return dict(forecast=asdict(self.forecast) if self.forecast else None,

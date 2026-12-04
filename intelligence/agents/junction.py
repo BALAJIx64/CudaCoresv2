@@ -33,8 +33,18 @@ class JunctionAgent:
             agent_id=self.id, junction_id=self.junction, simulation_time_s=s.simulation_time_s,
             local_road_states=[r for r in s.road_states if r.observable and r.road_id in self.approaches],
             network_context={"sequence": s.sequence, "is_mock": s.is_mock})
+        group = world.groups.get(self.junction)
+        green_roads = set()
+        if group:
+            state = next((j for j in s.junction_states if j.junction_id == self.junction), None)
+            signal = next((sig for sig in s.signal_states if sig.junction_id == self.junction), None)
+            if (state and signal and state.active_phase_id == signal.phase_id
+                    and set(signal.state_string) <= set("rRgG") and set(signal.state_string) & set("gG")):
+                green_roads = {world.movements[m].from_road_id for phase in group.phases
+                               if phase.phase_id == signal.phase_id for m in phase.movement_ids}
         for rid, model in self.approaches.items():
-            model.observe(s.simulation_time_s, world.readings.get(rid), world.roads[rid])
+            model.observe(s.simulation_time_s, world.readings.get(rid), world.roads[rid],
+                          discharge_expected=not group or rid in green_roads)
 
     def receive(self, msg):
         if any(m.message_id == msg.message_id for m in self.inbox):
@@ -68,12 +78,15 @@ class JunctionAgent:
         if capabilities.supports_vehicle_rerouting:
             vehicles = [v for v in s.vehicles if v.road_id in self.approaches and v.state != "arrived"
                         and any((world.readings.get(r) and (world.readings[r].congestion or 0) >= .5)
-                                or self.peer_load.get(r, 0) >= .75 for r in v.remaining_route[1:])]
+                                or self.peer_load.get(r, 0) >= .75 or world.road_open(r) is False
+                                for r in v.remaining_route[1:])]
             for v in sorted(vehicles, key=lambda v: (v.vehicle_class not in ("ambulance", "police"), v.vehicle_id))[:12]:
                 choice = routes.alternatives(v, reserved)
                 if choice:
                     weight = 2 if v.vehicle_class in ("ambulance", "police") else 1
-                    options.append(("reroute_vehicle", choice, choice["route"], choice["saving_s"]*weight))
+                    # Restoring reachability has no finite incumbent travel time to subtract.
+                    score = choice["saving_s"] if choice["saving_s"] is not None else 0
+                    options.append(("reroute_vehicle", choice, choice["route"], score*weight))
         for kind, params, roads, score in options:
             yield InterventionProposal(proposal_id=identifier(self.observation.observation_id, kind, params),
                                        proposing_agent_id=self.id, affected_road_ids=roads,

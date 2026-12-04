@@ -5,7 +5,7 @@ from intelligence.forecasting.approach import Approach
 from intelligence.routing.routes import RouteEvaluator
 from intelligence.coordinator.control import Coordinator
 from simulation.interface import SimulationConfig
-from tests.intelligence.scenario import Scenario, network
+from backend.runtime.replay import Scenario, network
 
 
 def setup(count=2):
@@ -25,6 +25,7 @@ def test_snapshot_isolation_order_and_matrices():
     assert not w.ingest(s)
     s.sequence = 4
     s.simulation_time_s = 4
+    s.vehicles[0].simulation_time_s = 4
     s.road_states = []
     assert w.ingest(s)
     s.sequence = 20

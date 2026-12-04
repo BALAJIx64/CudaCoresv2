@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from intelligence.agents.junction import JunctionAgent, identifier
 from intelligence.optimization.signals import signal_option
 from intelligence.routing.routes import RouteEvaluator
+from intelligence.safety.commands import validate_envelope
 from shared.constants import AuthorizationStatus as Auth, CommandStatus, ManagementMode
 from shared.contracts import AgentMessage, DecisionRecord, RerouteVehicleCommand, SetSignalTimingCommand
 
@@ -45,6 +46,7 @@ class Coordinator:
         self.last_evaluation = None
         self.commands = {}
         self.pending = {}
+        self.approvals = {}
         self.outcomes = {}
 
     def deliver(self, msg):
@@ -67,7 +69,8 @@ class Coordinator:
                     self.deliver(reply)
             for r, a in agent.approaches.items():
                 if a.hypothesis:
-                    self.deliver(agent.message("coordinator", "slowdown_hypothesis", "congestion_alert", a.hypothesis))
+                    self.deliver(agent.message("coordinator", "slowdown_hypothesis", "congestion_alert",
+                                               {"road_id":r, "hypothesis":a.hypothesis}))
 
     def feedback(self, review, kind):
         p = review.proposal
@@ -98,8 +101,8 @@ class Coordinator:
     def resource(p):
         params = p.target_parameters
         if p.action_type == "reroute_vehicle":
-            return ("vehicle", params["vehicle_id"]), params["route"][1:]
-        return ("signal", params["junction_id"]), params["downstream"]
+            return ("vehicle", params["vehicle_id"]), [r for r in params["route"][1:] if r not in params["old_route"]]
+        return ("signal", params["junction_id"]), list(Counter(params["receiving_slots"]).elements())
 
     def safety(self, review):
         w, p = self.world, review.proposal
@@ -120,7 +123,8 @@ class Coordinator:
                 return "Current green phase or downstream clearance unverified"
             if not choice["previous_duration_s"] < params["green_duration_s"] <= choice["green_duration_s"]:
                 return "Green duration exceeds current pressure or fairness bound"
-            if any(w.readings[r].residual-reserved[r] < 3 or forecasts.get(r, 0) >= .9 for r in choice["downstream"]):
+            if any(w.readings[r].residual-reserved[r] <= slots or forecasts.get(r, 0) >= .9
+                   for r,slots in params["receiving_slots"].items()):
                 return "Receiving road lacks spare storage"
         elif p.action_type == "reroute_vehicle":
             v = next((v for v in s.vehicles if v.vehicle_id == params["vehicle_id"] and v.state != "arrived"), None)
@@ -144,8 +148,8 @@ class Coordinator:
         for k,(until, _) in list(self.cooldowns.items()):
             if until <= s.simulation_time_s:
                 del self.cooldowns[k]
-        for rev in self.decisions.values():
-            if rev.record.outcome == "awaiting approval" and (rev.epoch != s.mode_epoch or s.simulation_time_s >= rev.proposal.expires_at_s):
+        for rev in list(self.approvals.values()):
+            if rev.epoch != s.mode_epoch or s.simulation_time_s >= rev.proposal.expires_at_s:
                 self.reject(rev, "Approval expired or mode changed")
         if self.last_evaluation and self.last_evaluation[0] == s.mode_epoch and s.simulation_time_s-self.last_evaluation[1] < 2:
             return
@@ -157,7 +161,11 @@ class Coordinator:
             return
         candidates = [item for agent in self.agents.values()
                       for item in agent.candidates(self.world, self.caps, self.reservations())]
-        for proposal, score in sorted(candidates, key=lambda item: (-item[1], item[0].proposal_id)):
+        def priority(item):
+            proposal, score = item
+            params = proposal.target_parameters
+            return (not bool(params.get("closed_incumbent_roads")), -score, params.get("cost_s",0), proposal.proposal_id)
+        for proposal, score in sorted(candidates, key=priority):
             self.consider(proposal, score)
 
     def consider(self, p, score):
@@ -191,6 +199,7 @@ class Coordinator:
                                       "continuous class-permitted route" if p.action_type=="reroute_vehicle" else "current phase, clearance and duration bounds checked"]
         review.history.append("validated")
         if emergency:
+            self.approvals[decision_id] = review
             review.record.outcome = "awaiting approval"
             self.feedback(review, "authorization_requested")
         else:
@@ -199,6 +208,7 @@ class Coordinator:
     def reject(self, review, reason):
         self.rejected += 1
         record = review.record
+        self.approvals.pop(record.decision_id,None)
         record.rejected_alternatives = [review.proposal.action_type]
         record.rejection_reasons = {review.proposal.action_type:reason}
         record.selected_intervention = "retain current policy"
@@ -211,6 +221,7 @@ class Coordinator:
         review = self.decisions[decision_id]
         if review.record.outcome != "awaiting approval":
             raise ValueError("Decision is no longer pending approval")
+        self.approvals.pop(decision_id,None)
         if not approved:
             review.record.authorization_status = Auth.HUMAN_REJECTED
             self.reject(review, "Operator rejected proposal")
@@ -233,6 +244,9 @@ class Coordinator:
         else:
             cmd = SetSignalTimingCommand(**fields, junction_id=data["junction_id"], phase_id=data["phase_id"],
                                          green_duration_s=data["green_duration_s"])
+        reason = validate_envelope(cmd,self.engine.get_snapshot(),self.caps,self.commands)
+        if reason:
+            return self.reject(review,reason)
         review.command = cmd
         review.record.command_id = cmd.command_id
         review.record.outcome = "submitted"
@@ -282,8 +296,10 @@ class Coordinator:
             p = review.proposal.target_parameters
             queues = {r:getattr(self.world.readings.get(r), "queue", None) for r in review.proposal.affected_road_ids}
             vehicle = next((v for v in s.vehicles if v.vehicle_id == p.get("vehicle_id")), None)
+            signal = next((j for j in s.junction_states if j.junction_id == p.get("junction_id")), None)
             review.measured = dict(observed_at_s=s.simulation_time_s, queue_vehicles=queues,
                                    observed_route=vehicle.remaining_route if vehicle else None,
+                                   observed_signal=signal.model_dump() if signal else None,
                                    is_mock=s.is_mock)
             review.history.append("outcome sampled")
             self.emit("decision_record", review.report())
