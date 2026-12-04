@@ -1,0 +1,109 @@
+{
+  "network_id": "brain-urban-district-v2",
+  "traffic_convention": "left_hand_traffic",
+  "bounds_m": {
+    "min_x": -750,
+    "max_x": 750,
+    "min_y": -750,
+    "max_y": 750
+  },
+  "zones": {
+    "R_G1_IN": "civic",
+    "R_G1_OUT": "civic",
+    "R_G2_IN": "residential",
+    "R_G2_OUT": "residential",
+    "R_G3_IN": "hospital",
+    "R_G3_OUT": "hospital",
+    "R_G4_IN": "commercial",
+    "R_G4_OUT": "commercial",
+    "R_G5_IN": "industrial",
+    "R_G5_OUT": "industrial",
+    "R_G6_IN": "industrial",
+    "R_G6_OUT": "industrial",
+    "R_G7_IN": "bypass",
+    "R_G7_OUT": "bypass",
+    "R_G8_IN": "residential",
+    "R_G8_OUT": "residential",
+    "R_M2_M1": "commercial",
+    "R_M1_M2": "commercial",
+    "R_M1_M5": "commercial",
+    "R_M5_M1": "commercial",
+    "R_M1_P1": "park",
+    "R_P1_M1": "park",
+    "R_M1_M7": "commercial",
+    "R_M7_M1": "commercial",
+    "R_RB_S_W": "park",
+    "R_RB_W_N": "park",
+    "R_RB_N_E": "park",
+    "R_RB_E_S": "park",
+    "R_P2_P5": "residential",
+    "R_P5_P2": "residential",
+    "R_P5_M2": "civic",
+    "R_M2_P5": "civic",
+    "R_P3_M3": "residential",
+    "R_M3_P3": "residential",
+    "R_M3_M4": "hospital",
+    "R_M4_M3": "hospital",
+    "R_P4_M4": "hospital",
+    "R_M4_P4": "hospital",
+    "R_M4_M5": "commercial",
+    "R_M5_M4": "commercial",
+    "R_M5_P6": "commercial",
+    "R_P6_M5": "commercial",
+    "R_P6_M6": "industrial",
+    "R_M6_P6": "industrial",
+    "R_M6_M7": "industrial",
+    "R_M7_M6": "industrial",
+    "R_M7_M8": "bypass",
+    "R_M8_M7": "bypass",
+    "R_M8_M2": "civic",
+    "R_M2_M8": "civic",
+    "R_M5_P4_1W": "commercial",
+    "R_P5_M8_1W": "residential"
+  },
+  "landmarks": [
+    {
+      "id": "hospital_main",
+      "type": "hospital",
+      "name": "City General Hospital",
+      "x_m": 440.0,
+      "y_m": 460.0
+    },
+    {
+      "id": "police_hq",
+      "type": "police",
+      "name": "Central Police HQ",
+      "x_m": -450.0,
+      "y_m": 150.0
+    },
+    {
+      "id": "central_park",
+      "type": "park",
+      "name": "Central Botanical Park",
+      "x_m": -60.0,
+      "y_m": 240.0
+    },
+    {
+      "id": "sw_park",
+      "type": "park",
+      "name": "Parkside Green",
+      "x_m": -500.0,
+      "y_m": -220.0
+    },
+    {
+      "id": "industrial_yard",
+      "type": "industrial",
+      "name": "SE Freight Depot",
+      "x_m": 540.0,
+      "y_m": -470.0
+    },
+    {
+      "id": "commercial_plaza",
+      "type": "commercial",
+      "name": "Skyline Commercial Tower",
+      "x_m": 130.0,
+      "y_m": -120.0
+    }
+  ],
+  "sumo_net_file": "urban_district_v2.net.xml"
+}

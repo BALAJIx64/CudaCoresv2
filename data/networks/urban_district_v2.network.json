@@ -1,0 +1,7828 @@
+{
+  "network_id": "brain-urban-district-v2",
+  "schema_version": "2.0.0",
+  "coordinate_system": "local_cartesian_meters_z_up",
+  "distance_unit": "m",
+  "speed_unit": "m/s",
+  "time_unit": "s",
+  "junctions": [
+    {
+      "junction_id": "J_M1",
+      "name": "Central Commercial Plaza",
+      "junction_type": "four_way",
+      "is_managed": true,
+      "position": {
+        "x_m": 720.0,
+        "y_m": 720.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M2",
+      "name": "West Police & Civic Cross",
+      "junction_type": "four_way",
+      "is_managed": true,
+      "position": {
+        "x_m": 360.0,
+        "y_m": 760.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M3",
+      "name": "North-West Residential Gate",
+      "junction_type": "t_junction",
+      "is_managed": true,
+      "position": {
+        "x_m": 440.0,
+        "y_m": 1140.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M4",
+      "name": "North-East Hospital Junction",
+      "junction_type": "four_way",
+      "is_managed": true,
+      "position": {
+        "x_m": 1040.0,
+        "y_m": 1100.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M5",
+      "name": "East Market Loop Junction",
+      "junction_type": "four_way",
+      "is_managed": true,
+      "position": {
+        "x_m": 1130.0,
+        "y_m": 700.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M6",
+      "name": "South-East Industrial Freight Hub",
+      "junction_type": "t_junction",
+      "is_managed": true,
+      "position": {
+        "x_m": 1080.0,
+        "y_m": 310.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M7",
+      "name": "South Bypass Interchange",
+      "junction_type": "irregular",
+      "is_managed": true,
+      "position": {
+        "x_m": 680.0,
+        "y_m": 290.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_M8",
+      "name": "South-West Parkside Junction",
+      "junction_type": "t_junction",
+      "is_managed": true,
+      "position": {
+        "x_m": 310.0,
+        "y_m": 370.0,
+        "z_m": 0.0
+      },
+      "has_signal": true
+    },
+    {
+      "junction_id": "J_P1",
+      "name": "Central Park Roundabout South",
+      "junction_type": "roundabout",
+      "is_managed": false,
+      "position": {
+        "x_m": 660.0,
+        "y_m": 895.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_P2",
+      "name": "Central Park Roundabout West",
+      "junction_type": "roundabout",
+      "is_managed": false,
+      "position": {
+        "x_m": 595.0,
+        "y_m": 960.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_P3",
+      "name": "Central Park Roundabout North",
+      "junction_type": "roundabout",
+      "is_managed": false,
+      "position": {
+        "x_m": 660.0,
+        "y_m": 1025.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_P4",
+      "name": "Central Park Roundabout East",
+      "junction_type": "roundabout",
+      "is_managed": false,
+      "position": {
+        "x_m": 725.0,
+        "y_m": 960.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_P5",
+      "name": "Parkside Residential Unsignalized T",
+      "junction_type": "t_junction",
+      "is_managed": false,
+      "position": {
+        "x_m": 400.0,
+        "y_m": 930.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_P6",
+      "name": "Market-Industrial Connector",
+      "junction_type": "t_junction",
+      "is_managed": false,
+      "position": {
+        "x_m": 1190.0,
+        "y_m": 510.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G1",
+      "name": "West Civic Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 0.0,
+        "y_m": 780.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G2",
+      "name": "North-West Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 400.0,
+        "y_m": 1440.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G3",
+      "name": "North-East Hospital Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 1070.0,
+        "y_m": 1440.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G4",
+      "name": "East Commercial Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 1440.0,
+        "y_m": 680.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G5",
+      "name": "East-South Industrial Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 1440.0,
+        "y_m": 490.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G6",
+      "name": "South-East Freight Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 1140.0,
+        "y_m": -0.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G7",
+      "name": "South Bypass Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 670.0,
+        "y_m": -0.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    },
+    {
+      "junction_id": "J_G8",
+      "name": "South-West Gateway",
+      "junction_type": "gateway",
+      "is_managed": false,
+      "position": {
+        "x_m": 20.0,
+        "y_m": 340.0,
+        "z_m": 0.0
+      },
+      "has_signal": false
+    }
+  ],
+  "roads": [
+    {
+      "road_id": "R_G1_IN",
+      "from_junction_id": "J_G1",
+      "to_junction_id": "J_M2",
+      "length_m": 350.37,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 100,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G1_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 0.27,
+              "y_m": 784.79,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 350.09,
+              "y_m": 765.36,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G1_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 0.09,
+              "y_m": 781.6,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 349.91,
+              "y_m": 762.16,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G1_OUT",
+      "from_junction_id": "J_M2",
+      "to_junction_id": "J_G1",
+      "length_m": 350.37,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 100,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G1_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 349.56,
+              "y_m": 755.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": -0.27,
+              "y_m": 775.21,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G1_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 349.74,
+              "y_m": 758.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": -0.09,
+              "y_m": 778.4,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G2_IN",
+      "from_junction_id": "J_G2",
+      "to_junction_id": "J_M3",
+      "length_m": 292.75,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 83,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G2_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 404.76,
+              "y_m": 1440.63,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 443.45,
+              "y_m": 1150.46,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G2_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 401.59,
+              "y_m": 1440.21,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 440.28,
+              "y_m": 1150.03,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G2_OUT",
+      "from_junction_id": "J_M3",
+      "to_junction_id": "J_G2",
+      "length_m": 292.75,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 83,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G2_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 433.93,
+              "y_m": 1149.19,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 395.24,
+              "y_m": 1439.37,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G2_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 437.1,
+              "y_m": 1149.61,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 398.41,
+              "y_m": 1439.79,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G3_IN",
+      "from_junction_id": "J_G3",
+      "to_junction_id": "J_M4",
+      "length_m": 330.26,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 94,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G3_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1074.78,
+              "y_m": 1439.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1045.75,
+              "y_m": 1110.59,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G3_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1071.59,
+              "y_m": 1439.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1042.57,
+              "y_m": 1110.87,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G3_OUT",
+      "from_junction_id": "J_M4",
+      "to_junction_id": "J_G3",
+      "length_m": 330.26,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 94,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G3_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1036.19,
+              "y_m": 1111.44,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1065.22,
+              "y_m": 1440.42,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G3_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1039.38,
+              "y_m": 1111.16,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1068.41,
+              "y_m": 1440.14,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G4_IN",
+      "from_junction_id": "J_G4",
+      "to_junction_id": "J_M5",
+      "length_m": 298.6,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 85,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G4_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1439.69,
+              "y_m": 675.21,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1141.71,
+              "y_m": 694.43,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G4_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1439.9,
+              "y_m": 678.4,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1141.92,
+              "y_m": 697.63,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G4_OUT",
+      "from_junction_id": "J_M5",
+      "to_junction_id": "J_G4",
+      "length_m": 298.6,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 85,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G4_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1142.33,
+              "y_m": 704.01,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1440.31,
+              "y_m": 684.79,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G4_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1142.12,
+              "y_m": 700.82,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1440.1,
+              "y_m": 681.6,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G5_IN",
+      "from_junction_id": "J_G5",
+      "to_junction_id": "J_P6",
+      "length_m": 243.22,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 69,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G5_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1439.62,
+              "y_m": 485.22,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1197.17,
+              "y_m": 504.61,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G5_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1439.87,
+              "y_m": 488.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1197.43,
+              "y_m": 507.8,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G5_OUT",
+      "from_junction_id": "J_P6",
+      "to_junction_id": "J_G5",
+      "length_m": 243.22,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 69,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G5_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1197.94,
+              "y_m": 514.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1440.38,
+              "y_m": 494.78,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G5_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1197.68,
+              "y_m": 510.99,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1440.13,
+              "y_m": 491.59,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G6_IN",
+      "from_junction_id": "J_G6",
+      "to_junction_id": "J_M6",
+      "length_m": 307.56,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 87,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G6_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1135.29,
+              "y_m": -0.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1076.84,
+              "y_m": 301.05,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G6_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1138.43,
+              "y_m": -0.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1079.99,
+              "y_m": 301.66,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G6_OUT",
+      "from_junction_id": "J_M6",
+      "to_junction_id": "J_G6",
+      "length_m": 307.56,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 87,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G6_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1086.27,
+              "y_m": 302.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1144.71,
+              "y_m": 0.91,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G6_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1083.13,
+              "y_m": 302.26,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1141.57,
+              "y_m": 0.3,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G7_IN",
+      "from_junction_id": "J_G7",
+      "to_junction_id": "J_M7",
+      "length_m": 280.3,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 80,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G7_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 665.2,
+              "y_m": 0.17,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 674.86,
+              "y_m": 280.3,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G7_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 668.4,
+              "y_m": 0.06,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 678.06,
+              "y_m": 280.19,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G7_OUT",
+      "from_junction_id": "J_M7",
+      "to_junction_id": "J_G7",
+      "length_m": 280.3,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 80,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G7_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 684.46,
+              "y_m": 279.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 674.8,
+              "y_m": -0.17,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G7_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 681.26,
+              "y_m": 280.08,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 671.6,
+              "y_m": -0.06,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G8_IN",
+      "from_junction_id": "J_G8",
+      "to_junction_id": "J_M8",
+      "length_m": 286.22,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 81,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G8_IN_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 19.51,
+              "y_m": 344.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 304.21,
+              "y_m": 374.23,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G8_IN_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 19.84,
+              "y_m": 341.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 304.54,
+              "y_m": 371.04,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_G8_OUT",
+      "from_junction_id": "J_M8",
+      "to_junction_id": "J_G8",
+      "length_m": 286.22,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 81,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_G8_OUT_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 305.2,
+              "y_m": 364.68,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 20.49,
+              "y_m": 335.23,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_G8_OUT_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 304.87,
+              "y_m": 367.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 20.16,
+              "y_m": 338.41,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M2_M1",
+      "from_junction_id": "J_M2",
+      "to_junction_id": "J_M1",
+      "length_m": 338.45,
+      "speed_limit_mps": 13.89,
+      "lane_count": 3,
+      "capacity_vehicles": 145,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M2_M1_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 371.27,
+              "y_m": 767.65,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 433.05,
+              "y_m": 765.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 505.68,
+              "y_m": 760.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 577.99,
+              "y_m": 752.52,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 650.0,
+              "y_m": 741.61,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 707.68,
+              "y_m": 730.51,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M2_M1_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 371.17,
+              "y_m": 764.45,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 432.89,
+              "y_m": 762.51,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 505.39,
+              "y_m": 757.37,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 577.58,
+              "y_m": 749.35,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 649.45,
+              "y_m": 738.45,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 707.08,
+              "y_m": 727.37,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M2_M1_2",
+          "index": 2,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 371.07,
+              "y_m": 761.25,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 432.72,
+              "y_m": 759.32,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 505.1,
+              "y_m": 754.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 577.16,
+              "y_m": 746.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 648.91,
+              "y_m": 735.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 706.47,
+              "y_m": 724.23,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M1_M2",
+      "from_junction_id": "J_M1",
+      "to_junction_id": "J_M2",
+      "length_m": 336.92,
+      "speed_limit_mps": 13.89,
+      "lane_count": 3,
+      "capacity_vehicles": 144,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M1_M2_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 704.66,
+              "y_m": 714.8,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 647.28,
+              "y_m": 725.83,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 575.91,
+              "y_m": 736.66,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 504.22,
+              "y_m": 744.62,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 432.23,
+              "y_m": 749.73,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 370.76,
+              "y_m": 751.66,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_M2_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 705.26,
+              "y_m": 717.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 647.83,
+              "y_m": 728.99,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 576.32,
+              "y_m": 739.83,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 504.51,
+              "y_m": 747.81,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 432.39,
+              "y_m": 752.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 370.86,
+              "y_m": 754.86,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_M2_2",
+          "index": 2,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 705.87,
+              "y_m": 721.09,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 648.37,
+              "y_m": 732.14,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 576.74,
+              "y_m": 743.0,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 504.8,
+              "y_m": 751.0,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 432.56,
+              "y_m": 756.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 370.96,
+              "y_m": 758.06,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M1_M5",
+      "from_junction_id": "J_M1",
+      "to_junction_id": "J_M5",
+      "length_m": 377.42,
+      "speed_limit_mps": 13.89,
+      "lane_count": 3,
+      "capacity_vehicles": 161,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M1_M5_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 732.0,
+              "y_m": 726.8,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 802.5,
+              "y_m": 719.5,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 884.17,
+              "y_m": 713.28,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.95,
+              "y_m": 709.29,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.84,
+              "y_m": 707.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1108.34,
+              "y_m": 707.88,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_M5_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 731.67,
+              "y_m": 723.62,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 802.21,
+              "y_m": 716.31,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 883.97,
+              "y_m": 710.08,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.84,
+              "y_m": 706.09,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.82,
+              "y_m": 704.33,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1108.36,
+              "y_m": 704.68,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_M5_2",
+          "index": 2,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 731.34,
+              "y_m": 720.43,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.92,
+              "y_m": 713.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 883.77,
+              "y_m": 706.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.73,
+              "y_m": 702.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.79,
+              "y_m": 701.13,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1108.38,
+              "y_m": 701.48,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M5_M1",
+      "from_junction_id": "J_M5",
+      "to_junction_id": "J_M1",
+      "length_m": 378.47,
+      "speed_limit_mps": 13.89,
+      "lane_count": 3,
+      "capacity_vehicles": 162,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M5_M1_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1108.44,
+              "y_m": 691.88,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.72,
+              "y_m": 691.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.39,
+              "y_m": 693.29,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 883.17,
+              "y_m": 697.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.06,
+              "y_m": 703.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 730.35,
+              "y_m": 710.89,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M5_M1_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1108.42,
+              "y_m": 695.08,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.74,
+              "y_m": 694.73,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.5,
+              "y_m": 696.49,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 883.37,
+              "y_m": 700.5,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.35,
+              "y_m": 706.75,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 730.68,
+              "y_m": 714.07,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M5_M1_2",
+          "index": 2,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1108.4,
+              "y_m": 698.28,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1047.77,
+              "y_m": 697.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 965.61,
+              "y_m": 699.69,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 883.57,
+              "y_m": 703.69,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.64,
+              "y_m": 709.94,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 731.01,
+              "y_m": 717.25,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M1_P1",
+      "from_junction_id": "J_M1",
+      "to_junction_id": "J_P1",
+      "length_m": 155.83,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 44,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M1_P1_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 712.93,
+              "y_m": 735.52,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 709.94,
+              "y_m": 756.38,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 701.38,
+              "y_m": 792.08,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 689.52,
+              "y_m": 826.65,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 674.38,
+              "y_m": 860.1,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 662.4,
+              "y_m": 881.1,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_P1_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 716.1,
+              "y_m": 735.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 713.09,
+              "y_m": 756.98,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 704.45,
+              "y_m": 792.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 692.5,
+              "y_m": 827.83,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 677.23,
+              "y_m": 861.55,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 665.18,
+              "y_m": 882.69,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P1_M1",
+      "from_junction_id": "J_P1",
+      "to_junction_id": "J_M1",
+      "length_m": 158.24,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 45,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P1_M1_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 670.74,
+              "y_m": 885.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 682.94,
+              "y_m": 864.46,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 698.46,
+              "y_m": 830.19,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 710.6,
+              "y_m": 794.76,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 719.38,
+              "y_m": 758.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 722.43,
+              "y_m": 736.88,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P1_M1_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 667.96,
+              "y_m": 884.27,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 680.09,
+              "y_m": 863.01,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 695.48,
+              "y_m": 829.01,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 707.53,
+              "y_m": 793.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 716.23,
+              "y_m": 757.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 719.26,
+              "y_m": 736.42,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M1_M7",
+      "from_junction_id": "J_M1",
+      "to_junction_id": "J_M7",
+      "length_m": 405.96,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 115,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M1_M7_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 724.53,
+              "y_m": 705.74,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 723.17,
+              "y_m": 633.23,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 718.35,
+              "y_m": 546.75,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 710.33,
+              "y_m": 460.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 699.12,
+              "y_m": 374.7,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 686.86,
+              "y_m": 301.82,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M1_M7_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 721.33,
+              "y_m": 705.8,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 719.97,
+              "y_m": 633.35,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 715.16,
+              "y_m": 546.99,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 707.15,
+              "y_m": 460.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 695.95,
+              "y_m": 375.17,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 683.7,
+              "y_m": 302.35,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M7_M1",
+      "from_junction_id": "J_M7",
+      "to_junction_id": "J_M1",
+      "length_m": 405.01,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 115,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M7_M1_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 677.39,
+              "y_m": 303.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 689.62,
+              "y_m": 376.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 700.79,
+              "y_m": 461.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 708.77,
+              "y_m": 547.47,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 713.57,
+              "y_m": 633.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 714.93,
+              "y_m": 705.92,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M7_M1_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 680.54,
+              "y_m": 302.88,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 692.79,
+              "y_m": 375.65,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 703.97,
+              "y_m": 461.29,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 711.96,
+              "y_m": 547.23,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 716.77,
+              "y_m": 633.47,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 718.13,
+              "y_m": 705.86,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_RB_S_W",
+      "from_junction_id": "J_P1",
+      "to_junction_id": "J_P2",
+      "length_m": 90.53,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 25,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_RB_S_W_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 652.26,
+              "y_m": 891.36,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 638.41,
+              "y_m": 893.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 618.93,
+              "y_m": 903.48,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 603.48,
+              "y_m": 918.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 593.56,
+              "y_m": 938.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 591.53,
+              "y_m": 951.21,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_RB_S_W_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 652.76,
+              "y_m": 894.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 639.41,
+              "y_m": 896.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 620.84,
+              "y_m": 906.1,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 606.1,
+              "y_m": 920.84,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 596.64,
+              "y_m": 939.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 594.69,
+              "y_m": 951.71,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_RB_W_N",
+      "from_junction_id": "J_P2",
+      "to_junction_id": "J_P3",
+      "length_m": 72.81,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 20,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_RB_W_N_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 590.95,
+              "y_m": 965.13,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 593.56,
+              "y_m": 981.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 603.48,
+              "y_m": 1001.07,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 618.93,
+              "y_m": 1016.52,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 631.82,
+              "y_m": 1023.08,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_RB_W_N_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 594.11,
+              "y_m": 964.63,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 596.64,
+              "y_m": 980.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 606.1,
+              "y_m": 999.16,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 620.84,
+              "y_m": 1013.9,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 632.37,
+              "y_m": 1019.77,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_RB_N_E",
+      "from_junction_id": "J_P3",
+      "to_junction_id": "J_P4",
+      "length_m": 90.16,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 25,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_RB_N_E_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 664.7,
+              "y_m": 1029.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.59,
+              "y_m": 1026.44,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 701.07,
+              "y_m": 1016.52,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 716.52,
+              "y_m": 1001.07,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 726.44,
+              "y_m": 981.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 727.93,
+              "y_m": 972.19,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_RB_N_E_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 664.2,
+              "y_m": 1025.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 680.59,
+              "y_m": 1023.36,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 699.16,
+              "y_m": 1013.9,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 713.9,
+              "y_m": 999.16,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 723.36,
+              "y_m": 980.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 724.77,
+              "y_m": 971.69,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_RB_E_S",
+      "from_junction_id": "J_P4",
+      "to_junction_id": "J_P1",
+      "length_m": 82.9,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 23,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_RB_E_S_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 728.24,
+              "y_m": 949.79,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 726.44,
+              "y_m": 938.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 716.52,
+              "y_m": 918.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 701.07,
+              "y_m": 903.48,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.59,
+              "y_m": 893.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 673.85,
+              "y_m": 892.33,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_RB_E_S_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 725.08,
+              "y_m": 950.29,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 723.36,
+              "y_m": 939.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 713.9,
+              "y_m": 920.84,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 699.16,
+              "y_m": 906.1,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 680.59,
+              "y_m": 896.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 673.35,
+              "y_m": 895.49,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P2_P5",
+      "from_junction_id": "J_P2",
+      "to_junction_id": "J_P5",
+      "length_m": 182.54,
+      "speed_limit_mps": 8.33,
+      "lane_count": 1,
+      "capacity_vehicles": 26,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P2_P5_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 8.33,
+          "geometry": [
+            {
+              "x_m": 585.03,
+              "y_m": 955.27,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 557.29,
+              "y_m": 946.76,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 518.61,
+              "y_m": 937.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 479.5,
+              "y_m": 931.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 439.95,
+              "y_m": 928.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 405.36,
+              "y_m": 928.44,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P5_P2",
+      "from_junction_id": "J_P5",
+      "to_junction_id": "J_P2",
+      "length_m": 181.61,
+      "speed_limit_mps": 8.33,
+      "lane_count": 1,
+      "capacity_vehicles": 25,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P5_P2_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 8.33,
+          "geometry": [
+            {
+              "x_m": 405.33,
+              "y_m": 931.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 439.81,
+              "y_m": 931.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 479.12,
+              "y_m": 935.05,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 518.01,
+              "y_m": 941.03,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 556.47,
+              "y_m": 949.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 584.09,
+              "y_m": 958.33,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P5_M2",
+      "from_junction_id": "J_P5",
+      "to_junction_id": "J_M2",
+      "length_m": 155.46,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 44,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P5_M2_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 402.69,
+              "y_m": 923.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 391.87,
+              "y_m": 895.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 381.62,
+              "y_m": 862.39,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 373.7,
+              "y_m": 828.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 368.09,
+              "y_m": 794.48,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 366.1,
+              "y_m": 773.51,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P5_M2_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 399.61,
+              "y_m": 924.55,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 388.84,
+              "y_m": 896.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 378.53,
+              "y_m": 863.23,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 370.56,
+              "y_m": 829.34,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 364.92,
+              "y_m": 794.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 362.92,
+              "y_m": 773.81,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M2_P5",
+      "from_junction_id": "J_M2",
+      "to_junction_id": "J_P5",
+      "length_m": 156.7,
+      "speed_limit_mps": 11.11,
+      "lane_count": 2,
+      "capacity_vehicles": 44,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M2_P5_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 356.55,
+              "y_m": 774.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 358.57,
+              "y_m": 795.72,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 364.28,
+              "y_m": 830.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 372.36,
+              "y_m": 864.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 382.79,
+              "y_m": 898.67,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 393.46,
+              "y_m": 926.37,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M2_P5_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 359.73,
+              "y_m": 774.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 361.74,
+              "y_m": 795.31,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 367.42,
+              "y_m": 829.96,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 375.45,
+              "y_m": 864.07,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 385.82,
+              "y_m": 897.62,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 396.54,
+              "y_m": 925.46,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P3_M3",
+      "from_junction_id": "J_P3",
+      "to_junction_id": "J_M3",
+      "length_m": 201.07,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 57,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P3_M3_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 631.82,
+              "y_m": 1029.34,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 610.59,
+              "y_m": 1036.42,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 564.39,
+              "y_m": 1056.03,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 520.05,
+              "y_m": 1079.21,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 477.57,
+              "y_m": 1105.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 454.51,
+              "y_m": 1123.17,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P3_M3_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 632.83,
+              "y_m": 1032.37,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 611.72,
+              "y_m": 1039.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 565.76,
+              "y_m": 1058.92,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 521.64,
+              "y_m": 1081.98,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 479.38,
+              "y_m": 1108.59,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 456.43,
+              "y_m": 1125.74,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M3_P3",
+      "from_junction_id": "J_M3",
+      "to_junction_id": "J_P3",
+      "length_m": 199.02,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 56,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M3_P3_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 460.25,
+              "y_m": 1130.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 483.01,
+              "y_m": 1113.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 524.83,
+              "y_m": 1087.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 568.49,
+              "y_m": 1064.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 613.99,
+              "y_m": 1045.4,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 634.85,
+              "y_m": 1038.45,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M3_P3_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 458.34,
+              "y_m": 1128.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 481.2,
+              "y_m": 1111.23,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 523.24,
+              "y_m": 1084.76,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 567.12,
+              "y_m": 1061.82,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 612.86,
+              "y_m": 1042.41,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 633.84,
+              "y_m": 1035.41,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M3_M4",
+      "from_junction_id": "J_M3",
+      "to_junction_id": "J_M4",
+      "length_m": 560.92,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 160,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M3_M4_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 461.41,
+              "y_m": 1145.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 560.85,
+              "y_m": 1151.17,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.62,
+              "y_m": 1150.35,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.9,
+              "y_m": 1142.33,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 921.71,
+              "y_m": 1127.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1019.63,
+              "y_m": 1108.71,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M3_M4_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 461.58,
+              "y_m": 1142.74,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 560.92,
+              "y_m": 1147.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.5,
+              "y_m": 1147.15,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.59,
+              "y_m": 1139.14,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 921.21,
+              "y_m": 1123.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1019.04,
+              "y_m": 1105.57,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M4_M3",
+      "from_junction_id": "J_M4",
+      "to_junction_id": "J_M3",
+      "length_m": 559.4,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 159,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M4_M3_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1017.86,
+              "y_m": 1099.28,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 920.21,
+              "y_m": 1117.63,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 800.98,
+              "y_m": 1132.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.26,
+              "y_m": 1140.75,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 561.07,
+              "y_m": 1141.57,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 461.92,
+              "y_m": 1136.35,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M4_M3_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1018.45,
+              "y_m": 1102.42,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 920.71,
+              "y_m": 1120.79,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 801.29,
+              "y_m": 1135.96,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 681.38,
+              "y_m": 1143.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 561.0,
+              "y_m": 1144.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 461.75,
+              "y_m": 1139.54,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P4_M4",
+      "from_junction_id": "J_P4",
+      "to_junction_id": "J_M4",
+      "length_m": 311.65,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 89,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P4_M4_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 734.44,
+              "y_m": 968.25,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 788.96,
+              "y_m": 986.66,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 853.05,
+              "y_m": 1011.66,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 915.85,
+              "y_m": 1039.57,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 977.35,
+              "y_m": 1070.39,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1018.79,
+              "y_m": 1093.61,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P4_M4_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 735.46,
+              "y_m": 965.22,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 790.05,
+              "y_m": 983.65,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 854.28,
+              "y_m": 1008.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 917.22,
+              "y_m": 1036.68,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 978.85,
+              "y_m": 1067.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1020.35,
+              "y_m": 1090.82,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M4_P4",
+      "from_junction_id": "J_M4",
+      "to_junction_id": "J_P4",
+      "length_m": 312.84,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 89,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M4_P4_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1023.48,
+              "y_m": 1085.24,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 981.85,
+              "y_m": 1061.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 919.95,
+              "y_m": 1030.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 856.75,
+              "y_m": 1002.8,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 792.24,
+              "y_m": 977.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 737.51,
+              "y_m": 959.16,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M4_P4_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1021.92,
+              "y_m": 1088.03,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 980.35,
+              "y_m": 1064.74,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 918.58,
+              "y_m": 1033.78,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 855.52,
+              "y_m": 1005.75,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 791.15,
+              "y_m": 980.65,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 736.49,
+              "y_m": 962.19,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M4_M5",
+      "from_junction_id": "J_M4",
+      "to_junction_id": "J_M5",
+      "length_m": 390.08,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 111,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M4_M5_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1048.33,
+              "y_m": 1090.51,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1071.32,
+              "y_m": 1023.4,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1093.76,
+              "y_m": 944.13,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1111.82,
+              "y_m": 863.88,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1125.5,
+              "y_m": 782.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1133.63,
+              "y_m": 710.63,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M4_M5_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1045.3,
+              "y_m": 1089.47,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1068.27,
+              "y_m": 1022.45,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1090.66,
+              "y_m": 943.34,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1108.68,
+              "y_m": 863.26,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1122.33,
+              "y_m": 782.19,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1130.45,
+              "y_m": 710.27,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M5_M4",
+      "from_junction_id": "J_M5",
+      "to_junction_id": "J_M4",
+      "length_m": 388.69,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 111,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M5_M4_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1124.09,
+              "y_m": 709.55,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1115.98,
+              "y_m": 781.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1102.4,
+              "y_m": 862.02,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1084.46,
+              "y_m": 941.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1062.16,
+              "y_m": 1020.54,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1039.24,
+              "y_m": 1087.4,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M5_M4_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1127.27,
+              "y_m": 709.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1119.15,
+              "y_m": 781.75,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1105.54,
+              "y_m": 862.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1087.56,
+              "y_m": 942.56,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1065.21,
+              "y_m": 1021.49,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1042.27,
+              "y_m": 1088.44,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M5_P6",
+      "from_junction_id": "J_M5",
+      "to_junction_id": "J_P6",
+      "length_m": 180.07,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 51,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M5_P6_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1136.79,
+              "y_m": 688.24,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1141.22,
+              "y_m": 661.21,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1150.39,
+              "y_m": 622.68,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1162.28,
+              "y_m": 585.01,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1176.91,
+              "y_m": 548.2,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1191.46,
+              "y_m": 518.02,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M5_P6_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1133.63,
+              "y_m": 687.72,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1138.08,
+              "y_m": 660.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1147.3,
+              "y_m": 621.83,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1159.27,
+              "y_m": 583.94,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1173.98,
+              "y_m": 546.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1188.58,
+              "y_m": 516.63,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P6_M5",
+      "from_junction_id": "J_P6",
+      "to_junction_id": "J_M5",
+      "length_m": 181.91,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 51,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P6_M5_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1182.82,
+              "y_m": 513.85,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1168.11,
+              "y_m": 544.34,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1153.24,
+              "y_m": 581.79,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1141.13,
+              "y_m": 620.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1131.8,
+              "y_m": 659.33,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1127.32,
+              "y_m": 686.68,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P6_M5_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1185.7,
+              "y_m": 515.24,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1171.04,
+              "y_m": 545.63,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1156.25,
+              "y_m": 582.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1144.22,
+              "y_m": 620.97,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1134.94,
+              "y_m": 659.96,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1130.48,
+              "y_m": 687.2,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P6_M6",
+      "from_junction_id": "J_P6",
+      "to_junction_id": "J_M6",
+      "length_m": 215.45,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 61,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_P6_M6_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1191.55,
+              "y_m": 501.16,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1176.88,
+              "y_m": 465.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1157.0,
+              "y_m": 424.1,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1134.87,
+              "y_m": 383.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1110.49,
+              "y_m": 344.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1087.76,
+              "y_m": 312.67,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_P6_M6_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1188.59,
+              "y_m": 502.38,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1173.95,
+              "y_m": 466.88,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1154.15,
+              "y_m": 425.57,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1132.11,
+              "y_m": 385.49,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1107.82,
+              "y_m": 346.64,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1085.14,
+              "y_m": 314.51,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M6_P6",
+      "from_junction_id": "J_M6",
+      "to_junction_id": "J_P6",
+      "length_m": 214.02,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 61,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M6_P6_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1079.92,
+              "y_m": 318.2,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1102.49,
+              "y_m": 350.19,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1126.59,
+              "y_m": 388.73,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1148.46,
+              "y_m": 428.5,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1168.1,
+              "y_m": 469.48,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1182.67,
+              "y_m": 504.82,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M6_P6_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 1082.53,
+              "y_m": 316.36,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1105.16,
+              "y_m": 348.42,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1129.35,
+              "y_m": 387.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1151.31,
+              "y_m": 427.03,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1171.03,
+              "y_m": 468.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1185.63,
+              "y_m": 503.6,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M6_M7",
+      "from_junction_id": "J_M6",
+      "to_junction_id": "J_M7",
+      "length_m": 379.83,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 108,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M6_M7_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1071.6,
+              "y_m": 305.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 999.52,
+              "y_m": 308.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 919.54,
+              "y_m": 308.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 839.77,
+              "y_m": 304.72,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 760.2,
+              "y_m": 296.9,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 693.35,
+              "y_m": 287.11,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M6_M7_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 1071.75,
+              "y_m": 308.78,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 999.59,
+              "y_m": 312.07,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 919.46,
+              "y_m": 311.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 839.54,
+              "y_m": 307.91,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 759.81,
+              "y_m": 300.08,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 692.89,
+              "y_m": 290.27,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M7_M6",
+      "from_junction_id": "J_M7",
+      "to_junction_id": "J_M6",
+      "length_m": 381.05,
+      "speed_limit_mps": 16.67,
+      "lane_count": 2,
+      "capacity_vehicles": 108,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M7_M6_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 691.96,
+              "y_m": 296.6,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 759.04,
+              "y_m": 306.44,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 839.07,
+              "y_m": 314.3,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 919.3,
+              "y_m": 318.31,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 999.72,
+              "y_m": 318.47,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1072.04,
+              "y_m": 315.17,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M7_M6_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 16.67,
+          "geometry": [
+            {
+              "x_m": 692.42,
+              "y_m": 293.44,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 759.43,
+              "y_m": 303.26,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 839.3,
+              "y_m": 311.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 919.38,
+              "y_m": 315.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 999.65,
+              "y_m": 315.27,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1071.89,
+              "y_m": 311.97,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M7_M8",
+      "from_junction_id": "J_M7",
+      "to_junction_id": "J_M8",
+      "length_m": 359.9,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 102,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M7_M8_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 669.39,
+              "y_m": 286.45,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 603.82,
+              "y_m": 294.37,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 528.86,
+              "y_m": 306.96,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 454.65,
+              "y_m": 323.01,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 381.17,
+              "y_m": 342.51,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 318.04,
+              "y_m": 362.43,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M7_M8_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 669.77,
+              "y_m": 289.62,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 604.28,
+              "y_m": 297.54,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 529.47,
+              "y_m": 310.11,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 455.4,
+              "y_m": 326.12,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 382.06,
+              "y_m": 345.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 319.01,
+              "y_m": 365.48,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M8_M7",
+      "from_junction_id": "J_M8",
+      "to_junction_id": "J_M7",
+      "length_m": 358.71,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 102,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M8_M7_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 320.93,
+              "y_m": 371.58,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 383.85,
+              "y_m": 351.73,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 456.89,
+              "y_m": 332.35,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 530.68,
+              "y_m": 316.4,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 605.2,
+              "y_m": 303.87,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 670.54,
+              "y_m": 295.98,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M8_M7_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 319.97,
+              "y_m": 368.53,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 382.96,
+              "y_m": 348.66,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 456.14,
+              "y_m": 329.24,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 530.07,
+              "y_m": 313.25,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 604.74,
+              "y_m": 300.7,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 670.16,
+              "y_m": 292.8,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M8_M2",
+      "from_junction_id": "J_M8",
+      "to_junction_id": "J_M2",
+      "length_m": 328.23,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 93,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M8_M2_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 317.27,
+              "y_m": 421.43,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 323.55,
+              "y_m": 447.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 337.64,
+              "y_m": 525.15,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 347.6,
+              "y_m": 602.89,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 353.45,
+              "y_m": 681.17,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 354.9,
+              "y_m": 746.45,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M8_M2_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 320.38,
+              "y_m": 420.69,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 326.68,
+              "y_m": 447.27,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 340.8,
+              "y_m": 524.66,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 350.79,
+              "y_m": 602.57,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 356.65,
+              "y_m": 681.02,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 358.1,
+              "y_m": 746.38,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M2_M8",
+      "from_junction_id": "J_M2",
+      "to_junction_id": "J_M8",
+      "length_m": 329.58,
+      "speed_limit_mps": 13.89,
+      "lane_count": 2,
+      "capacity_vehicles": 94,
+      "is_one_way": false,
+      "lanes": [
+        {
+          "lane_id": "R_M2_M8_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 364.5,
+              "y_m": 746.24,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 363.05,
+              "y_m": 680.71,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 357.16,
+              "y_m": 601.93,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 347.12,
+              "y_m": 523.67,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 332.95,
+              "y_m": 445.95,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 326.61,
+              "y_m": 419.22,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        },
+        {
+          "lane_id": "R_M2_M8_1",
+          "index": 1,
+          "width_m": 3.2,
+          "speed_limit_mps": 13.89,
+          "geometry": [
+            {
+              "x_m": 361.3,
+              "y_m": 746.31,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 359.85,
+              "y_m": 680.86,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 353.97,
+              "y_m": 602.25,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 343.96,
+              "y_m": 524.16,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 329.82,
+              "y_m": 446.61,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 323.49,
+              "y_m": 419.96,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "lorry",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_M5_P4_1W",
+      "from_junction_id": "J_M5",
+      "to_junction_id": "J_P4",
+      "length_m": 445.23,
+      "speed_limit_mps": 11.11,
+      "lane_count": 1,
+      "capacity_vehicles": 63,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_M5_P4_1W_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 11.11,
+          "geometry": [
+            {
+              "x_m": 1110.13,
+              "y_m": 713.2,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 1052.37,
+              "y_m": 757.44,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 973.59,
+              "y_m": 812.77,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 892.64,
+              "y_m": 864.74,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 809.54,
+              "y_m": 913.33,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 735.56,
+              "y_m": 952.58,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "bus",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    },
+    {
+      "road_id": "R_P5_M8_1W",
+      "from_junction_id": "J_P5",
+      "to_junction_id": "J_M8",
+      "length_m": 511.67,
+      "speed_limit_mps": 8.33,
+      "lane_count": 1,
+      "capacity_vehicles": 73,
+      "is_one_way": true,
+      "lanes": [
+        {
+          "lane_id": "R_P5_M8_1W_0",
+          "index": 0,
+          "width_m": 3.2,
+          "speed_limit_mps": 8.33,
+          "geometry": [
+            {
+              "x_m": 400.03,
+              "y_m": 924.42,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 369.33,
+              "y_m": 819.88,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 344.24,
+              "y_m": 709.13,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 326.26,
+              "y_m": 597.23,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 315.38,
+              "y_m": 484.18,
+              "z_m": 0.0
+            },
+            {
+              "x_m": 313.32,
+              "y_m": 421.96,
+              "z_m": 0.0
+            }
+          ],
+          "allowed_classes": [
+            "car",
+            "police",
+            "ambulance"
+          ]
+        }
+      ]
+    }
+  ],
+  "permitted_turns": [
+    {
+      "movement_id": "M_R_G1_IN_0_TO_R_M2_P5_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_G1_IN",
+      "from_lane_id": "R_G1_IN_0",
+      "to_road_id": "R_M2_P5",
+      "to_lane_id": "R_M2_P5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G1_IN_0_TO_R_M2_M1_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_G1_IN",
+      "from_lane_id": "R_G1_IN_0",
+      "to_road_id": "R_M2_M1",
+      "to_lane_id": "R_M2_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G1_IN_1_TO_R_M2_M1_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_G1_IN",
+      "from_lane_id": "R_G1_IN_1",
+      "to_road_id": "R_M2_M1",
+      "to_lane_id": "R_M2_M1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G1_IN_1_TO_R_M2_M1_2",
+      "junction_id": "J_M2",
+      "from_road_id": "R_G1_IN",
+      "from_lane_id": "R_G1_IN_1",
+      "to_road_id": "R_M2_M1",
+      "to_lane_id": "R_M2_M1_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G1_IN_1_TO_R_M2_M8_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_G1_IN",
+      "from_lane_id": "R_G1_IN_1",
+      "to_road_id": "R_M2_M8",
+      "to_lane_id": "R_M2_M8_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G2_IN_0_TO_R_M3_M4_0",
+      "junction_id": "J_M3",
+      "from_road_id": "R_G2_IN",
+      "from_lane_id": "R_G2_IN_0",
+      "to_road_id": "R_M3_M4",
+      "to_lane_id": "R_M3_M4_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G2_IN_0_TO_R_M3_P3_0",
+      "junction_id": "J_M3",
+      "from_road_id": "R_G2_IN",
+      "from_lane_id": "R_G2_IN_0",
+      "to_road_id": "R_M3_P3",
+      "to_lane_id": "R_M3_P3_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G2_IN_1_TO_R_M3_P3_1",
+      "junction_id": "J_M3",
+      "from_road_id": "R_G2_IN",
+      "from_lane_id": "R_G2_IN_1",
+      "to_road_id": "R_M3_P3",
+      "to_lane_id": "R_M3_P3_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G3_IN_0_TO_R_M4_M5_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_G3_IN",
+      "from_lane_id": "R_G3_IN_0",
+      "to_road_id": "R_M4_M5",
+      "to_lane_id": "R_M4_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G3_IN_1_TO_R_M4_M5_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_G3_IN",
+      "from_lane_id": "R_G3_IN_1",
+      "to_road_id": "R_M4_M5",
+      "to_lane_id": "R_M4_M5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G3_IN_1_TO_R_M4_P4_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_G3_IN",
+      "from_lane_id": "R_G3_IN_1",
+      "to_road_id": "R_M4_P4",
+      "to_lane_id": "R_M4_P4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G3_IN_1_TO_R_M4_M3_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_G3_IN",
+      "from_lane_id": "R_G3_IN_1",
+      "to_road_id": "R_M4_M3",
+      "to_lane_id": "R_M4_M3_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_0_TO_R_M5_P6_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_0",
+      "to_road_id": "R_M5_P6",
+      "to_lane_id": "R_M5_P6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_0_TO_R_M5_M1_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_0",
+      "to_road_id": "R_M5_M1",
+      "to_lane_id": "R_M5_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_1_TO_R_M5_M1_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_1",
+      "to_road_id": "R_M5_M1",
+      "to_lane_id": "R_M5_M1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_1_TO_R_M5_M1_2",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_1",
+      "to_road_id": "R_M5_M1",
+      "to_lane_id": "R_M5_M1_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_1_TO_R_M5_P4_1W_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_1",
+      "to_road_id": "R_M5_P4_1W",
+      "to_lane_id": "R_M5_P4_1W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G4_IN_1_TO_R_M5_M4_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_G4_IN",
+      "from_lane_id": "R_G4_IN_1",
+      "to_road_id": "R_M5_M4",
+      "to_lane_id": "R_M5_M4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G5_IN_0_TO_R_P6_M6_0",
+      "junction_id": "J_P6",
+      "from_road_id": "R_G5_IN",
+      "from_lane_id": "R_G5_IN_0",
+      "to_road_id": "R_P6_M6",
+      "to_lane_id": "R_P6_M6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G5_IN_0_TO_R_P6_M5_0",
+      "junction_id": "J_P6",
+      "from_road_id": "R_G5_IN",
+      "from_lane_id": "R_G5_IN_0",
+      "to_road_id": "R_P6_M5",
+      "to_lane_id": "R_P6_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G5_IN_1_TO_R_P6_M5_1",
+      "junction_id": "J_P6",
+      "from_road_id": "R_G5_IN",
+      "from_lane_id": "R_G5_IN_1",
+      "to_road_id": "R_P6_M5",
+      "to_lane_id": "R_P6_M5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G6_IN_0_TO_R_M6_M7_0",
+      "junction_id": "J_M6",
+      "from_road_id": "R_G6_IN",
+      "from_lane_id": "R_G6_IN_0",
+      "to_road_id": "R_M6_M7",
+      "to_lane_id": "R_M6_M7_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G6_IN_0_TO_R_M6_P6_0",
+      "junction_id": "J_M6",
+      "from_road_id": "R_G6_IN",
+      "from_lane_id": "R_G6_IN_0",
+      "to_road_id": "R_M6_P6",
+      "to_lane_id": "R_M6_P6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G6_IN_1_TO_R_M6_P6_1",
+      "junction_id": "J_M6",
+      "from_road_id": "R_G6_IN",
+      "from_lane_id": "R_G6_IN_1",
+      "to_road_id": "R_M6_P6",
+      "to_lane_id": "R_M6_P6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G7_IN_0_TO_R_M7_M8_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_G7_IN",
+      "from_lane_id": "R_G7_IN_0",
+      "to_road_id": "R_M7_M8",
+      "to_lane_id": "R_M7_M8_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G7_IN_0_TO_R_M7_M1_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_G7_IN",
+      "from_lane_id": "R_G7_IN_0",
+      "to_road_id": "R_M7_M1",
+      "to_lane_id": "R_M7_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G7_IN_1_TO_R_M7_M1_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_G7_IN",
+      "from_lane_id": "R_G7_IN_1",
+      "to_road_id": "R_M7_M1",
+      "to_lane_id": "R_M7_M1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G7_IN_1_TO_R_M7_M6_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_G7_IN",
+      "from_lane_id": "R_G7_IN_1",
+      "to_road_id": "R_M7_M6",
+      "to_lane_id": "R_M7_M6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G8_IN_0_TO_R_M8_M2_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_G8_IN",
+      "from_lane_id": "R_G8_IN_0",
+      "to_road_id": "R_M8_M2",
+      "to_lane_id": "R_M8_M2_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G8_IN_0_TO_R_M8_M7_0",
+      "junction_id": "J_M8",
+      "from_road_id": "R_G8_IN",
+      "from_lane_id": "R_G8_IN_0",
+      "to_road_id": "R_M8_M7",
+      "to_lane_id": "R_M8_M7_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_G8_IN_1_TO_R_M8_M7_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_G8_IN",
+      "from_lane_id": "R_G8_IN_1",
+      "to_road_id": "R_M8_M7",
+      "to_lane_id": "R_M8_M7_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M1_0_TO_R_M1_P1_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M2_M1",
+      "from_lane_id": "R_M2_M1_0",
+      "to_road_id": "R_M1_P1",
+      "to_lane_id": "R_M1_P1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M1_0_TO_R_M1_M5_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M2_M1",
+      "from_lane_id": "R_M2_M1_0",
+      "to_road_id": "R_M1_M5",
+      "to_lane_id": "R_M1_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M1_1_TO_R_M1_M5_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M2_M1",
+      "from_lane_id": "R_M2_M1_1",
+      "to_road_id": "R_M1_M5",
+      "to_lane_id": "R_M1_M5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M1_2_TO_R_M1_M5_2",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M2_M1",
+      "from_lane_id": "R_M2_M1_2",
+      "to_road_id": "R_M1_M5",
+      "to_lane_id": "R_M1_M5_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M1_2_TO_R_M1_M7_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M2_M1",
+      "from_lane_id": "R_M2_M1_2",
+      "to_road_id": "R_M1_M7",
+      "to_lane_id": "R_M1_M7_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M2_0_TO_R_M2_M8_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M1_M2",
+      "from_lane_id": "R_M1_M2_0",
+      "to_road_id": "R_M2_M8",
+      "to_lane_id": "R_M2_M8_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M2_0_TO_R_G1_OUT_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M1_M2",
+      "from_lane_id": "R_M1_M2_0",
+      "to_road_id": "R_G1_OUT",
+      "to_lane_id": "R_G1_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M2_1_TO_R_G1_OUT_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M1_M2",
+      "from_lane_id": "R_M1_M2_1",
+      "to_road_id": "R_G1_OUT",
+      "to_lane_id": "R_G1_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M2_2_TO_R_M2_P5_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M1_M2",
+      "from_lane_id": "R_M1_M2_2",
+      "to_road_id": "R_M2_P5",
+      "to_lane_id": "R_M2_P5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M5_0_TO_R_M5_P4_1W_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M1_M5",
+      "from_lane_id": "R_M1_M5_0",
+      "to_road_id": "R_M5_P4_1W",
+      "to_lane_id": "R_M5_P4_1W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M5_0_TO_R_M5_M4_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M1_M5",
+      "from_lane_id": "R_M1_M5_0",
+      "to_road_id": "R_M5_M4",
+      "to_lane_id": "R_M5_M4_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M5_0_TO_R_G4_OUT_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M1_M5",
+      "from_lane_id": "R_M1_M5_0",
+      "to_road_id": "R_G4_OUT",
+      "to_lane_id": "R_G4_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M5_1_TO_R_G4_OUT_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M1_M5",
+      "from_lane_id": "R_M1_M5_1",
+      "to_road_id": "R_G4_OUT",
+      "to_lane_id": "R_G4_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M5_2_TO_R_M5_P6_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M1_M5",
+      "from_lane_id": "R_M1_M5_2",
+      "to_road_id": "R_M5_P6",
+      "to_lane_id": "R_M5_P6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M1_0_TO_R_M1_M7_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M5_M1",
+      "from_lane_id": "R_M5_M1_0",
+      "to_road_id": "R_M1_M7",
+      "to_lane_id": "R_M1_M7_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M1_0_TO_R_M1_M2_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M5_M1",
+      "from_lane_id": "R_M5_M1_0",
+      "to_road_id": "R_M1_M2",
+      "to_lane_id": "R_M1_M2_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M1_1_TO_R_M1_M2_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M5_M1",
+      "from_lane_id": "R_M5_M1_1",
+      "to_road_id": "R_M1_M2",
+      "to_lane_id": "R_M1_M2_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M1_2_TO_R_M1_M2_2",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M5_M1",
+      "from_lane_id": "R_M5_M1_2",
+      "to_road_id": "R_M1_M2",
+      "to_lane_id": "R_M1_M2_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M1_2_TO_R_M1_P1_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M5_M1",
+      "from_lane_id": "R_M5_M1_2",
+      "to_road_id": "R_M1_P1",
+      "to_lane_id": "R_M1_P1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_P1_0_TO_R_RB_S_W_0",
+      "junction_id": "J_P1",
+      "from_road_id": "R_M1_P1",
+      "from_lane_id": "R_M1_P1_0",
+      "to_road_id": "R_RB_S_W",
+      "to_lane_id": "R_RB_S_W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_P1_1_TO_R_RB_S_W_1",
+      "junction_id": "J_P1",
+      "from_road_id": "R_M1_P1",
+      "from_lane_id": "R_M1_P1_1",
+      "to_road_id": "R_RB_S_W",
+      "to_lane_id": "R_RB_S_W_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P1_M1_0_TO_R_M1_M5_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_P1_M1",
+      "from_lane_id": "R_P1_M1_0",
+      "to_road_id": "R_M1_M5",
+      "to_lane_id": "R_M1_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P1_M1_0_TO_R_M1_M7_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_P1_M1",
+      "from_lane_id": "R_P1_M1_0",
+      "to_road_id": "R_M1_M7",
+      "to_lane_id": "R_M1_M7_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P1_M1_1_TO_R_M1_M7_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_P1_M1",
+      "from_lane_id": "R_P1_M1_1",
+      "to_road_id": "R_M1_M7",
+      "to_lane_id": "R_M1_M7_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P1_M1_1_TO_R_M1_M2_2",
+      "junction_id": "J_M1",
+      "from_road_id": "R_P1_M1",
+      "from_lane_id": "R_P1_M1_1",
+      "to_road_id": "R_M1_M2",
+      "to_lane_id": "R_M1_M2_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M7_0_TO_R_M7_M6_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M1_M7",
+      "from_lane_id": "R_M1_M7_0",
+      "to_road_id": "R_M7_M6",
+      "to_lane_id": "R_M7_M6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M7_0_TO_R_G7_OUT_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M1_M7",
+      "from_lane_id": "R_M1_M7_0",
+      "to_road_id": "R_G7_OUT",
+      "to_lane_id": "R_G7_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M7_1_TO_R_G7_OUT_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M1_M7",
+      "from_lane_id": "R_M1_M7_1",
+      "to_road_id": "R_G7_OUT",
+      "to_lane_id": "R_G7_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M1_M7_1_TO_R_M7_M8_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M1_M7",
+      "from_lane_id": "R_M1_M7_1",
+      "to_road_id": "R_M7_M8",
+      "to_lane_id": "R_M7_M8_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M1_0_TO_R_M1_M2_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M7_M1",
+      "from_lane_id": "R_M7_M1_0",
+      "to_road_id": "R_M1_M2",
+      "to_lane_id": "R_M1_M2_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M1_0_TO_R_M1_P1_0",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M7_M1",
+      "from_lane_id": "R_M7_M1_0",
+      "to_road_id": "R_M1_P1",
+      "to_lane_id": "R_M1_P1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M1_1_TO_R_M1_P1_1",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M7_M1",
+      "from_lane_id": "R_M7_M1_1",
+      "to_road_id": "R_M1_P1",
+      "to_lane_id": "R_M1_P1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M1_1_TO_R_M1_M5_2",
+      "junction_id": "J_M1",
+      "from_road_id": "R_M7_M1",
+      "from_lane_id": "R_M7_M1_1",
+      "to_road_id": "R_M1_M5",
+      "to_lane_id": "R_M1_M5_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_S_W_0_TO_R_P2_P5_0",
+      "junction_id": "J_P2",
+      "from_road_id": "R_RB_S_W",
+      "from_lane_id": "R_RB_S_W_0",
+      "to_road_id": "R_P2_P5",
+      "to_lane_id": "R_P2_P5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_S_W_0_TO_R_RB_W_N_0",
+      "junction_id": "J_P2",
+      "from_road_id": "R_RB_S_W",
+      "from_lane_id": "R_RB_S_W_0",
+      "to_road_id": "R_RB_W_N",
+      "to_lane_id": "R_RB_W_N_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_S_W_1_TO_R_RB_W_N_1",
+      "junction_id": "J_P2",
+      "from_road_id": "R_RB_S_W",
+      "from_lane_id": "R_RB_S_W_1",
+      "to_road_id": "R_RB_W_N",
+      "to_lane_id": "R_RB_W_N_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_W_N_0_TO_R_P3_M3_0",
+      "junction_id": "J_P3",
+      "from_road_id": "R_RB_W_N",
+      "from_lane_id": "R_RB_W_N_0",
+      "to_road_id": "R_P3_M3",
+      "to_lane_id": "R_P3_M3_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_W_N_0_TO_R_P3_M3_1",
+      "junction_id": "J_P3",
+      "from_road_id": "R_RB_W_N",
+      "from_lane_id": "R_RB_W_N_0",
+      "to_road_id": "R_P3_M3",
+      "to_lane_id": "R_P3_M3_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_W_N_0_TO_R_RB_N_E_0",
+      "junction_id": "J_P3",
+      "from_road_id": "R_RB_W_N",
+      "from_lane_id": "R_RB_W_N_0",
+      "to_road_id": "R_RB_N_E",
+      "to_lane_id": "R_RB_N_E_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_W_N_1_TO_R_RB_N_E_1",
+      "junction_id": "J_P3",
+      "from_road_id": "R_RB_W_N",
+      "from_lane_id": "R_RB_W_N_1",
+      "to_road_id": "R_RB_N_E",
+      "to_lane_id": "R_RB_N_E_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_N_E_0_TO_R_P4_M4_0",
+      "junction_id": "J_P4",
+      "from_road_id": "R_RB_N_E",
+      "from_lane_id": "R_RB_N_E_0",
+      "to_road_id": "R_P4_M4",
+      "to_lane_id": "R_P4_M4_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_N_E_0_TO_R_RB_E_S_0",
+      "junction_id": "J_P4",
+      "from_road_id": "R_RB_N_E",
+      "from_lane_id": "R_RB_N_E_0",
+      "to_road_id": "R_RB_E_S",
+      "to_lane_id": "R_RB_E_S_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_N_E_1_TO_R_RB_E_S_1",
+      "junction_id": "J_P4",
+      "from_road_id": "R_RB_N_E",
+      "from_lane_id": "R_RB_N_E_1",
+      "to_road_id": "R_RB_E_S",
+      "to_lane_id": "R_RB_E_S_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_E_S_0_TO_R_P1_M1_0",
+      "junction_id": "J_P1",
+      "from_road_id": "R_RB_E_S",
+      "from_lane_id": "R_RB_E_S_0",
+      "to_road_id": "R_P1_M1",
+      "to_lane_id": "R_P1_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_E_S_0_TO_R_P1_M1_1",
+      "junction_id": "J_P1",
+      "from_road_id": "R_RB_E_S",
+      "from_lane_id": "R_RB_E_S_0",
+      "to_road_id": "R_P1_M1",
+      "to_lane_id": "R_P1_M1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_E_S_0_TO_R_RB_S_W_0",
+      "junction_id": "J_P1",
+      "from_road_id": "R_RB_E_S",
+      "from_lane_id": "R_RB_E_S_0",
+      "to_road_id": "R_RB_S_W",
+      "to_lane_id": "R_RB_S_W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_RB_E_S_1_TO_R_RB_S_W_1",
+      "junction_id": "J_P1",
+      "from_road_id": "R_RB_E_S",
+      "from_lane_id": "R_RB_E_S_1",
+      "to_road_id": "R_RB_S_W",
+      "to_lane_id": "R_RB_S_W_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P2_P5_0_TO_R_P5_M8_1W_0",
+      "junction_id": "J_P5",
+      "from_road_id": "R_P2_P5",
+      "from_lane_id": "R_P2_P5_0",
+      "to_road_id": "R_P5_M8_1W",
+      "to_lane_id": "R_P5_M8_1W_0",
+      "allowed_classes": [
+        "car",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P2_P5_0_TO_R_P5_M2_0",
+      "junction_id": "J_P5",
+      "from_road_id": "R_P2_P5",
+      "from_lane_id": "R_P2_P5_0",
+      "to_road_id": "R_P5_M2",
+      "to_lane_id": "R_P5_M2_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P2_P5_0_TO_R_P5_M2_1",
+      "junction_id": "J_P5",
+      "from_road_id": "R_P2_P5",
+      "from_lane_id": "R_P2_P5_0",
+      "to_road_id": "R_P5_M2",
+      "to_lane_id": "R_P5_M2_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_P2_0_TO_R_RB_W_N_0",
+      "junction_id": "J_P2",
+      "from_road_id": "R_P5_P2",
+      "from_lane_id": "R_P5_P2_0",
+      "to_road_id": "R_RB_W_N",
+      "to_lane_id": "R_RB_W_N_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M2_0_TO_R_M2_M1_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_P5_M2",
+      "from_lane_id": "R_P5_M2_0",
+      "to_road_id": "R_M2_M1",
+      "to_lane_id": "R_M2_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M2_0_TO_R_M2_M8_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_P5_M2",
+      "from_lane_id": "R_P5_M2_0",
+      "to_road_id": "R_M2_M8",
+      "to_lane_id": "R_M2_M8_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M2_1_TO_R_M2_M8_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_P5_M2",
+      "from_lane_id": "R_P5_M2_1",
+      "to_road_id": "R_M2_M8",
+      "to_lane_id": "R_M2_M8_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M2_1_TO_R_G1_OUT_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_P5_M2",
+      "from_lane_id": "R_P5_M2_1",
+      "to_road_id": "R_G1_OUT",
+      "to_lane_id": "R_G1_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_P5_0_TO_R_P5_P2_0",
+      "junction_id": "J_P5",
+      "from_road_id": "R_M2_P5",
+      "from_lane_id": "R_M2_P5_0",
+      "to_road_id": "R_P5_P2",
+      "to_lane_id": "R_P5_P2_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_P5_1_TO_R_P5_M8_1W_0",
+      "junction_id": "J_P5",
+      "from_road_id": "R_M2_P5",
+      "from_lane_id": "R_M2_P5_1",
+      "to_road_id": "R_P5_M8_1W",
+      "to_lane_id": "R_P5_M8_1W_0",
+      "allowed_classes": [
+        "car",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P3_M3_0_TO_R_G2_OUT_0",
+      "junction_id": "J_M3",
+      "from_road_id": "R_P3_M3",
+      "from_lane_id": "R_P3_M3_0",
+      "to_road_id": "R_G2_OUT",
+      "to_lane_id": "R_G2_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P3_M3_1_TO_R_G2_OUT_1",
+      "junction_id": "J_M3",
+      "from_road_id": "R_P3_M3",
+      "from_lane_id": "R_P3_M3_1",
+      "to_road_id": "R_G2_OUT",
+      "to_lane_id": "R_G2_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P3_M3_1_TO_R_M3_M4_1",
+      "junction_id": "J_M3",
+      "from_road_id": "R_P3_M3",
+      "from_lane_id": "R_P3_M3_1",
+      "to_road_id": "R_M3_M4",
+      "to_lane_id": "R_M3_M4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_P3_0_TO_R_RB_N_E_0",
+      "junction_id": "J_P3",
+      "from_road_id": "R_M3_P3",
+      "from_lane_id": "R_M3_P3_0",
+      "to_road_id": "R_RB_N_E",
+      "to_lane_id": "R_RB_N_E_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_P3_1_TO_R_RB_N_E_1",
+      "junction_id": "J_P3",
+      "from_road_id": "R_M3_P3",
+      "from_lane_id": "R_M3_P3_1",
+      "to_road_id": "R_RB_N_E",
+      "to_lane_id": "R_RB_N_E_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_M4_0_TO_R_G3_OUT_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M3_M4",
+      "from_lane_id": "R_M3_M4_0",
+      "to_road_id": "R_G3_OUT",
+      "to_lane_id": "R_G3_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_M4_0_TO_R_M4_M5_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M3_M4",
+      "from_lane_id": "R_M3_M4_0",
+      "to_road_id": "R_M4_M5",
+      "to_lane_id": "R_M4_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_M4_1_TO_R_M4_M5_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M3_M4",
+      "from_lane_id": "R_M3_M4_1",
+      "to_road_id": "R_M4_M5",
+      "to_lane_id": "R_M4_M5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M3_M4_1_TO_R_M4_P4_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M3_M4",
+      "from_lane_id": "R_M3_M4_1",
+      "to_road_id": "R_M4_P4",
+      "to_lane_id": "R_M4_P4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M3_0_TO_R_M3_P3_0",
+      "junction_id": "J_M3",
+      "from_road_id": "R_M4_M3",
+      "from_lane_id": "R_M4_M3_0",
+      "to_road_id": "R_M3_P3",
+      "to_lane_id": "R_M3_P3_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M3_1_TO_R_G2_OUT_1",
+      "junction_id": "J_M3",
+      "from_road_id": "R_M4_M3",
+      "from_lane_id": "R_M4_M3_1",
+      "to_road_id": "R_G2_OUT",
+      "to_lane_id": "R_G2_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P4_M4_0_TO_R_M4_M3_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_P4_M4",
+      "from_lane_id": "R_P4_M4_0",
+      "to_road_id": "R_M4_M3",
+      "to_lane_id": "R_M4_M3_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P4_M4_0_TO_R_G3_OUT_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_P4_M4",
+      "from_lane_id": "R_P4_M4_0",
+      "to_road_id": "R_G3_OUT",
+      "to_lane_id": "R_G3_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P4_M4_1_TO_R_G3_OUT_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_P4_M4",
+      "from_lane_id": "R_P4_M4_1",
+      "to_road_id": "R_G3_OUT",
+      "to_lane_id": "R_G3_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P4_M4_1_TO_R_M4_M5_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_P4_M4",
+      "from_lane_id": "R_P4_M4_1",
+      "to_road_id": "R_M4_M5",
+      "to_lane_id": "R_M4_M5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_P4_0_TO_R_RB_E_S_0",
+      "junction_id": "J_P4",
+      "from_road_id": "R_M4_P4",
+      "from_lane_id": "R_M4_P4_0",
+      "to_road_id": "R_RB_E_S",
+      "to_lane_id": "R_RB_E_S_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_P4_1_TO_R_RB_E_S_1",
+      "junction_id": "J_P4",
+      "from_road_id": "R_M4_P4",
+      "from_lane_id": "R_M4_P4_1",
+      "to_road_id": "R_RB_E_S",
+      "to_lane_id": "R_RB_E_S_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M5_0_TO_R_G4_OUT_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M4_M5",
+      "from_lane_id": "R_M4_M5_0",
+      "to_road_id": "R_G4_OUT",
+      "to_lane_id": "R_G4_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M5_0_TO_R_M5_P6_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M4_M5",
+      "from_lane_id": "R_M4_M5_0",
+      "to_road_id": "R_M5_P6",
+      "to_lane_id": "R_M5_P6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M5_1_TO_R_M5_P6_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M4_M5",
+      "from_lane_id": "R_M4_M5_1",
+      "to_road_id": "R_M5_P6",
+      "to_lane_id": "R_M5_P6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M5_1_TO_R_M5_M1_2",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M4_M5",
+      "from_lane_id": "R_M4_M5_1",
+      "to_road_id": "R_M5_M1",
+      "to_lane_id": "R_M5_M1_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M4_M5_1_TO_R_M5_P4_1W_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_M4_M5",
+      "from_lane_id": "R_M4_M5_1",
+      "to_road_id": "R_M5_P4_1W",
+      "to_lane_id": "R_M5_P4_1W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M4_0_TO_R_M4_P4_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M5_M4",
+      "from_lane_id": "R_M5_M4_0",
+      "to_road_id": "R_M4_P4",
+      "to_lane_id": "R_M4_P4_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M4_0_TO_R_M4_M3_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M5_M4",
+      "from_lane_id": "R_M5_M4_0",
+      "to_road_id": "R_M4_M3",
+      "to_lane_id": "R_M4_M3_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M4_0_TO_R_G3_OUT_0",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M5_M4",
+      "from_lane_id": "R_M5_M4_0",
+      "to_road_id": "R_G3_OUT",
+      "to_lane_id": "R_G3_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_M4_1_TO_R_G3_OUT_1",
+      "junction_id": "J_M4",
+      "from_road_id": "R_M5_M4",
+      "from_lane_id": "R_M5_M4_1",
+      "to_road_id": "R_G3_OUT",
+      "to_lane_id": "R_G3_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_P6_0_TO_R_G5_OUT_0",
+      "junction_id": "J_P6",
+      "from_road_id": "R_M5_P6",
+      "from_lane_id": "R_M5_P6_0",
+      "to_road_id": "R_G5_OUT",
+      "to_lane_id": "R_G5_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_P6_1_TO_R_G5_OUT_1",
+      "junction_id": "J_P6",
+      "from_road_id": "R_M5_P6",
+      "from_lane_id": "R_M5_P6_1",
+      "to_road_id": "R_G5_OUT",
+      "to_lane_id": "R_G5_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_P6_1_TO_R_P6_M6_1",
+      "junction_id": "J_P6",
+      "from_road_id": "R_M5_P6",
+      "from_lane_id": "R_M5_P6_1",
+      "to_road_id": "R_P6_M6",
+      "to_lane_id": "R_P6_M6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M5_0_TO_R_M5_M1_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_P6_M5",
+      "from_lane_id": "R_P6_M5_0",
+      "to_road_id": "R_M5_M1",
+      "to_lane_id": "R_M5_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M5_0_TO_R_M5_P4_1W_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_P6_M5",
+      "from_lane_id": "R_P6_M5_0",
+      "to_road_id": "R_M5_P4_1W",
+      "to_lane_id": "R_M5_P4_1W_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M5_0_TO_R_M5_M4_0",
+      "junction_id": "J_M5",
+      "from_road_id": "R_P6_M5",
+      "from_lane_id": "R_P6_M5_0",
+      "to_road_id": "R_M5_M4",
+      "to_lane_id": "R_M5_M4_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M5_1_TO_R_M5_M4_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_P6_M5",
+      "from_lane_id": "R_P6_M5_1",
+      "to_road_id": "R_M5_M4",
+      "to_lane_id": "R_M5_M4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M5_1_TO_R_G4_OUT_1",
+      "junction_id": "J_M5",
+      "from_road_id": "R_P6_M5",
+      "from_lane_id": "R_P6_M5_1",
+      "to_road_id": "R_G4_OUT",
+      "to_lane_id": "R_G4_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M6_0_TO_R_G6_OUT_0",
+      "junction_id": "J_M6",
+      "from_road_id": "R_P6_M6",
+      "from_lane_id": "R_P6_M6_0",
+      "to_road_id": "R_G6_OUT",
+      "to_lane_id": "R_G6_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M6_1_TO_R_G6_OUT_1",
+      "junction_id": "J_M6",
+      "from_road_id": "R_P6_M6",
+      "from_lane_id": "R_P6_M6_1",
+      "to_road_id": "R_G6_OUT",
+      "to_lane_id": "R_G6_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P6_M6_1_TO_R_M6_M7_1",
+      "junction_id": "J_M6",
+      "from_road_id": "R_P6_M6",
+      "from_lane_id": "R_P6_M6_1",
+      "to_road_id": "R_M6_M7",
+      "to_lane_id": "R_M6_M7_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_P6_0_TO_R_P6_M5_0",
+      "junction_id": "J_P6",
+      "from_road_id": "R_M6_P6",
+      "from_lane_id": "R_M6_P6_0",
+      "to_road_id": "R_P6_M5",
+      "to_lane_id": "R_P6_M5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_P6_1_TO_R_G5_OUT_1",
+      "junction_id": "J_P6",
+      "from_road_id": "R_M6_P6",
+      "from_lane_id": "R_M6_P6_1",
+      "to_road_id": "R_G5_OUT",
+      "to_lane_id": "R_G5_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_M7_0_TO_R_G7_OUT_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M6_M7",
+      "from_lane_id": "R_M6_M7_0",
+      "to_road_id": "R_G7_OUT",
+      "to_lane_id": "R_G7_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_M7_0_TO_R_M7_M8_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M6_M7",
+      "from_lane_id": "R_M6_M7_0",
+      "to_road_id": "R_M7_M8",
+      "to_lane_id": "R_M7_M8_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_M7_1_TO_R_M7_M8_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M6_M7",
+      "from_lane_id": "R_M6_M7_1",
+      "to_road_id": "R_M7_M8",
+      "to_lane_id": "R_M7_M8_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M6_M7_1_TO_R_M7_M1_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M6_M7",
+      "from_lane_id": "R_M6_M7_1",
+      "to_road_id": "R_M7_M1",
+      "to_lane_id": "R_M7_M1_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M6_0_TO_R_M6_P6_0",
+      "junction_id": "J_M6",
+      "from_road_id": "R_M7_M6",
+      "from_lane_id": "R_M7_M6_0",
+      "to_road_id": "R_M6_P6",
+      "to_lane_id": "R_M6_P6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M6_1_TO_R_M6_P6_1",
+      "junction_id": "J_M6",
+      "from_road_id": "R_M7_M6",
+      "from_lane_id": "R_M7_M6_1",
+      "to_road_id": "R_M6_P6",
+      "to_lane_id": "R_M6_P6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M6_1_TO_R_G6_OUT_1",
+      "junction_id": "J_M6",
+      "from_road_id": "R_M7_M6",
+      "from_lane_id": "R_M7_M6_1",
+      "to_road_id": "R_G6_OUT",
+      "to_lane_id": "R_G6_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M8_0_TO_R_G8_OUT_0",
+      "junction_id": "J_M8",
+      "from_road_id": "R_M7_M8",
+      "from_lane_id": "R_M7_M8_0",
+      "to_road_id": "R_G8_OUT",
+      "to_lane_id": "R_G8_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M8_1_TO_R_G8_OUT_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_M7_M8",
+      "from_lane_id": "R_M7_M8_1",
+      "to_road_id": "R_G8_OUT",
+      "to_lane_id": "R_G8_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M7_M8_1_TO_R_M8_M2_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_M7_M8",
+      "from_lane_id": "R_M7_M8_1",
+      "to_road_id": "R_M8_M2",
+      "to_lane_id": "R_M8_M2_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M7_0_TO_R_M7_M1_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M8_M7",
+      "from_lane_id": "R_M8_M7_0",
+      "to_road_id": "R_M7_M1",
+      "to_lane_id": "R_M7_M1_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M7_0_TO_R_M7_M6_0",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M8_M7",
+      "from_lane_id": "R_M8_M7_0",
+      "to_road_id": "R_M7_M6",
+      "to_lane_id": "R_M7_M6_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M7_1_TO_R_M7_M6_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M8_M7",
+      "from_lane_id": "R_M8_M7_1",
+      "to_road_id": "R_M7_M6",
+      "to_lane_id": "R_M7_M6_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M7_1_TO_R_G7_OUT_1",
+      "junction_id": "J_M7",
+      "from_road_id": "R_M8_M7",
+      "from_lane_id": "R_M8_M7_1",
+      "to_road_id": "R_G7_OUT",
+      "to_lane_id": "R_G7_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M2_0_TO_R_G1_OUT_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M8_M2",
+      "from_lane_id": "R_M8_M2_0",
+      "to_road_id": "R_G1_OUT",
+      "to_lane_id": "R_G1_OUT_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M2_0_TO_R_M2_P5_0",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M8_M2",
+      "from_lane_id": "R_M8_M2_0",
+      "to_road_id": "R_M2_P5",
+      "to_lane_id": "R_M2_P5_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M2_1_TO_R_M2_P5_1",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M8_M2",
+      "from_lane_id": "R_M8_M2_1",
+      "to_road_id": "R_M2_P5",
+      "to_lane_id": "R_M2_P5_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M8_M2_1_TO_R_M2_M1_2",
+      "junction_id": "J_M2",
+      "from_road_id": "R_M8_M2",
+      "from_lane_id": "R_M8_M2_1",
+      "to_road_id": "R_M2_M1",
+      "to_lane_id": "R_M2_M1_2",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M8_0_TO_R_M8_M7_0",
+      "junction_id": "J_M8",
+      "from_road_id": "R_M2_M8",
+      "from_lane_id": "R_M2_M8_0",
+      "to_road_id": "R_M8_M7",
+      "to_lane_id": "R_M8_M7_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M2_M8_1_TO_R_G8_OUT_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_M2_M8",
+      "from_lane_id": "R_M2_M8_1",
+      "to_road_id": "R_G8_OUT",
+      "to_lane_id": "R_G8_OUT_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "lorry",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_P4_1W_0_TO_R_RB_E_S_0",
+      "junction_id": "J_P4",
+      "from_road_id": "R_M5_P4_1W",
+      "from_lane_id": "R_M5_P4_1W_0",
+      "to_road_id": "R_RB_E_S",
+      "to_lane_id": "R_RB_E_S_0",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_M5_P4_1W_0_TO_R_P4_M4_1",
+      "junction_id": "J_P4",
+      "from_road_id": "R_M5_P4_1W",
+      "from_lane_id": "R_M5_P4_1W_0",
+      "to_road_id": "R_P4_M4",
+      "to_lane_id": "R_P4_M4_1",
+      "allowed_classes": [
+        "car",
+        "bus",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M8_1W_0_TO_R_M8_M2_0",
+      "junction_id": "J_M8",
+      "from_road_id": "R_P5_M8_1W",
+      "from_lane_id": "R_P5_M8_1W_0",
+      "to_road_id": "R_M8_M2",
+      "to_lane_id": "R_M8_M2_0",
+      "allowed_classes": [
+        "car",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M8_1W_0_TO_R_M8_M7_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_P5_M8_1W",
+      "from_lane_id": "R_P5_M8_1W_0",
+      "to_road_id": "R_M8_M7",
+      "to_lane_id": "R_M8_M7_1",
+      "allowed_classes": [
+        "car",
+        "police",
+        "ambulance"
+      ]
+    },
+    {
+      "movement_id": "M_R_P5_M8_1W_0_TO_R_G8_OUT_1",
+      "junction_id": "J_M8",
+      "from_road_id": "R_P5_M8_1W",
+      "from_lane_id": "R_P5_M8_1W_0",
+      "to_road_id": "R_G8_OUT",
+      "to_lane_id": "R_G8_OUT_1",
+      "allowed_classes": [
+        "car",
+        "police",
+        "ambulance"
+      ]
+    }
+  ],
+  "signal_groups": [
+    {
+      "junction_id": "J_M1",
+      "phases": [
+        {
+          "phase_id": "J_M1_P0",
+          "movement_ids": [
+            "M_R_M2_M1_0_TO_R_M1_M5_0",
+            "M_R_M2_M1_0_TO_R_M1_P1_0",
+            "M_R_M2_M1_1_TO_R_M1_M5_1",
+            "M_R_M2_M1_2_TO_R_M1_M5_2",
+            "M_R_M2_M1_2_TO_R_M1_M7_1",
+            "M_R_M5_M1_0_TO_R_M1_M2_0",
+            "M_R_M5_M1_0_TO_R_M1_M7_0",
+            "M_R_M5_M1_1_TO_R_M1_M2_1",
+            "M_R_M5_M1_2_TO_R_M1_M2_2",
+            "M_R_M5_M1_2_TO_R_M1_P1_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M1_P1",
+          "movement_ids": [
+            "M_R_M7_M1_0_TO_R_M1_M2_0",
+            "M_R_M7_M1_0_TO_R_M1_P1_0",
+            "M_R_M7_M1_1_TO_R_M1_M5_2",
+            "M_R_M7_M1_1_TO_R_M1_P1_1",
+            "M_R_P1_M1_0_TO_R_M1_M5_0",
+            "M_R_P1_M1_0_TO_R_M1_M7_0",
+            "M_R_P1_M1_1_TO_R_M1_M2_2",
+            "M_R_P1_M1_1_TO_R_M1_M7_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M1_P0",
+          "to_phase_id": "J_M1_P1"
+        },
+        {
+          "from_phase_id": "J_M1_P1",
+          "to_phase_id": "J_M1_P0"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M2",
+      "phases": [
+        {
+          "phase_id": "J_M2_P0",
+          "movement_ids": [
+            "M_R_G1_IN_0_TO_R_M2_M1_0",
+            "M_R_G1_IN_0_TO_R_M2_P5_0",
+            "M_R_G1_IN_1_TO_R_M2_M1_1",
+            "M_R_G1_IN_1_TO_R_M2_M1_2",
+            "M_R_G1_IN_1_TO_R_M2_M8_1",
+            "M_R_M1_M2_0_TO_R_G1_OUT_0",
+            "M_R_M1_M2_0_TO_R_M2_M8_0",
+            "M_R_M1_M2_1_TO_R_G1_OUT_1",
+            "M_R_M1_M2_2_TO_R_M2_P5_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 37.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M2_P1",
+          "movement_ids": [
+            "M_R_G1_IN_1_TO_R_M2_M8_1",
+            "M_R_M1_M2_2_TO_R_M2_P5_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M2_P2",
+          "movement_ids": [
+            "M_R_G1_IN_1_TO_R_M2_M8_1",
+            "M_R_M1_M2_2_TO_R_M2_P5_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M2_P3",
+          "movement_ids": [
+            "M_R_M8_M2_0_TO_R_G1_OUT_0",
+            "M_R_M8_M2_0_TO_R_M2_P5_0",
+            "M_R_M8_M2_1_TO_R_M2_M1_2",
+            "M_R_M8_M2_1_TO_R_M2_P5_1",
+            "M_R_P5_M2_0_TO_R_M2_M1_0",
+            "M_R_P5_M2_0_TO_R_M2_M8_0",
+            "M_R_P5_M2_1_TO_R_G1_OUT_1",
+            "M_R_P5_M2_1_TO_R_M2_M8_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 36.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M2_P0",
+          "to_phase_id": "J_M2_P1"
+        },
+        {
+          "from_phase_id": "J_M2_P0",
+          "to_phase_id": "J_M2_P2"
+        },
+        {
+          "from_phase_id": "J_M2_P0",
+          "to_phase_id": "J_M2_P3"
+        },
+        {
+          "from_phase_id": "J_M2_P1",
+          "to_phase_id": "J_M2_P0"
+        },
+        {
+          "from_phase_id": "J_M2_P1",
+          "to_phase_id": "J_M2_P2"
+        },
+        {
+          "from_phase_id": "J_M2_P1",
+          "to_phase_id": "J_M2_P3"
+        },
+        {
+          "from_phase_id": "J_M2_P2",
+          "to_phase_id": "J_M2_P0"
+        },
+        {
+          "from_phase_id": "J_M2_P2",
+          "to_phase_id": "J_M2_P1"
+        },
+        {
+          "from_phase_id": "J_M2_P2",
+          "to_phase_id": "J_M2_P3"
+        },
+        {
+          "from_phase_id": "J_M2_P3",
+          "to_phase_id": "J_M2_P0"
+        },
+        {
+          "from_phase_id": "J_M2_P3",
+          "to_phase_id": "J_M2_P1"
+        },
+        {
+          "from_phase_id": "J_M2_P3",
+          "to_phase_id": "J_M2_P2"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M3",
+      "phases": [
+        {
+          "phase_id": "J_M3_P0",
+          "movement_ids": [
+            "M_R_G2_IN_0_TO_R_M3_M4_0",
+            "M_R_G2_IN_0_TO_R_M3_P3_0",
+            "M_R_G2_IN_1_TO_R_M3_P3_1",
+            "M_R_P3_M3_0_TO_R_G2_OUT_0",
+            "M_R_P3_M3_1_TO_R_G2_OUT_1",
+            "M_R_P3_M3_1_TO_R_M3_M4_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M3_P1",
+          "movement_ids": [
+            "M_R_G2_IN_0_TO_R_M3_M4_0",
+            "M_R_M4_M3_0_TO_R_M3_P3_0",
+            "M_R_M4_M3_1_TO_R_G2_OUT_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M3_P0",
+          "to_phase_id": "J_M3_P1"
+        },
+        {
+          "from_phase_id": "J_M3_P1",
+          "to_phase_id": "J_M3_P0"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M4",
+      "phases": [
+        {
+          "phase_id": "J_M4_P0",
+          "movement_ids": [
+            "M_R_G3_IN_0_TO_R_M4_M5_0",
+            "M_R_G3_IN_1_TO_R_M4_M3_1",
+            "M_R_G3_IN_1_TO_R_M4_M5_1",
+            "M_R_G3_IN_1_TO_R_M4_P4_1",
+            "M_R_M5_M4_0_TO_R_G3_OUT_0",
+            "M_R_M5_M4_0_TO_R_M4_M3_1",
+            "M_R_M5_M4_0_TO_R_M4_P4_0",
+            "M_R_M5_M4_1_TO_R_G3_OUT_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 23.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M4_P1",
+          "movement_ids": [
+            "M_R_G3_IN_0_TO_R_M4_M5_0",
+            "M_R_G3_IN_1_TO_R_M4_M3_1",
+            "M_R_G3_IN_1_TO_R_M4_M5_1",
+            "M_R_G3_IN_1_TO_R_M4_P4_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M4_P2",
+          "movement_ids": [
+            "M_R_G3_IN_0_TO_R_M4_M5_0",
+            "M_R_G3_IN_1_TO_R_M4_M3_1",
+            "M_R_G3_IN_1_TO_R_M4_M5_1",
+            "M_R_G3_IN_1_TO_R_M4_P4_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M4_P3",
+          "movement_ids": [
+            "M_R_M5_M4_0_TO_R_M4_P4_0",
+            "M_R_P4_M4_0_TO_R_G3_OUT_0",
+            "M_R_P4_M4_0_TO_R_M4_M3_0",
+            "M_R_P4_M4_1_TO_R_G3_OUT_1",
+            "M_R_P4_M4_1_TO_R_M4_M5_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 23.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M4_P4",
+          "movement_ids": [
+            "M_R_M3_M4_0_TO_R_G3_OUT_0",
+            "M_R_M3_M4_0_TO_R_M4_M5_0",
+            "M_R_M3_M4_1_TO_R_M4_M5_1",
+            "M_R_M3_M4_1_TO_R_M4_P4_1",
+            "M_R_P4_M4_0_TO_R_M4_M3_0"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 23.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M4_P0",
+          "to_phase_id": "J_M4_P1"
+        },
+        {
+          "from_phase_id": "J_M4_P0",
+          "to_phase_id": "J_M4_P2"
+        },
+        {
+          "from_phase_id": "J_M4_P0",
+          "to_phase_id": "J_M4_P3"
+        },
+        {
+          "from_phase_id": "J_M4_P0",
+          "to_phase_id": "J_M4_P4"
+        },
+        {
+          "from_phase_id": "J_M4_P1",
+          "to_phase_id": "J_M4_P0"
+        },
+        {
+          "from_phase_id": "J_M4_P1",
+          "to_phase_id": "J_M4_P2"
+        },
+        {
+          "from_phase_id": "J_M4_P1",
+          "to_phase_id": "J_M4_P3"
+        },
+        {
+          "from_phase_id": "J_M4_P1",
+          "to_phase_id": "J_M4_P4"
+        },
+        {
+          "from_phase_id": "J_M4_P2",
+          "to_phase_id": "J_M4_P0"
+        },
+        {
+          "from_phase_id": "J_M4_P2",
+          "to_phase_id": "J_M4_P1"
+        },
+        {
+          "from_phase_id": "J_M4_P2",
+          "to_phase_id": "J_M4_P3"
+        },
+        {
+          "from_phase_id": "J_M4_P2",
+          "to_phase_id": "J_M4_P4"
+        },
+        {
+          "from_phase_id": "J_M4_P3",
+          "to_phase_id": "J_M4_P0"
+        },
+        {
+          "from_phase_id": "J_M4_P3",
+          "to_phase_id": "J_M4_P1"
+        },
+        {
+          "from_phase_id": "J_M4_P3",
+          "to_phase_id": "J_M4_P2"
+        },
+        {
+          "from_phase_id": "J_M4_P3",
+          "to_phase_id": "J_M4_P4"
+        },
+        {
+          "from_phase_id": "J_M4_P4",
+          "to_phase_id": "J_M4_P0"
+        },
+        {
+          "from_phase_id": "J_M4_P4",
+          "to_phase_id": "J_M4_P1"
+        },
+        {
+          "from_phase_id": "J_M4_P4",
+          "to_phase_id": "J_M4_P2"
+        },
+        {
+          "from_phase_id": "J_M4_P4",
+          "to_phase_id": "J_M4_P3"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M5",
+      "phases": [
+        {
+          "phase_id": "J_M5_P0",
+          "movement_ids": [
+            "M_R_G4_IN_0_TO_R_M5_M1_0",
+            "M_R_G4_IN_0_TO_R_M5_P6_0",
+            "M_R_G4_IN_1_TO_R_M5_M1_1",
+            "M_R_G4_IN_1_TO_R_M5_M1_2",
+            "M_R_G4_IN_1_TO_R_M5_M4_1",
+            "M_R_G4_IN_1_TO_R_M5_P4_1W_0",
+            "M_R_M1_M5_0_TO_R_G4_OUT_0",
+            "M_R_M1_M5_0_TO_R_M5_M4_0",
+            "M_R_M1_M5_0_TO_R_M5_P4_1W_0",
+            "M_R_M1_M5_1_TO_R_G4_OUT_1",
+            "M_R_M1_M5_2_TO_R_M5_P6_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 37.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M5_P1",
+          "movement_ids": [
+            "M_R_G4_IN_1_TO_R_M5_M4_1",
+            "M_R_G4_IN_1_TO_R_M5_P4_1W_0",
+            "M_R_M1_M5_2_TO_R_M5_P6_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M5_P2",
+          "movement_ids": [
+            "M_R_G4_IN_1_TO_R_M5_M4_1",
+            "M_R_G4_IN_1_TO_R_M5_P4_1W_0",
+            "M_R_M1_M5_2_TO_R_M5_P6_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 10.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M5_P3",
+          "movement_ids": [
+            "M_R_M4_M5_0_TO_R_G4_OUT_0",
+            "M_R_M4_M5_0_TO_R_M5_P6_0",
+            "M_R_M4_M5_1_TO_R_M5_M1_2",
+            "M_R_M4_M5_1_TO_R_M5_P4_1W_0",
+            "M_R_M4_M5_1_TO_R_M5_P6_1",
+            "M_R_P6_M5_0_TO_R_M5_M1_0",
+            "M_R_P6_M5_0_TO_R_M5_M4_0",
+            "M_R_P6_M5_0_TO_R_M5_P4_1W_0",
+            "M_R_P6_M5_1_TO_R_G4_OUT_1",
+            "M_R_P6_M5_1_TO_R_M5_M4_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 36.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M5_P0",
+          "to_phase_id": "J_M5_P1"
+        },
+        {
+          "from_phase_id": "J_M5_P0",
+          "to_phase_id": "J_M5_P2"
+        },
+        {
+          "from_phase_id": "J_M5_P0",
+          "to_phase_id": "J_M5_P3"
+        },
+        {
+          "from_phase_id": "J_M5_P1",
+          "to_phase_id": "J_M5_P0"
+        },
+        {
+          "from_phase_id": "J_M5_P1",
+          "to_phase_id": "J_M5_P2"
+        },
+        {
+          "from_phase_id": "J_M5_P1",
+          "to_phase_id": "J_M5_P3"
+        },
+        {
+          "from_phase_id": "J_M5_P2",
+          "to_phase_id": "J_M5_P0"
+        },
+        {
+          "from_phase_id": "J_M5_P2",
+          "to_phase_id": "J_M5_P1"
+        },
+        {
+          "from_phase_id": "J_M5_P2",
+          "to_phase_id": "J_M5_P3"
+        },
+        {
+          "from_phase_id": "J_M5_P3",
+          "to_phase_id": "J_M5_P0"
+        },
+        {
+          "from_phase_id": "J_M5_P3",
+          "to_phase_id": "J_M5_P1"
+        },
+        {
+          "from_phase_id": "J_M5_P3",
+          "to_phase_id": "J_M5_P2"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M6",
+      "phases": [
+        {
+          "phase_id": "J_M6_P0",
+          "movement_ids": [
+            "M_R_G6_IN_0_TO_R_M6_M7_0",
+            "M_R_G6_IN_0_TO_R_M6_P6_0",
+            "M_R_G6_IN_1_TO_R_M6_P6_1",
+            "M_R_P6_M6_0_TO_R_G6_OUT_0",
+            "M_R_P6_M6_1_TO_R_G6_OUT_1",
+            "M_R_P6_M6_1_TO_R_M6_M7_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M6_P1",
+          "movement_ids": [
+            "M_R_G6_IN_0_TO_R_M6_M7_0",
+            "M_R_M7_M6_0_TO_R_M6_P6_0",
+            "M_R_M7_M6_1_TO_R_G6_OUT_1",
+            "M_R_M7_M6_1_TO_R_M6_P6_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M6_P0",
+          "to_phase_id": "J_M6_P1"
+        },
+        {
+          "from_phase_id": "J_M6_P1",
+          "to_phase_id": "J_M6_P0"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M7",
+      "phases": [
+        {
+          "phase_id": "J_M7_P0",
+          "movement_ids": [
+            "M_R_G7_IN_0_TO_R_M7_M1_0",
+            "M_R_G7_IN_0_TO_R_M7_M8_0",
+            "M_R_G7_IN_1_TO_R_M7_M1_1",
+            "M_R_G7_IN_1_TO_R_M7_M6_1",
+            "M_R_M1_M7_0_TO_R_G7_OUT_0",
+            "M_R_M1_M7_0_TO_R_M7_M6_0",
+            "M_R_M1_M7_1_TO_R_G7_OUT_1",
+            "M_R_M1_M7_1_TO_R_M7_M8_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M7_P1",
+          "movement_ids": [
+            "M_R_M6_M7_0_TO_R_G7_OUT_0",
+            "M_R_M6_M7_0_TO_R_M7_M8_0",
+            "M_R_M6_M7_1_TO_R_M7_M1_1",
+            "M_R_M6_M7_1_TO_R_M7_M8_1",
+            "M_R_M8_M7_0_TO_R_M7_M1_0",
+            "M_R_M8_M7_0_TO_R_M7_M6_0",
+            "M_R_M8_M7_1_TO_R_G7_OUT_1",
+            "M_R_M8_M7_1_TO_R_M7_M6_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 41.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M7_P0",
+          "to_phase_id": "J_M7_P1"
+        },
+        {
+          "from_phase_id": "J_M7_P1",
+          "to_phase_id": "J_M7_P0"
+        }
+      ]
+    },
+    {
+      "junction_id": "J_M8",
+      "phases": [
+        {
+          "phase_id": "J_M8_P0",
+          "movement_ids": [
+            "M_R_G8_IN_0_TO_R_M8_M2_1",
+            "M_R_G8_IN_0_TO_R_M8_M7_0",
+            "M_R_G8_IN_1_TO_R_M8_M7_1",
+            "M_R_M7_M8_0_TO_R_G8_OUT_0",
+            "M_R_M7_M8_1_TO_R_G8_OUT_1",
+            "M_R_M7_M8_1_TO_R_M8_M2_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 24.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M8_P1",
+          "movement_ids": [
+            "M_R_P5_M8_1W_0_TO_R_G8_OUT_1",
+            "M_R_P5_M8_1W_0_TO_R_M8_M2_0",
+            "M_R_P5_M8_1W_0_TO_R_M8_M7_1"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 25.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        },
+        {
+          "phase_id": "J_M8_P2",
+          "movement_ids": [
+            "M_R_M2_M8_0_TO_R_M8_M7_0",
+            "M_R_M2_M8_1_TO_R_G8_OUT_1",
+            "M_R_P5_M8_1W_0_TO_R_M8_M2_0"
+          ],
+          "min_green_s": 8.0,
+          "max_green_s": 90.0,
+          "default_green_s": 25.0,
+          "yellow_s": 3.0,
+          "all_red_s": 1.0
+        }
+      ],
+      "valid_transitions": [
+        {
+          "from_phase_id": "J_M8_P0",
+          "to_phase_id": "J_M8_P1"
+        },
+        {
+          "from_phase_id": "J_M8_P0",
+          "to_phase_id": "J_M8_P2"
+        },
+        {
+          "from_phase_id": "J_M8_P1",
+          "to_phase_id": "J_M8_P0"
+        },
+        {
+          "from_phase_id": "J_M8_P1",
+          "to_phase_id": "J_M8_P2"
+        },
+        {
+          "from_phase_id": "J_M8_P2",
+          "to_phase_id": "J_M8_P0"
+        },
+        {
+          "from_phase_id": "J_M8_P2",
+          "to_phase_id": "J_M8_P1"
+        }
+      ]
+    }
+  ],
+  "entry_gateways": [
+    "R_G1_IN",
+    "R_G2_IN",
+    "R_G3_IN",
+    "R_G4_IN",
+    "R_G5_IN",
+    "R_G6_IN",
+    "R_G7_IN",
+    "R_G8_IN"
+  ],
+  "exit_gateways": [
+    "R_G1_OUT",
+    "R_G2_OUT",
+    "R_G3_OUT",
+    "R_G4_OUT",
+    "R_G5_OUT",
+    "R_G6_OUT",
+    "R_G7_OUT",
+    "R_G8_OUT"
+  ]
+}

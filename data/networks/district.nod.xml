@@ -1,0 +1,24 @@
+<nodes>
+  <node id="J_M1" x="0.00" y="0.00" type="traffic_light"/>
+  <node id="J_M2" x="-360.00" y="40.00" type="traffic_light"/>
+  <node id="J_M3" x="-280.00" y="420.00" type="traffic_light"/>
+  <node id="J_M4" x="320.00" y="380.00" type="traffic_light"/>
+  <node id="J_M5" x="410.00" y="-20.00" type="traffic_light"/>
+  <node id="J_M6" x="360.00" y="-410.00" type="traffic_light"/>
+  <node id="J_M7" x="-40.00" y="-430.00" type="traffic_light"/>
+  <node id="J_M8" x="-410.00" y="-350.00" type="traffic_light"/>
+  <node id="J_P1" x="-60.00" y="175.00" type="priority"/>
+  <node id="J_P2" x="-125.00" y="240.00" type="priority"/>
+  <node id="J_P3" x="-60.00" y="305.00" type="priority"/>
+  <node id="J_P4" x="5.00" y="240.00" type="priority"/>
+  <node id="J_P5" x="-320.00" y="210.00" type="priority"/>
+  <node id="J_P6" x="470.00" y="-210.00" type="priority"/>
+  <node id="J_G1" x="-720.00" y="60.00" type="priority"/>
+  <node id="J_G2" x="-320.00" y="720.00" type="priority"/>
+  <node id="J_G3" x="350.00" y="720.00" type="priority"/>
+  <node id="J_G4" x="720.00" y="-40.00" type="priority"/>
+  <node id="J_G5" x="720.00" y="-230.00" type="priority"/>
+  <node id="J_G6" x="420.00" y="-720.00" type="priority"/>
+  <node id="J_G7" x="-50.00" y="-720.00" type="priority"/>
+  <node id="J_G8" x="-700.00" y="-380.00" type="priority"/>
+</nodes>

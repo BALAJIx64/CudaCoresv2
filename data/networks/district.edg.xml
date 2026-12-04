@@ -1,0 +1,54 @@
+<edges>
+  <edge id="R_G1_IN" from="J_G1" to="J_M2" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G1_OUT" from="J_M2" to="J_G1" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G2_IN" from="J_G2" to="J_M3" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G2_OUT" from="J_M3" to="J_G2" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G3_IN" from="J_G3" to="J_M4" numLanes="2" speed="13.89" allow="passenger bus authority emergency"/>
+  <edge id="R_G3_OUT" from="J_M4" to="J_G3" numLanes="2" speed="13.89" allow="passenger bus authority emergency"/>
+  <edge id="R_G4_IN" from="J_G4" to="J_M5" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G4_OUT" from="J_M5" to="J_G4" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G5_IN" from="J_G5" to="J_P6" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G5_OUT" from="J_P6" to="J_G5" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G6_IN" from="J_G6" to="J_M6" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G6_OUT" from="J_M6" to="J_G6" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G7_IN" from="J_G7" to="J_M7" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G7_OUT" from="J_M7" to="J_G7" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G8_IN" from="J_G8" to="J_M8" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_G8_OUT" from="J_M8" to="J_G8" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency"/>
+  <edge id="R_M2_M1" from="J_M2" to="J_M1" numLanes="3" speed="13.89" allow="passenger bus truck authority emergency" shape="-360.00,40.00 -287.36,37.72 -215.05,32.59 -143.05,24.59 -71.36,13.72 0.00,0.00"/>
+  <edge id="R_M1_M2" from="J_M1" to="J_M2" numLanes="3" speed="13.89" allow="passenger bus truck authority emergency" shape="0.00,0.00 -71.36,13.72 -143.05,24.59 -215.05,32.59 -287.36,37.72 -360.00,40.00"/>
+  <edge id="R_M1_M5" from="J_M1" to="J_M5" numLanes="3" speed="13.89" allow="passenger bus truck authority emergency" shape="0.00,0.00 81.78,-8.47 163.67,-14.71 245.67,-18.71 327.78,-20.47 410.00,-20.00"/>
+  <edge id="R_M5_M1" from="J_M5" to="J_M1" numLanes="3" speed="13.89" allow="passenger bus truck authority emergency" shape="410.00,-20.00 327.78,-20.47 245.67,-18.71 163.67,-14.71 81.78,-8.47 0.00,0.00"/>
+  <edge id="R_M1_P1" from="J_M1" to="J_P1" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="0.00,0.00 -5.34,37.28 -14.01,73.42 -26.01,108.42 -41.34,142.28 -60.00,175.00"/>
+  <edge id="R_P1_M1" from="J_P1" to="J_M1" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-60.00,175.00 -41.34,142.28 -26.01,108.42 -14.01,73.42 -5.34,37.28 0.00,0.00"/>
+  <edge id="R_M1_M7" from="J_M1" to="J_M7" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="0.00,0.00 -1.63,-86.59 -6.44,-172.89 -14.44,-258.89 -25.63,-344.59 -40.00,-430.00"/>
+  <edge id="R_M7_M1" from="J_M7" to="J_M1" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-40.00,-430.00 -25.63,-344.59 -14.44,-258.89 -6.44,-172.89 -1.63,-86.59 0.00,0.00"/>
+  <edge id="R_RB_S_W" from="J_P1" to="J_P2" numLanes="2" speed="11.11" allow="passenger bus truck authority emergency" shape="-60.00,175.00 -80.09,178.18 -98.21,187.41 -112.59,201.79 -121.82,219.91 -125.00,240.00"/>
+  <edge id="R_RB_W_N" from="J_P2" to="J_P3" numLanes="2" speed="11.11" allow="passenger bus truck authority emergency" shape="-125.00,240.00 -121.82,260.09 -112.59,278.21 -98.21,292.59 -80.09,301.82 -60.00,305.00"/>
+  <edge id="R_RB_N_E" from="J_P3" to="J_P4" numLanes="2" speed="11.11" allow="passenger bus truck authority emergency" shape="-60.00,305.00 -39.91,301.82 -21.79,292.59 -7.41,278.21 1.82,260.09 5.00,240.00"/>
+  <edge id="R_RB_E_S" from="J_P4" to="J_P1" numLanes="2" speed="11.11" allow="passenger bus truck authority emergency" shape="5.00,240.00 1.82,219.91 -7.41,201.79 -21.79,187.41 -39.91,178.18 -60.00,175.00"/>
+  <edge id="R_P2_P5" from="J_P2" to="J_P5" numLanes="1" speed="8.33" allow="passenger bus authority emergency" shape="-125.00,240.00 -163.12,228.31 -201.69,219.46 -240.69,213.46 -280.12,210.31 -320.00,210.00"/>
+  <edge id="R_P5_P2" from="J_P5" to="J_P2" numLanes="1" speed="8.33" allow="passenger bus authority emergency" shape="-320.00,210.00 -280.12,210.31 -240.69,213.46 -201.69,219.46 -163.12,228.31 -125.00,240.00"/>
+  <edge id="R_P5_M2" from="J_P5" to="J_M2" numLanes="2" speed="11.11" allow="passenger bus authority emergency" shape="-320.00,210.00 -332.67,177.10 -343.01,143.65 -351.01,109.65 -356.67,75.10 -360.00,40.00"/>
+  <edge id="R_M2_P5" from="J_M2" to="J_P5" numLanes="2" speed="11.11" allow="passenger bus authority emergency" shape="-360.00,40.00 -356.67,75.10 -351.01,109.65 -343.01,143.65 -332.67,177.10 -320.00,210.00"/>
+  <edge id="R_P3_M3" from="J_P3" to="J_M3" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-60.00,305.00 -107.71,320.91 -153.56,340.37 -197.56,363.37 -239.71,389.91 -280.00,420.00"/>
+  <edge id="R_M3_P3" from="J_M3" to="J_P3" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-280.00,420.00 -239.71,389.91 -197.56,363.37 -153.56,340.37 -107.71,320.91 -60.00,305.00"/>
+  <edge id="R_M3_M4" from="J_M3" to="J_M4" numLanes="2" speed="13.89" allow="passenger bus authority emergency" shape="-280.00,420.00 -159.04,426.37 -38.56,425.55 81.44,417.55 200.96,402.37 320.00,380.00"/>
+  <edge id="R_M4_M3" from="J_M4" to="J_M3" numLanes="2" speed="13.89" allow="passenger bus authority emergency" shape="320.00,380.00 200.96,402.37 81.44,417.55 -38.56,425.55 -159.04,426.37 -280.00,420.00"/>
+  <edge id="R_P4_M4" from="J_P4" to="J_M4" numLanes="2" speed="13.89" allow="passenger bus authority emergency" shape="5.00,240.00 70.60,262.15 134.90,287.23 197.90,315.23 259.60,346.15 320.00,380.00"/>
+  <edge id="R_M4_P4" from="J_M4" to="J_P4" numLanes="2" speed="13.89" allow="passenger bus authority emergency" shape="320.00,380.00 259.60,346.15 197.90,315.23 134.90,287.23 70.60,262.15 5.00,240.00"/>
+  <edge id="R_M4_M5" from="J_M4" to="J_M5" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="320.00,380.00 346.74,301.97 369.11,222.95 387.11,142.95 400.74,61.97 410.00,-20.00"/>
+  <edge id="R_M5_M4" from="J_M5" to="J_M4" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="410.00,-20.00 400.74,61.97 387.11,142.95 369.11,222.95 346.74,301.97 320.00,380.00"/>
+  <edge id="R_M5_P6" from="J_M5" to="J_P6" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="410.00,-20.00 416.51,-59.73 425.76,-98.60 437.76,-136.60 452.51,-173.73 470.00,-210.00"/>
+  <edge id="R_P6_M5" from="J_P6" to="J_M5" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="470.00,-210.00 452.51,-173.73 437.76,-136.60 425.76,-98.60 416.51,-59.73 410.00,-20.00"/>
+  <edge id="R_P6_M6" from="J_P6" to="J_M6" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="470.00,-210.00 452.49,-252.47 432.73,-293.70 410.73,-333.70 386.49,-372.47 360.00,-410.00"/>
+  <edge id="R_M6_P6" from="J_M6" to="J_P6" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="360.00,-410.00 386.49,-372.47 410.73,-333.70 432.73,-293.70 452.49,-252.47 470.00,-210.00"/>
+  <edge id="R_M6_M7" from="J_M6" to="J_M7" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency" shape="360.00,-410.00 279.62,-406.33 199.42,-406.49 119.42,-410.49 39.62,-418.33 -40.00,-430.00"/>
+  <edge id="R_M7_M6" from="J_M7" to="J_M6" numLanes="2" speed="16.67" allow="passenger bus truck authority emergency" shape="-40.00,-430.00 39.62,-418.33 119.42,-410.49 199.42,-406.49 279.62,-406.33 360.00,-410.00"/>
+  <edge id="R_M7_M8" from="J_M7" to="J_M8" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-40.00,-430.00 -115.49,-420.88 -190.23,-408.32 -264.23,-392.32 -337.49,-372.88 -410.00,-350.00"/>
+  <edge id="R_M8_M7" from="J_M8" to="J_M7" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-410.00,-350.00 -337.49,-372.88 -264.23,-392.32 -190.23,-408.32 -115.49,-420.88 -40.00,-430.00"/>
+  <edge id="R_M8_M2" from="J_M8" to="J_M2" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-410.00,-350.00 -391.75,-273.06 -377.62,-195.59 -367.62,-117.59 -361.75,-39.06 -360.00,40.00"/>
+  <edge id="R_M2_M8" from="J_M2" to="J_M8" numLanes="2" speed="13.89" allow="passenger bus truck authority emergency" shape="-360.00,40.00 -361.75,-39.06 -367.62,-117.59 -377.62,-195.59 -391.75,-273.06 -410.00,-350.00"/>
+  <edge id="R_M5_P4_1W" from="J_M5" to="J_P4" numLanes="1" speed="11.11" allow="passenger bus authority emergency" shape="410.00,-20.00 333.32,38.73 254.48,94.10 173.48,146.10 90.32,194.73 5.00,240.00"/>
+  <edge id="R_P5_M8_1W" from="J_P5" to="J_M8" numLanes="1" speed="8.33" allow="passenger authority emergency" shape="-320.00,210.00 -352.22,100.28 -377.33,-10.57 -395.33,-122.57 -406.22,-235.72 -410.00,-350.00"/>
+</edges>
