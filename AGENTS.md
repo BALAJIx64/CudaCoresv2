@@ -1,15 +1,14 @@
-# TrafficGrid AI repository instructions
+﻿# TrafficGrid AI coding agent rules
 
-Read [MASTER_PROMPT.md](docs/MASTER_PROMPT.md), [API_CONTRACT.md](docs/API_CONTRACT.md),
-[GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), and the matching member prompt before editing.
+Read CONTRIBUTING.md and its mandatory documentation before editing. Verify the current branch and inspect existing work. Use the shared contracts and fixtures.
 
-| Member | Branch | Owned paths |
+| Member | Assigned branch | Owned paths |
 | --- | --- | --- |
-| 1 | `feature/perception` | `backend/perception/` |
-| 2 | `feature/simulation` | `backend/simulation/` |
+| 1 | `feature/perception` | `backend/perception/`, `models/perception/`, `tests/perception/` |
+| 2 | `feature/simulation` | `backend/simulation/`, `tests/simulation/` |
 | 3 | `feature/frontend` | `frontend/` |
-| 4 | `feature/intelligence` | `backend/agents/`, `backend/api/`, `backend/core/`, `backend/contracts/`, `backend/analytics/`, `backend/main.py`, integration dependencies, root files, shared fixtures and integration tests |
+| 4 | `feature/intelligence` | `backend/agents/`, `backend/analytics/`, `backend/api/`, `backend/core/`, `backend/contracts/`, `backend/main.py`, `backend/requirements.txt`, root files, `data/samples/`, `docs/`, `tests/integration/`, `scripts/` |
 
-Coordinate shared contract changes with Member 4. Use shared fixtures during independent
-development and keep module-specific dependencies in the owning module. Member 4 reviews
-pull requests and merges to `main`.
+Edit only assigned paths. Coordinate changes needed in another subsystem with its owner and stop that portion of the work. Members 1, 2 and 3 must not modify shared files, contracts, topology, API specifications, entry points or integration fixtures. Member 4 coordinates contract changes with affected owners, updates fixtures and documentation, validates them, and communicates the version to the team.
+
+Follow CONTRIBUTING.md for dependency management, reviews, tests and Git workflow. Report inconsistencies to Member 4. Request approval before changing protected files, committing or pushing. Never commit directly to main, modify remotes, force-push, rewrite published history, or merge a pull request without authorization.

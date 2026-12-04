@@ -33,3 +33,16 @@ dist/
 !/data/processed/.gitkeep
 /models/*
 !/models/.gitkeep
+
+!/models/perception/
+/models/perception/*
+!/models/perception/.gitkeep
+
+# Local datasets and commonly used secret files
+/data/raw/
+/data/datasets/
+/datasets/
+*.pem
+*.key
+*.p12
+*.pfx
