@@ -77,6 +77,16 @@ def _summarize(values: list[float]) -> dict[str, float | None]:
     }
 
 
+def _paired_speed_differences(rows: list[dict[str, Any]], seeds: tuple[int, ...]) -> list[float]:
+    speeds = {(r["seed"], r["arm"]): r["avg_speed_mps"] for r in rows}
+    return [
+        speeds[(seed, "ai_collaborative_ml")] - speeds[(seed, "manual")]
+        for seed in seeds
+        if speeds.get((seed, "ai_collaborative_ml")) is not None
+        and speeds.get((seed, "manual")) is not None
+    ]
+
+
 def run_benchmark(
     seeds: tuple[int, ...] = (11, 29, 47, 73, 101),
     scenarios: tuple[str, ...] = ("normal", "demand_surge", "lane_obstruction", "multi_disruption"),
@@ -110,9 +120,7 @@ def run_benchmark(
                 "safety_violations_total": sum(r["safety_violations"] for r in sub),
             }
         # Paired differences: ai_collaborative_ml vs manual
-        ml_speeds = [r["avg_speed_mps"] for r in sc_rows if r["arm"] == "ai_collaborative_ml" and r["avg_speed_mps"] is not None]
-        man_speeds = [r["avg_speed_mps"] for r in sc_rows if r["arm"] == "manual" and r["avg_speed_mps"] is not None]
-        paired_speed_diff = [m - b for m, b in zip(ml_speeds, man_speeds)]
+        paired_speed_diff = _paired_speed_differences(sc_rows, seeds)
         summary[sc] = {
             "arms": arm_stats,
             "paired_ml_vs_manual_speed_mps": _summarize(paired_speed_diff),
