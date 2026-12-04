@@ -54,3 +54,26 @@ acceptance indicates scheduling and is logged separately from execution. The
 current contract does not identify which command was actually executed, so an
 accepted decision remains approved until explicit application feedback is
 available. Rerouting is rejected by the safety layer.
+
+For local intelligence verification, select the deterministic test controller
+before starting the server:
+
+```powershell
+$env:TRAFFICGRID_SIMULATOR = "test"
+```
+
+This controller generates synthetic queue and phase data and provides explicit
+command execution feedback. It is not SUMO and its values are not traffic
+measurements. Run events identify it as mock data and metrics remain null.
+Unset the variable to use the fixture-backed mock controller.
+
+The rule-based policy uses the shared topology to identify upstream phases at
+all four junctions. It ranks candidate phases using downstream pressure and
+upstream occupancy and queue forecasts. It rejects decisions when necessary
+storage or flow measurements are missing, when spillback thresholds are
+exceeded, or when phase bounds and reduction limits are violated. Thresholds
+are configured with `backend.agents.coordinator.Policy`. Higher-risk proposals
+require approval and are revalidated at submission. Simulator acceptance is
+distinct from execution, and only explicit command-ID feedback can mark a
+decision applied. A real SUMO controller must supply that feedback separately
+if application tracking is required.

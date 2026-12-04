@@ -8,12 +8,20 @@ from backend.agents.safety import validate_command
 from backend.contracts import WebSocketEnvelope
 from backend.core.manager import RunManager
 from backend.core.mock_adapters import MockSimulator, fixture
+from backend.core.test_controller import DeterministicTestController
 from backend.main import app
 
 
 class IntelligenceTests(unittest.TestCase):
+    def active_state(self, junction="B"):
+        controller = DeterministicTestController(incident_junction=junction)
+        controller.start({"mode": "ai"})
+        controller.state["simulation_time_s"] = 120
+        controller._incidents()
+        return controller.get_state()
+
     def test_incident_decision_and_safety(self):
-        state = fixture("state")
+        state = self.active_state()
         batch = decide(state)
         self.assertEqual({event["agent_id"] for event in batch["events"]}, {"A", "B", "C", "D"})
         command = batch["proposals"][0]["command"]
@@ -23,7 +31,10 @@ class IntelligenceTests(unittest.TestCase):
         self.assertFalse(validate_command(command, state, 120, 110)[0])
         invalid = dict(command, duration_s=999)
         self.assertFalse(validate_command(invalid, state, 120, None)[0])
-        state["edges"][0]["vehicle_count"] = None
+        incoming = command["junction_id"]
+        option = next(o for o in state["signal_options"] if o["junction_id"] == incoming and o["phase_id"] == command["phase_id"])
+        edge_id = option["movement_ids"][0].split(":")[0]
+        next(e for e in state["edges"] if e["edge_id"] == edge_id)["vehicle_count"] = None
         self.assertFalse(validate_command(command, state, 120, None)[0])
         self.assertEqual(forecast(10, 30, 20, 60), 20)
         self.assertIsNone(forecast(None, 30, 20))
@@ -34,7 +45,7 @@ class IntelligenceTests(unittest.TestCase):
         self.assertEqual(decide(state), {"proposals": [], "events": []})
 
     def test_worker_lifecycle_and_baseline(self):
-        manager = RunManager(tick_interval=3600)
+        manager = RunManager(simulator_factory=lambda: DeterministicTestController(reject=True), tick_interval=3600)
         try:
             request = {"scenario_id": "incident_b", "mode": "baseline", "seed": 42}
             run_id = manager.call("start", request)["run_id"]
@@ -54,7 +65,7 @@ class IntelligenceTests(unittest.TestCase):
             manager.call("shutdown")
 
     def test_ai_incident_acknowledgement_and_recovery(self):
-        manager = RunManager(tick_interval=3600)
+        manager = RunManager(simulator_factory=lambda: DeterministicTestController(reject=True), tick_interval=3600)
         try:
             run_id = manager.call("start", {"scenario_id": "incident_b", "mode": "ai", "seed": 42})["run_id"]
             for _ in range(61):
@@ -63,7 +74,7 @@ class IntelligenceTests(unittest.TestCase):
             self.assertGreater(len(decisions), 0)
             self.assertEqual(decisions[0]["status"], "failed")
             events = manager.call("snapshot", run_id, "events")
-            self.assertTrue(any("Mock simulator does not execute commands" in e["message"] for e in events))
+            self.assertTrue(any("test rejection" in e["message"] for e in events))
             for _ in range(120):
                 manager.call("step")
             self.assertEqual(manager.call("snapshot", run_id, "state")["incidents"][0]["status"], "cleared")
@@ -76,7 +87,7 @@ class IntelligenceTests(unittest.TestCase):
         try:
             run_id = manager.call("start", {"scenario_id": "incident_b", "mode": "ai", "seed": 42})["run_id"]
             run = manager.runs[run_id]
-            run["state"] = fixture("state")
+            run["state"] = self.active_state()
             run["state"]["run_id"] = run_id
             decision = decide(run["state"])["proposals"][0]
             decision["status"] = "pending"
@@ -92,9 +103,12 @@ class IntelligenceTests(unittest.TestCase):
             manager.call("shutdown")
 
     def test_accepted_timing_restores_after_incident(self):
-        class AcceptingSimulator(MockSimulator):
+        class AcceptingSimulator(DeterministicTestController):
+            drain_command_feedback = None
+
             def apply_command(self, command):
-                self.state["signal_options"][0]["current_green_s"] = command["duration_s"]
+                option = next(o for o in self.state["signal_options"] if o["junction_id"] == command["junction_id"] and o["phase_id"] == command["phase_id"])
+                option["current_green_s"] = command["duration_s"]
                 return {"command_id": command["command_id"], "status": "accepted", "reason": "scheduled"}
 
         manager = RunManager(simulator_factory=AcceptingSimulator, tick_interval=3600)
@@ -103,7 +117,7 @@ class IntelligenceTests(unittest.TestCase):
             for _ in range(300):
                 manager.call("step")
             state = manager.call("snapshot", run_id, "state")
-            self.assertEqual(state["signal_options"][0]["current_green_s"], 30)
+            self.assertTrue(all(o["current_green_s"] == 30 for o in state["signal_options"]))
             decisions = manager.call("snapshot", run_id, "decisions")
             self.assertTrue(any("restore" in decision["reason"] for decision in decisions))
             self.assertTrue(all(decision["status"] != "applied" for decision in decisions))

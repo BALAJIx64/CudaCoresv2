@@ -7,7 +7,7 @@ import time
 from concurrent.futures import Future
 from uuid import uuid4
 
-from backend.agents.coordinator import decide
+from backend.agents.coordinator import DEFAULT_POLICY, assess_phase, decide
 from backend.agents.safety import validate_command
 from backend.analytics.comparison import compare
 from backend.contracts import CommandResult, Decision, RunRequest, SimulationState
@@ -16,9 +16,10 @@ from backend.core.perception_adapter import load_perceptions
 
 
 class RunManager:
-    def __init__(self, simulator_factory=MockSimulator, tick_interval=1.0):
+    def __init__(self, simulator_factory=MockSimulator, tick_interval=1.0, policy=DEFAULT_POLICY):
         self.simulator_factory = simulator_factory
         self.tick_interval = tick_interval
+        self.policy = policy
         self.requests = queue.Queue()
         self.runs = {}
         self.active = None
@@ -56,7 +57,11 @@ class RunManager:
                 future.set_result(copy.deepcopy(result))
             except Exception as exc:
                 future.set_exception(exc)
-            if self.active and next_tick < time.monotonic():
+            if self.active and next_tick <= time.monotonic():
+                try:
+                    self._step()
+                except Exception as exc:
+                    self._fail(exc)
                 next_tick = time.monotonic() + self.tick_interval
 
     def _publish(self, run, kind, payload):
@@ -101,13 +106,15 @@ class RunManager:
             raise
         run = {"run_id": run_id, "config": config, "state": state, "status": "running",
                "events": [], "decisions": [], "decision_times": {}, "last_command_at": None,
-               "last_assessment_at": None, "restore_targets": {}, "stream": [], "sequence": 0,
-               "mock": isinstance(simulator, MockSimulator)}
+               "last_assessment_at": None, "last_incidents": None,
+               "restore_targets": {}, "stream": [], "sequence": 0,
+               "pending_commands": {},
+               "mock": isinstance(simulator, MockSimulator) or getattr(simulator, "is_test_controller", False)}
         self.runs[run_id] = run
         self.active = run_id
         self.simulator = simulator
         if run["mock"]:
-            self._event(run, "system", "MOCK simulator: fixture observations are not measured run results.")
+            self._event(run, "system", "MOCK simulator: test or fixture data is not a SUMO run or measured result.")
         self._publish(run, "status", {"status": "running"})
         self._publish(run, "state", state)
         return {"run_id": run_id, "status": "running"}
@@ -120,6 +127,7 @@ class RunManager:
         state["run_id"] = run["run_id"]
         state = SimulationState.model_validate(state).model_dump(mode="json")
         run["state"] = state
+        self._execution_feedback(run)
         self._publish(run, "state", state)
         self._publish(run, "metrics", state["metrics"])
         if state["mode"] == "ai":
@@ -129,14 +137,19 @@ class RunManager:
 
     def _coordinate(self, run):
         now = run["state"]["simulation_time_s"]
-        if run["last_assessment_at"] is not None and now - run["last_assessment_at"] < 30:
+        incidents = tuple(sorted((item["incident_id"], item["status"])
+                                 for item in run["state"]["incidents"]))
+        if (incidents == run["last_incidents"] and run["last_assessment_at"] is not None
+                and now - run["last_assessment_at"] < 30):
             return
+        run["last_incidents"] = incidents
         run["last_assessment_at"] = now
-        if not any(i["junction_id"] == "B" and i["status"] == "active"
-                   for i in run["state"]["incidents"]):
-            self._restore(run)
-            return
-        batch = decide(run["state"])
+        for pending in run["decisions"]:
+            if pending["status"] == "pending" and now - run["decision_times"][pending["decision_id"]] > 30:
+                pending["status"] = "failed"
+                self._event(run, "safety", "Pending decision expired before approval")
+                self._publish(run, "decision", pending)
+        batch = decide(run["state"], self.policy)
         for event in batch["events"]:
             run["events"].append(event)
             self._publish(run, "event", event)
@@ -144,12 +157,32 @@ class RunManager:
             now = run["state"]["simulation_time_s"]
             if run["last_command_at"] is not None and now - run["last_command_at"] < 30:
                 continue
+            if any(d["status"] == "pending" for d in run["decisions"]):
+                continue
             decision["status"] = "pending" if decision["requires_approval"] else "proposed"
             run["decisions"].append(decision)
             run["decision_times"][decision["decision_id"]] = now
             self._publish(run, "decision", decision)
             if not decision["requires_approval"]:
                 self._submit(run, decision)
+        if not batch["proposals"]:
+            self._restore(run)
+
+    def _execution_feedback(self, run):
+        # The existing simulator contract has no execution receipt. Controllers
+        # may expose this optional method when they can report command IDs.
+        get_feedback = getattr(self.simulator, "drain_command_feedback", None)
+        if get_feedback is None:
+            return
+        for feedback in get_feedback():
+            if feedback.get("status") not in ("applied", "failed"):
+                continue
+            decision = run["pending_commands"].pop(feedback.get("command_id"), None)
+            if decision is None:
+                continue
+            decision["status"] = feedback["status"]
+            self._event(run, "simulator", f"Command {feedback['command_id']} {feedback['status']}: {feedback.get('reason', '')}")
+            self._publish(run, "decision", decision)
 
     def _restore(self, run):
         now = run["state"]["simulation_time_s"]
@@ -182,12 +215,23 @@ class RunManager:
         now = run["state"]["simulation_time_s"]
         valid, reason = validate_command(decision["command"], run["state"],
                                          run["decision_times"][decision["decision_id"]],
-                                         run["last_command_at"], recovery_target=recovery_target)
+                                         run["last_command_at"], recovery_target=recovery_target,
+                                         policy=self.policy)
         if not valid:
             decision["status"] = "failed"
             self._event(run, "safety", reason)
         else:
             try:
+                if recovery_target is None and not decision["requires_approval"]:
+                    state = SimulationState.model_validate(run["state"])
+                    option = next(o for o in state.signal_options if o.junction_id == decision["command"]["junction_id"]
+                                  and o.phase_id == decision["command"]["phase_id"])
+                    assessment, _ = assess_phase(state, option, self.policy)
+                    if assessment["risk"] >= self.policy.approval_upstream_occupancy:
+                        decision["requires_approval"] = True
+                        decision["status"] = "pending"
+                        self._publish(run, "decision", decision)
+                        return decision
                 result = CommandResult.model_validate(self.simulator.apply_command(decision["command"]))
                 if result.command_id != decision["command"]["command_id"]:
                     raise ValueError("Simulator returned a different command ID")
@@ -201,6 +245,8 @@ class RunManager:
                     run["restore_targets"].setdefault(key, option["current_green_s"])
                 # Accepted means scheduled; only state feedback can establish application.
                 decision["status"] = "approved" if result.status == "accepted" else "failed"
+                if result.status == "accepted":
+                    run["pending_commands"][result.command_id] = decision
                 self._event(run, "simulator", f"Command {result.command_id} {result.status}: {result.reason}")
             except Exception as exc:
                 decision["status"] = "failed"
@@ -219,6 +265,7 @@ class RunManager:
             decision["status"] = "rejected"
             self._publish(run, "decision", decision)
             return decision
+        decision["status"] = "approved"
         return self._submit(run, decision)
 
     def _finish(self, run, status):

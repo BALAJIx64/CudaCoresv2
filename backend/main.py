@@ -1,5 +1,6 @@
 ﻿import asyncio
 from contextlib import asynccontextmanager
+import os
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,11 +9,16 @@ from fastapi.responses import FileResponse
 from backend.contracts import DecisionApproval, HealthResponse, RunRequest
 from backend.core.manager import RunManager
 from backend.core.perception_adapter import annotated_video_path, configured_path
+from backend.core.test_controller import DeterministicTestController
 
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.manager = RunManager()
+    mode = os.environ.get("TRAFFICGRID_SIMULATOR", "mock")
+    if mode not in ("mock", "test"):
+        raise RuntimeError("TRAFFICGRID_SIMULATOR must be mock or test")
+    factory = (lambda: DeterministicTestController(start_s=5, end_s=90)) if mode == "test" else None
+    app.state.manager = RunManager(simulator_factory=factory) if factory else RunManager()
     yield
     await asyncio.to_thread(app.state.manager.call, 'shutdown')
 
