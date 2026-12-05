@@ -14,8 +14,6 @@ interface InstancedVehiclesProps {
   onSelectVehicle: (vehicleId: string) => void;
 }
 
-const NOOP_RAYCAST = () => {};
-
 type RenderSlot = GlbVehicleModelKey | "police" | "ambulance";
 
 const RENDER_SLOTS: RenderSlot[] = [
@@ -250,6 +248,7 @@ export function InstancedVehicles({
   });
 
   const handleClick = (slot: RenderSlot) => (e: ThreeEvent<MouseEvent> & { instanceId?: number }) => {
+    if (!allowPick) return;
     e.stopPropagation();
     if (e.instanceId === undefined) return;
     const vid = idLookupRef.current[slot][e.instanceId];
@@ -268,8 +267,7 @@ export function InstancedVehicles({
           args={[slotGeometries[slot], undefined, MAX_PER_SLOT]}
           frustumCulled={false}
           castShadow
-          raycast={allowPick ? undefined : NOOP_RAYCAST}
-          onClick={allowPick ? handleClick(slot) : undefined}
+          onClick={handleClick(slot)}
         >
           <meshStandardMaterial vertexColors roughness={0.42} metalness={0.18} />
         </instancedMesh>
