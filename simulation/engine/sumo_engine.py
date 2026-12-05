@@ -522,8 +522,11 @@ class SumoSimulatorEngine:
 
         # 2. Spawn continuous deterministic OD vehicles using accurate in-system count
         if self._demand is not None:
-            batch = self._demand.next_vehicle_batch(self._in_system_count)
+            blocked_roads = self._incidents.get_blocked_road_ids() if self._incidents is not None else set()
+            batch = self._demand.next_vehicle_batch(self._in_system_count, blocked_roads=blocked_roads)
             for vid, trip in batch:
+                if trip.origin_road_id in blocked_roads:
+                    continue
                 route_id = f"rt_{vid}"
                 try:
                     route_list = list(trip.route_road_ids)

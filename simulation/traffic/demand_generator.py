@@ -121,6 +121,7 @@ class DemandGenerator:
         self,
         in_system_count: int,
         max_spawn_per_step: int = 6,
+        blocked_roads: set[str] | None = None,
     ) -> list[tuple[str, TripSpec]]:
         """Spawn vehicles smoothly based on total in-system vehicles (active + pending insertion)."""
         effective_target = self._target_active
@@ -131,6 +132,7 @@ class DemandGenerator:
         if deficit <= 0:
             return []
 
+        blocked = blocked_roads or set()
         to_spawn = min(max_spawn_per_step, deficit)
         batch: list[tuple[str, TripSpec]] = []
 
@@ -138,6 +140,13 @@ class DemandGenerator:
             vclass = self._pick_vehicle_class()
             groups = self._od_by_origin.get(vclass, [])
             pool = self._od_pools.get(vclass, [])
+            if blocked:
+                pool = [r for r in pool if r[0] not in blocked]
+                groups = [
+                    filtered
+                    for b in groups
+                    if (filtered := [r for r in b if r[0] not in blocked])
+                ]
             if not pool:
                 continue
 

@@ -148,6 +148,23 @@ class IncidentManager:
             failed_junction_ids=failed_juncs,
             surge_road_ids=surge_roads,
         )
+
+        # Remove un-departed vehicles queued on newly fully-blocked roads so SUMO never aborts on insertion.
+        if traci_mod is not None and blocked_lanes:
+            fully_blocked = self.get_blocked_road_ids()
+            if fully_blocked and hasattr(traci_mod, "simulation") and hasattr(traci_mod.simulation, "getPendingVehicles"):
+                try:
+                    pending_ids = list(traci_mod.simulation.getPendingVehicles())
+                except Exception:
+                    pending_ids = []
+                for pvid in pending_ids:
+                    try:
+                        route = traci_mod.vehicle.getRoute(pvid)
+                        if route and route[0] in fully_blocked:
+                            traci_mod.vehicle.remove(pvid)
+                    except Exception:
+                        pass
+
         return truth
 
     def step(self, sim_time_s: float, traci_mod=None) -> None:

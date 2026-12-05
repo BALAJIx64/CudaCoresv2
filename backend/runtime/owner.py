@@ -135,7 +135,7 @@ class Runtime:
             self.engine.stop()
             self.set_state("stopped")
         elif action == "reset":
-            self.require("stopped","paused","running")
+            self.require("stopped","paused","running","faulted")
             if self.state != "stopped":
                 self.lifecycle("stop")
             # start() initializes a fresh run, including a fresh engine state and command ledger.
