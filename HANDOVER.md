@@ -1,5 +1,16 @@
 # Brain V2 agent handover
 
+## Final Integration & Hackathon Release Checkpoint
+
+- **Branch integration readiness:** Verified `origin/main` (`f1486e6`) is a direct ancestor of `feature/intelligence` (`0` commits behind, `0` conflicts) with zero changes to Member 1's protected simulation/world/asset files (`simulation/`, `frontend/src/world/`, `frontend/src/simulation/`, `CameraRig.tsx`, `frontend/public/`, `data/networks/`).
+- **Live SUMO 15-step rehearsal (`run_id: b8a2cb86add449329a6050634e3dc85c`, `eclipse-sumo-traci 1.29.0`, `is_mock: false`):**
+  - Verified live traffic movement (`149`–`150` active vehicles, `102` moving at `t=129.6s`) in `MANUAL` mode.
+  - Introduced `road_blockage` (`inc_c9fc12eb65`, severity `high`) on `R_M2_M1` at `132.4s`; observed `perception_agent` flagging `blocked_roads: ["R_M2_M1"]`, `incident_agent` classifying `persistent_disruption` (`road_closure_or_blockage`, `evidence_score: 1.0`) at `134.0s`, and `signal_agent` / `prediction_agent` collaborative messages.
+  - Enabled `AI_INJECTOR` (epoch `3`): observed `56` decision traces (`25 applied`, `26 rejected`, `3 failed`, `2 awaiting approval`, `0` safety violations); approved two pending decisions to `scheduled`; and observed `applied_interventions: 28`, `rejected_interventions: 36`, `safety_violations: 0` on `/api/v1/metrics/observed`.
+  - Cleared `inc_c9fc12eb65` (`status: resolved`), verified incident clearance (`0` remaining) and full lifecycle recovery (`R_M2_M1` reached `recovery` at `180.8s`), inspected ML fallback status (`ml_active` loaded models `brain-queue-10s` and `brain-incident-hgbc`, flagging CPU `>120 ms` step fallbacks honestly), and restored `MANUAL` mode cleanly.
+- **Release docs & screenshots:** Updated `README.md` and `docs/screenshots/` (`home_page.png`, `simulation_page.png`, `agents_page.png`, `analytics_page.png`) for the Cyber Serif A.T.L.A.S release. Local untracked datasets (`data/ml/runs/`, `data/ml/incident_*`) and `.joblib` artifacts remain preserved locally without being committed.
+- **Pause-for-tests note:** Under heavy host CPU contention (e.g., running parallel SUMO tests during `pytest`), the live server's 5-second telemetry watchdog (`backend/runtime/owner.py`) can fault the live background run; pausing/stopping extra load or restarting the live run restores `status: ok`.
+
 ## Cyber Serif Simulation unification & UI polish checkpoint
 
 - **Simulation UI unification:** Synchronized the `/simulation` chrome (`App.tsx` header, `ToolRail.tsx`, `InspectionPanel.tsx`, `BottomControlBar.tsx`, and `SimulationPage.tsx` HUD pill / Telemetry & Perf modal) with the Cyber Serif design system using scoped styles in `frontend/src/controls/simulation-cyber.css` and neutral `#050505` / `#ebebeb` ground tokens in `frontend/src/index.css`.
