@@ -17,6 +17,8 @@ interface RoadNetworkMeshProps {
   onSelectRoad: (roadId: string) => void;
 }
 
+const NOOP_RAYCAST = () => {};
+
 function createAsphaltTexture(): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
@@ -372,7 +374,7 @@ export const RoadNetworkMesh = memo(function RoadNetworkMesh({
     <group>
       {/* Merged Raised Concrete Sidewalks & Kerbs (1 draw call!) */}
       {sidewalkGeos && (
-        <mesh geometry={sidewalkGeos} receiveShadow>
+        <mesh geometry={sidewalkGeos} receiveShadow raycast={NOOP_RAYCAST}>
           <meshStandardMaterial color="#d2dae4" roughness={0.88} side={THREE.DoubleSide} />
         </mesh>
       )}
@@ -446,31 +448,31 @@ export const RoadNetworkMesh = memo(function RoadNetworkMesh({
 
       {/* Instanced Lane Dividers, Yellow Medians, Zebra Crosswalks, Stop Bars & Turn Arrows (5 draw calls total!) */}
       {dashes.length > 0 && (
-        <instancedMesh ref={dashMeshRef} args={[undefined, undefined, dashes.length]} frustumCulled={false}>
+        <instancedMesh ref={dashMeshRef} args={[undefined, undefined, dashes.length]} frustumCulled={false} raycast={NOOP_RAYCAST}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial color="#f8fafc" transparent opacity={0.85} />
         </instancedMesh>
       )}
       {medians.length > 0 && (
-        <instancedMesh ref={medianMeshRef} args={[undefined, undefined, medians.length]} frustumCulled={false}>
+        <instancedMesh ref={medianMeshRef} args={[undefined, undefined, medians.length]} frustumCulled={false} raycast={NOOP_RAYCAST}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial color="#f59e0b" transparent opacity={0.9} />
         </instancedMesh>
       )}
       {crosswalks.length > 0 && (
-        <instancedMesh ref={crosswalkMeshRef} args={[undefined, undefined, crosswalks.length]} frustumCulled={false}>
+        <instancedMesh ref={crosswalkMeshRef} args={[undefined, undefined, crosswalks.length]} frustumCulled={false} raycast={NOOP_RAYCAST}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial color="#f8fafc" transparent opacity={0.88} />
         </instancedMesh>
       )}
       {stopBars.length > 0 && (
-        <instancedMesh ref={stopBarMeshRef} args={[undefined, undefined, stopBars.length]} frustumCulled={false}>
+        <instancedMesh ref={stopBarMeshRef} args={[undefined, undefined, stopBars.length]} frustumCulled={false} raycast={NOOP_RAYCAST}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial color="#f8fafc" transparent opacity={0.92} />
         </instancedMesh>
       )}
       {arrows.length > 0 && (
-        <instancedMesh ref={arrowMeshRef} args={[undefined, undefined, arrows.length]} frustumCulled={false}>
+        <instancedMesh ref={arrowMeshRef} args={[undefined, undefined, arrows.length]} frustumCulled={false} raycast={NOOP_RAYCAST}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial map={arrowTex} transparent opacity={0.82} />
         </instancedMesh>

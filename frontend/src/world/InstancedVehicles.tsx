@@ -10,8 +10,11 @@ import { headingDegToThreeYaw } from "./coord";
 interface InstancedVehiclesProps {
   selectedVehicleId: string | null;
   showEmergencyHighlight: boolean;
+  allowPick?: boolean;
   onSelectVehicle: (vehicleId: string) => void;
 }
+
+const NOOP_RAYCAST = () => {};
 
 type RenderSlot = GlbVehicleModelKey | "police" | "ambulance";
 
@@ -71,6 +74,7 @@ const _grouped: Record<RenderSlot, VehicleState[]> = {
 export function InstancedVehicles({
   selectedVehicleId,
   showEmergencyHighlight,
+  allowPick = true,
   onSelectVehicle,
 }: InstancedVehiclesProps) {
   const meshRefs = useRef<Record<RenderSlot, THREE.InstancedMesh | null>>({
@@ -264,7 +268,8 @@ export function InstancedVehicles({
           args={[slotGeometries[slot], undefined, MAX_PER_SLOT]}
           frustumCulled={false}
           castShadow
-          onClick={handleClick(slot)}
+          raycast={allowPick ? undefined : NOOP_RAYCAST}
+          onClick={allowPick ? handleClick(slot) : undefined}
         >
           <meshStandardMaterial vertexColors roughness={0.42} metalness={0.18} />
         </instancedMesh>

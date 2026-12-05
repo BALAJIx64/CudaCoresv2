@@ -398,7 +398,8 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         )
 
     @app.websocket("/ws/v1/{channel}")
-    async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None):
+    async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None,
+                     packet: bool=Query(False)):
         await ws.accept()
         if channel not in ("telemetry","events"):
             await ws.close(code=1008)
@@ -415,9 +416,12 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
                         await asyncio.wait_for(ws.send_json(event),timeout=2.)
                         after = event["cursor"]
                 elif s and selected == s.run_id:
-                    key = (s.run_id,s.sequence,s.mode_epoch)
+                    list_inc = getattr(rt.engine, "list_active_incidents", None)
+                    inc_key = tuple((i.incident_id, i.status.value) for i in list_inc()) if (packet and list_inc) else ()
+                    key = (s.run_id,s.sequence,s.mode_epoch,inc_key)
                     if key != last:
-                        await asyncio.wait_for(ws.send_json(s.model_dump(mode="json")),timeout=2.)
+                        payload = _packet() if packet else s.model_dump(mode="json")
+                        await asyncio.wait_for(ws.send_json(payload),timeout=2.)
                         last = key
                 # Detect disconnects even while idle. Telemetry readers coalesce to the latest snapshot.
                 try:

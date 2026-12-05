@@ -1,3 +1,4 @@
+import { telemetryStore } from "./telemetryStore";
 import type {
   EngineCapabilities,
   IncidentSeverity,
@@ -83,16 +84,29 @@ async function reqJson<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface SimHealth {
+  status: string;
+  state: "idle" | "running" | "paused" | "stopped" | "faulted";
+  run_id: string | null;
+  error: string | null;
+  sequence: number | null;
+  simulation_time_s: number | null;
+  mode: ManagementMode | null;
+  mode_epoch: number | null;
+}
+
 export const simClient = {
+  getHealth: () => reqJson<SimHealth>("/api/v1/health"),
   getCapabilities: () => reqJson<EngineCapabilities>("/api/v1/capabilities"),
   getNetwork: () => reqJson<NetworkDefinition>("/api/v1/network"),
   getWorldMetadata: () => reqJson<WorldMetadata>("/api/v1/world-metadata"),
   getSnapshot: () => reqJson<TelemetryPacket>("/api/v1/snapshot"),
-  start: () => reqJson<{ status: string }>("/api/v1/simulation/start", { method: "POST" }),
-  pause: () => reqJson<{ status: string }>("/api/v1/simulation/pause", { method: "POST" }),
-  resume: () => reqJson<{ status: string }>("/api/v1/simulation/resume", { method: "POST" }),
+  start: () => reqJson<SimHealth>("/api/v1/simulation/start", { method: "POST" }),
+  pause: () => reqJson<SimHealth>("/api/v1/simulation/pause", { method: "POST" }),
+  resume: () => reqJson<SimHealth>("/api/v1/simulation/resume", { method: "POST" }),
+  stop: () => reqJson<SimHealth>("/api/v1/simulation/stop", { method: "POST" }),
   step: () => reqJson<TelemetryPacket>("/api/v1/simulation/step", { method: "POST" }),
-  reset: () => reqJson<{ status: string; snapshot: TrafficSnapshot }>("/api/v1/simulation/reset", { method: "POST" }),
+  reset: () => reqJson<SimHealth>("/api/v1/simulation/reset", { method: "POST" }),
   setMode: (mode: ManagementMode) =>
     reqJson<{ mode: ManagementMode; mode_epoch: number }>("/api/v1/simulation/mode", {
       method: "POST",
@@ -137,7 +151,7 @@ export const simClient = {
 
     const connect = () => {
       if (closed) return;
-      ws = new WebSocket(`${WS_BASE}/ws/v1/telemetry`);
+      ws = new WebSocket(`${WS_BASE}/ws/v1/telemetry?packet=true`);
       ws.onopen = () => onStatus(true);
       ws.onmessage = (ev) => {
         try {
@@ -153,8 +167,8 @@ export const simClient = {
             onPacket({
               type: "telemetry",
               snapshot: data as unknown as TrafficSnapshot,
-              counters: { spawned_vehicles: 0, completed_trips: 0, rerouted_vehicles: 0 },
-              incidents: [],
+              counters: telemetryStore.counters,
+              incidents: telemetryStore.incidents,
               step_ms: 0,
             });
           }

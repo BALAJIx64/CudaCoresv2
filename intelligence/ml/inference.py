@@ -50,15 +50,17 @@ class SafeMLForecaster:
         out: dict[float, dict[str, float]] = {}
         t0 = time.perf_counter()
         for h, model in list(self.models.items()):
+            t_h = time.perf_counter()
             try:
                 preds = model.predict(X)
-                elapsed_ms = (time.perf_counter() - t0) * 1000.0
+                elapsed_ms = (time.perf_counter() - t_h) * 1000.0
                 if elapsed_ms > self.timeout_ms:
                     self.fallback_reasons[h] = f"Inference exceeded {self.timeout_ms} ms ({elapsed_ms:.2f} ms)"
                     continue
                 if len(preds) != len(road_ids) or not np.all(np.isfinite(preds)):
                     self.fallback_reasons[h] = "Non-finite ML prediction"
                     continue
+                self.fallback_reasons.pop(h, None)
                 out[h] = {rid: max(0.0, float(p)) for rid, p in zip(road_ids, preds) if features_by_road[rid].get("observation_valid", 0.0) > 0.5}
             except Exception as exc:
                 self.fallback_reasons[h] = f"Inference error: {exc}"
@@ -113,6 +115,7 @@ class SafeMLIncidentClassifier:
             if elapsed_ms > self.timeout_ms or len(probs) != len(road_ids) or not np.all(np.isfinite(probs)):
                 self.fallback_reason = "Timeout or non-finite incident score"
                 return {}
+            self.fallback_reason = None
             return {
                 rid: round(float(p), 4)
                 for rid, p in zip(road_ids, probs)

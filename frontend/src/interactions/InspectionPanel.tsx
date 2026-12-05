@@ -80,7 +80,7 @@ export function InspectionPanel({
   onResetSignalPlan,
 }: InspectionPanelProps) {
   const [blockCategory, setBlockCategory] = useState<BlockageCategory>("partial_lane");
-  const [blockDuration, setBlockDuration] = useState<number>(45);
+  const [blockDuration, setBlockDuration] = useState<number>(120);
   const [blockSeverity, setBlockSeverity] = useState<IncidentSeverity>("high");
   const [blockLaneIdx, setBlockLaneIdx] = useState<number>(0);
 
@@ -328,10 +328,17 @@ export function InspectionPanel({
                 </div>
                 <button
                   onClick={() => {
+                    const roadId = !selectedVehicle.road_id.startsWith(":")
+                      ? selectedVehicle.road_id
+                      : selectedVehicle.remaining_route.find((r) => !r.startsWith(":"));
+                    const laneId =
+                      selectedVehicle.lane_id && !selectedVehicle.lane_id.startsWith(":")
+                        ? selectedVehicle.lane_id
+                        : undefined;
                     onTriggerIncident({
                       incident_type: "accident",
-                      affected_road_ids: [selectedVehicle.road_id],
-                      affected_lane_ids: [selectedVehicle.lane_id],
+                      affected_road_ids: roadId ? [roadId] : [],
+                      affected_lane_ids: laneId ? [laneId] : [],
                       severity: accidentSeverity,
                       duration_s: accidentDuration,
                       cause_label: `vehicle_accident:${selectedVehicle.vehicle_id}`,

@@ -24,6 +24,10 @@ def test_api_commands_streams_persistence_and_run_isolation(tmp_path):
         with c.websocket_connect("/ws/v1/telemetry") as ws:
             snap = ws.receive_json()
             assert snap["is_mock"] and snap["run_id"]==run
+        with c.websocket_connect("/ws/v1/telemetry?packet=true") as ws:
+            pkt = ws.receive_json()
+            assert pkt["type"]=="telemetry" and pkt["snapshot"]["run_id"]==run
+            assert "counters" in pkt and "incidents" in pkt
         with c.websocket_connect("/ws/v1/events") as ws:
             first = ws.receive_json()
         with c.websocket_connect("/ws/v1/events?after="+str(first["cursor"])) as ws:

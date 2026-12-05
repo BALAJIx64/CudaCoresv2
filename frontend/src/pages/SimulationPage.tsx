@@ -123,6 +123,35 @@ export function SimulationPage() {
         }
       });
 
+    simClient
+      .getHealth()
+      .then((h) => {
+        const isRunning = h.state === "running" || h.state === "paused";
+        const isPaused = h.state === "paused";
+        setRunning(isRunning);
+        setPaused(isPaused);
+        updateSimHeaderStatus({
+          running: isRunning,
+          paused: isPaused,
+          simTimeS: h.simulation_time_s ?? 0,
+          mode: h.mode ?? "MANUAL",
+          modeEpoch: h.mode_epoch ?? 0,
+        });
+        if (h.state === "faulted") {
+          setErrorMsg(h.error ?? "Simulation faulted");
+        }
+        if (isRunning) {
+          simClient
+            .getSnapshot()
+            .then((pkt) => {
+              telemetryStore.pushPacket(pkt);
+              telemetryStore.notifyUi();
+            })
+            .catch(() => {});
+        }
+      })
+      .catch(() => {});
+
     const unsub = simClient.connectTelemetry(
       (pkt) => {
         telemetryStore.pushPacket(pkt);
@@ -279,6 +308,7 @@ export function SimulationPage() {
               <InstancedVehicles
                 selectedVehicleId={selection?.kind === "vehicle" ? selection.id : null}
                 showEmergencyHighlight={overlays.showEmergency}
+                allowPick={activeTool !== "road" && activeTool !== "blockage"}
                 onSelectVehicle={(id) => handleSelectEntity("vehicle", id)}
               />
               <CameraRig command={cameraCmd} followTarget={followTarget} />
@@ -334,10 +364,26 @@ export function SimulationPage() {
               issueCamera({ type: "focus_point", target: toThreePos({ x_m, y_m, z_m: 0 }), nonce: Date.now() })
             }
             onTriggerIncident={(payload) => {
-              simClient.createIncident(payload).catch((e) => setErrorMsg(String(e)));
+              simClient
+                .createIncident(payload)
+                .then(async () => {
+                  setErrorMsg(null);
+                  const pkt = await simClient.getSnapshot();
+                  telemetryStore.pushPacket(pkt);
+                  telemetryStore.notifyUi();
+                })
+                .catch((e) => setErrorMsg(String(e)));
             }}
             onClearIncident={(id) => {
-              simClient.clearIncident(id).catch((e) => setErrorMsg(String(e)));
+              simClient
+                .clearIncident(id)
+                .then(async () => {
+                  setErrorMsg(null);
+                  const pkt = await simClient.getSnapshot();
+                  telemetryStore.pushPacket(pkt);
+                  telemetryStore.notifyUi();
+                })
+                .catch((e) => setErrorMsg(String(e)));
             }}
             onUpdateSignalPlan={(plan) => {
               simClient.setSignalPlan(plan).catch((e) => setErrorMsg(String(e)));
@@ -371,33 +417,76 @@ export function SimulationPage() {
         onTogglePerfModal={() => setShowPerfModal((s) => !s)}
         targetVehicles={targetVehicles}
         onStart={async () => {
-          await simClient.start();
-          setRunning(true);
-          setPaused(false);
-          updateSimHeaderStatus({ running: true, paused: false });
+          try {
+            const h = await simClient.getHealth().catch(() => null);
+            if (h?.state === "faulted") {
+              await simClient.stop().catch(() => {});
+            }
+            const res =
+              h?.state === "running" || h?.state === "paused" ? h : await simClient.start();
+            setErrorMsg(null);
+            setRunning(true);
+            setPaused(res.state === "paused");
+            updateSimHeaderStatus({ running: true, paused: res.state === "paused" });
+            const pkt = await simClient.getSnapshot().catch(() => null);
+            if (pkt) {
+              telemetryStore.pushPacket(pkt);
+              telemetryStore.notifyUi();
+            }
+          } catch (e) {
+            setErrorMsg(String(e));
+          }
         }}
         onPause={async () => {
-          await simClient.pause();
-          setPaused(true);
-          updateSimHeaderStatus({ paused: true });
+          try {
+            await simClient.pause();
+            setPaused(true);
+            updateSimHeaderStatus({ paused: true });
+          } catch (e) {
+            setErrorMsg(String(e));
+          }
         }}
         onResume={async () => {
-          await simClient.resume();
-          setPaused(false);
-          updateSimHeaderStatus({ paused: false });
+          try {
+            await simClient.resume();
+            setPaused(false);
+            updateSimHeaderStatus({ paused: false });
+          } catch (e) {
+            setErrorMsg(String(e));
+          }
         }}
         onStep={async () => {
-          const pkt = await simClient.step();
-          telemetryStore.pushPacket(pkt);
-          telemetryStore.notifyUi();
+          try {
+            const pkt = await simClient.step();
+            telemetryStore.pushPacket(pkt);
+            telemetryStore.notifyUi();
+          } catch (e) {
+            setErrorMsg(String(e));
+          }
         }}
         onReset={async () => {
-          const res = await simClient.reset();
-          setRunning(false);
-          setPaused(false);
-          setSelection(null);
-          telemetryStore.reset(res.snapshot);
-          updateSimHeaderStatus({ running: false, paused: false, simTimeS: 0 });
+          try {
+            const status = await simClient.reset();
+            setErrorMsg(null);
+            const isRunning = status.state === "running" || status.state === "paused";
+            const isPaused = status.state === "paused";
+            setRunning(isRunning);
+            setPaused(isPaused);
+            setSelection(null);
+            const pkt = await simClient.getSnapshot().catch(() => null);
+            telemetryStore.reset(pkt?.snapshot ?? null);
+            if (pkt) telemetryStore.pushPacket(pkt);
+            telemetryStore.notifyUi();
+            updateSimHeaderStatus({
+              running: isRunning,
+              paused: isPaused,
+              simTimeS: pkt?.snapshot.simulation_time_s ?? 0,
+              mode: pkt?.snapshot.management_mode ?? status.mode ?? "MANUAL",
+              modeEpoch: pkt?.snapshot.mode_epoch ?? status.mode_epoch ?? 0,
+            });
+          } catch (e) {
+            setErrorMsg(String(e));
+          }
         }}
         onToggleMode={handleToggleMode}
         onTargetVehiclesChange={(val) => {
