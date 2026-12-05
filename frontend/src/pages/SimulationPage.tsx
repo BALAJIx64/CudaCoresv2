@@ -232,6 +232,10 @@ export function SimulationPage() {
     [activeTool]
   );
 
+  const handleSelectRoad = useCallback((id: string) => handleSelectEntity("road", id), [handleSelectEntity]);
+  const handleSelectJunction = useCallback((id: string) => handleSelectEntity("junction", id), [handleSelectEntity]);
+  const handleSelectVehicle = useCallback((id: string) => handleSelectEntity("vehicle", id), [handleSelectEntity]);
+
   const fogFar = quality === "low" ? 1300 : quality === "medium" ? 1850 : 2500;
   const managedCount = network ? network.junctions.filter((j) => j.is_managed).length : 8;
   const passiveCount = network
@@ -294,7 +298,7 @@ export function SimulationPage() {
                 highlightedRoute={highlightedRoute}
                 showCongestion={overlays.showCongestion}
                 showBlockages={overlays.showBlockages}
-                onSelectRoad={(id) => handleSelectEntity("road", id)}
+                onSelectRoad={handleSelectRoad}
               />
               {overlays.showSignals && (
                 <TrafficSignals3D
@@ -302,14 +306,14 @@ export function SimulationPage() {
                   junctionStates={currSnap?.junction_states ?? []}
                   signalStates={currSnap?.signal_states ?? []}
                   selectedJunctionId={selection?.kind === "junction" ? selection.id : null}
-                  onSelectJunction={(id) => handleSelectEntity("junction", id)}
+                  onSelectJunction={handleSelectJunction}
                 />
               )}
               <InstancedVehicles
                 selectedVehicleId={selection?.kind === "vehicle" ? selection.id : null}
                 showEmergencyHighlight={overlays.showEmergency}
                 allowPick={activeTool !== "road" && activeTool !== "blockage"}
-                onSelectVehicle={(id) => handleSelectEntity("vehicle", id)}
+                onSelectVehicle={handleSelectVehicle}
               />
               <CameraRig command={cameraCmd} followTarget={followTarget} />
             </Canvas>
