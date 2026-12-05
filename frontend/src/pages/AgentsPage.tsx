@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Dashboard, RunHeader, Trace, format, useConsole } from "../agents/console";
 import { agentName, messageText } from "../agents/messageText";
+import { Topology } from "../agents/Topology";
 
 const roles = ["perception", "incident", "prediction", "signal", "routing", "emergency", "safety", "coordinator"];
 const icons = ["◎", "◇", "⌁", "◉", "↗", "✚", "✓", "✳"];
@@ -40,6 +41,7 @@ export function AgentsPage() {
     <div className="urban-intro"><div><p className="urban-eyebrow">THE INTELLIGENCE CENTRE</p>
       <h2>Intelligence in motion.</h2><p>Eight specialized agents observing the network and coordinating a considered response.</p></div></div>
     <div className="brain-stats">{stats.map(([label,value]) => <div className="brain-stat" key={label}><span>{label}</span><strong className="urban-value" key={String(value)}>{value}</strong></div>)}</div>
+    {session.data && <Topology data={session.data} messages={merged} onAgent={setSelected}/>}
     {approvals.length > 0 && <article className="brain-panel urban-approval"><div className="urban-panel-head"><div><p className="urban-eyebrow">OPERATOR ACTION</p><h2>Approval requested</h2></div><span className="urban-count">{approvals.length} pending</span></div>
       <p>Approval is followed by a fresh safety check. Execution is confirmed separately.</p>{approvals.map(d => <Trace key={d.record.decision_id} decision={d} act={session.act} busy={session.busy}/>)}</article>}
     <div className="urban-main-grid"><div><article className="brain-panel"><div className="urban-panel-head"><div><p className="urban-eyebrow">COLLABORATIVE NETWORK</p><h2>Specialized agents</h2></div><button onClick={()=>setSelected("")}>Show all</button></div>

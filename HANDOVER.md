@@ -1,5 +1,11 @@
 # Brain V2 agent handover
 
+## Cyber Serif topology checkpoint
+
+- The intelligence page contains separate physical and logical topology views. Physical connections are straight schematic lines between backend junction coordinates, not the simulator's full road geometry. Route overlays distinguish proposals from simulator acknowledgements and omit failed/rejected commands.
+- The topology includes zoom and fit controls and basic road/junction selection. Pan, full directional lane geometry, stale-observation handling, recovery overlays and comprehensive live incident rehearsal remain unverified or incomplete. Logical links use recent real messages; they do not animate message pulses.
+- The home and intelligence-owned pages use a dark-first Cyber Serif treatment. Simulation-owned files remain unchanged. The application has not received a complete end-to-end release rehearsal in this checkpoint.
+
 ## Editorial frontend checkpoint
 
 - The Home route now contains a generated illustrative city hero and navigation to Simulation, Intelligence and Analytics. The source image is `frontend/src/agents/assets/city-hero.png`; it was generated for this project and is not a depiction of the SUMO district.

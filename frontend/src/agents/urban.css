@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap");
 .brain-console {
   --bg:#f6f4ef; --surface:#fffcf8; --surface-alt:#ecece6; --text:#0f172a; --muted:#526174; --border:#dedcd5; --grid-line:#e3e3dd;
   position:relative; color:var(--text); background:var(--bg); font:15px/1.65 "Inter",sans-serif;
@@ -96,3 +96,29 @@
 @media(max-width:850px){.brain-console .editorial-nav {grid-template-columns:1fr auto}.brain-console .editorial-links {grid-column:1/-1;grid-row:2;justify-content:space-between;padding-bottom:10px}.brain-console .editorial-theme {grid-column:2;grid-row:1}.brain-console .urban-main-grid {grid-template-columns:1fr}.brain-console .brain-stats {grid-template-columns:repeat(2,1fr)}.brain-console .editorial-introduction {grid-template-columns:1fr;gap:20px}.brain-console .editorial-pillars {grid-template-columns:1fr}}
 @media(max-width:480px){.brain-console .editorial-links {gap:8px}.brain-console .editorial-links a {font-size:11px}.brain-console .urban-agents {grid-template-columns:1fr}.brain-console .brain-head {align-items:flex-start;flex-direction:column}.brain-console .editorial-hero {padding:12vw 7vw}.brain-console .urban-outcomes,.brain-console .urban-horizons {grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.brain-console *, .brain-console *::before,.brain-console *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.brain-console[data-theme=dark] {--bg:#050505;--surface:#111;--surface-alt:#191919;--text:#ebebeb;--muted:#a4a4a4;--border:#ffffff1a;--grid-line:#292929}
+.brain-console h1,.brain-console h2,.brain-console h3,.brain-console .editorial-wordmark,.brain-console .brain-stat strong,.brain-console .editorial-hero h1,.brain-console .urban-outcomes strong,.brain-console .urban-horizons strong {font-family:"Newsreader",Georgia,serif}
+.brain-console .urban-eyebrow,.brain-console .editorial-kicker,.brain-console .editorial-category {font-family:"Space Grotesk",sans-serif;letter-spacing:.2em}
+.brain-console .editorial-nav {position:sticky;top:0;z-index:20;background:var(--bg);backdrop-filter:blur(12px)}
+.brain-console .editorial-links a.active,.brain-console .editorial-links a:hover {border-color:#10b981}
+.brain-console[data-theme=dark] .brain-panel {border:1px solid var(--border);border-radius:22px;background:rgba(255,255,255,.02);padding:clamp(20px,3vw,36px);margin:18px 0}
+.brain-console[data-theme=dark] .urban-intro {background:transparent}
+.brain-console .urban-eyebrow,.brain-console .editorial-wordmark span {color:#10b981}
+.brain-console .editorial-hero h1 em {color:#10b981}
+.brain-console .topology-viewport {position:relative;background:#0b0b0b;border:1px solid #ffffff1a;border-radius:20px;overflow:auto;max-height:650px}
+.brain-console .topology-viewport svg {display:block;width:100%;min-width:500px;height:auto;max-height:650px}
+.brain-console .topology-viewport line,.brain-console .topology-viewport circle {cursor:pointer}
+.brain-console .topology-zoom {position:absolute;top:12px;right:12px;z-index:1;display:flex;gap:4px}
+.brain-console .topology-legend {font:11px/1.8 "Space Grotesk",sans-serif;color:var(--muted);padding-top:12px}
+.brain-console .topology-controls {display:flex;gap:6px;flex-wrap:wrap}
+.brain-console .topology-controls button[aria-pressed=true] {border-color:#10b981;color:#10b981}
+.brain-console .urban-message-meta strong {color:#38bdf8}
+.brain-console .editorial-hero {min-height:calc(100vh - 84px);background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);padding:50px 0}
+.brain-console .editorial-hero h1 {color:var(--text)}
+.brain-console .editorial-kicker,.brain-console .editorial-description {color:var(--muted)}
+.brain-console .editorial-primary {background:#ebebeb;color:#050505}
+.brain-console .editorial-secondary {background:transparent;color:var(--text);border-color:var(--border)}
+.brain-console .cyber-hero-image {min-height:520px;background-position:center;background-size:cover;border:1px solid var(--border);border-radius:28px;display:flex;align-items:end;padding:24px}
+.brain-console .cyber-hero-image span {font:10px "Space Grotesk",sans-serif;letter-spacing:.2em;color:#eee}
+@media(max-width:850px){.brain-console .editorial-hero {grid-template-columns:1fr}.brain-console .cyber-hero-image {min-height:340px}}
+@media(prefers-reduced-motion:reduce){.brain-console *, .brain-console *::before,.brain-console *::after {animation:none!important;transition:none!important}}

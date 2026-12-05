@@ -5,15 +5,15 @@ import city from "../agents/assets/city-hero.png";
 export function HomePage() {
   return <Dashboard>
     <div className="editorial-home">
-      <section className="editorial-hero" style={{backgroundImage: `linear-gradient(90deg, rgba(10,19,31,.72), rgba(10,19,31,.16)), url(${city})`}}>
+      <section className="editorial-hero">
         <div className="editorial-hero-copy">
           <p className="editorial-kicker">BRAIN · INTELLIGENT URBAN MOBILITY</p>
-          <h1>A city that<br/><em>thinks ahead.</em></h1>
-          <p className="editorial-description">Eight intelligent agents. One connected city. BRAIN observes, predicts and coordinates traffic in real time.</p>
+          <h1>Intelligence<br/><em>in motion.</em></h1>
+          <p className="editorial-description">Eight specialized agents. One connected city. BRAIN observes, predicts and coordinates urban traffic in real time.</p>
           <div className="editorial-actions"><Link className="editorial-primary" to="/simulation">Launch simulation <span>↗</span></Link>
             <Link className="editorial-secondary" to="/agents">Explore intelligence <span>↗</span></Link></div>
         </div>
-        <div className="editorial-hero-caption">A NEW PERSPECTIVE ON URBAN FLOW</div>
+        <div className="cyber-hero-image" style={{backgroundImage:`linear-gradient(0deg, rgba(5,5,5,.7), transparent), url(${city})`}} role="img" aria-label="Illustration of a city at dusk"><span>URBAN MOBILITY · ILLUSTRATION</span></div>
       </section>
       <section className="editorial-introduction"><div><p className="urban-eyebrow">A MORE CONNECTED WAY FORWARD</p>
         <h2>Understanding the city<br/><em>as a whole.</em></h2></div>

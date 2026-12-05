@@ -342,10 +342,10 @@ export function useConsole() {
 }
 
 export function Dashboard({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem("brain-editorial-theme") === "dark" ? "dark" : "light");
+  const [theme, setTheme] = useState(() => localStorage.getItem("brain-cyber-theme") === "light" ? "light" : "dark");
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    localStorage.setItem("brain-editorial-theme", next);
+    localStorage.setItem("brain-cyber-theme", next);
     setTheme(next);
   };
   return <section className="brain-console" data-theme={theme}
