@@ -59,73 +59,73 @@ export function BottomControlBar({
   onTargetVehiclesChange,
 }: BottomControlBarProps) {
   return (
-    <footer className="h-20 shrink-0 bg-[#0b111e] border-t border-slate-800/90 px-4 flex items-center justify-between gap-4 z-20">
+    <footer className="sim-bottombar min-h-[4.5rem] shrink-0 px-3 lg:px-5 py-2 flex items-center justify-between gap-2.5 lg:gap-4 z-20 overflow-x-auto">
       {/* LEFT GROUP: Playback Controls */}
       <div className="flex items-center gap-2 shrink-0">
         {!running ? (
           <button
             onClick={onStart}
-            className="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+            className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition-colors"
           >
             Start Simulation
           </button>
         ) : paused ? (
           <button
             onClick={onResume}
-            className="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+            className="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold tracking-wide transition-colors"
           >
             Resume
           </button>
         ) : (
           <button
             onClick={onPause}
-            className="px-4 py-2 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+            className="px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold tracking-wide transition-colors"
           >
             Pause
           </button>
         )}
         <button
           onClick={onStep}
-          className="px-3 py-2 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-colors"
+          className="sim-control-btn px-3.5 py-2 rounded-full text-xs font-medium"
         >
           Step
         </button>
         <button
           onClick={onReset}
-          className="px-3 py-2 rounded-md bg-slate-800 hover:bg-rose-900/70 border border-slate-700 text-slate-200 text-xs font-medium transition-colors"
+          className="sim-control-btn px-3.5 py-2 rounded-full text-xs font-medium hover:border-rose-500/50 hover:text-rose-400"
         >
           Reset
         </button>
       </div>
 
       {/* CENTER GROUP: Time, Mode & Target Demand */}
-      <div className="hidden md:flex items-center gap-4 px-4 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/90">
+      <div className="sim-card hidden md:flex items-center gap-3 lg:gap-4 px-3.5 py-1.5 rounded-2xl shrink-0">
         <div className="text-left">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Sim Time</div>
-          <div className="font-mono text-xs font-semibold text-slate-100 tabular-nums">
-            {simTimeS.toFixed(1)} s <span className="text-slate-500 font-normal">· #{sequence}</span>
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Sim Time</div>
+          <div className="font-mono text-xs font-semibold tabular-nums whitespace-nowrap">
+            {simTimeS.toFixed(1)} s <span className="sim-muted-text font-normal">· #{sequence}</span>
           </div>
         </div>
 
-        <div className="h-7 w-px bg-slate-800" />
+        <div className="sim-divider h-6 w-px" />
 
         <button
           onClick={onToggleMode}
-          className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
+          className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap ${
             mode === "AI_INJECTOR"
-              ? "bg-violet-500/20 text-violet-300 border-violet-500/50 hover:bg-violet-500/30"
-              : "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"
+              ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/45 hover:bg-emerald-500/25"
+              : "sim-control-btn"
           }`}
         >
           {mode} · Epoch {modeEpoch}
         </button>
 
-        <div className="h-7 w-px bg-slate-800" />
+        <div className="sim-divider h-6 w-px" />
 
         <div className="flex items-center gap-2">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-slate-400">Target Demand</div>
-            <div className="font-mono text-xs text-slate-200 tabular-nums">{targetVehicles} vehicles</div>
+            <div className="sim-meta text-[9px] uppercase sim-muted-text whitespace-nowrap">Target Demand</div>
+            <div className="font-mono text-xs tabular-nums whitespace-nowrap">{targetVehicles} vehicles</div>
           </div>
           <input
             type="range"
@@ -134,46 +134,47 @@ export function BottomControlBar({
             step={10}
             value={targetVehicles}
             onChange={(e) => onTargetVehiclesChange(Number(e.target.value))}
-            className="w-24 accent-cyan-400 cursor-pointer"
+            aria-label="Target Vehicle Demand"
+            className="w-20 lg:w-24 accent-emerald-500 cursor-pointer"
           />
         </div>
       </div>
 
       {/* RIGHT GROUP: Formatted Live Telemetry Stats */}
-      <div className="flex items-center gap-4 shrink-0">
+      <div className="flex items-center gap-3 lg:gap-4 shrink-0">
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Active Vehicles</div>
-          <div className="font-mono text-sm font-semibold text-cyan-300 tabular-nums">
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Active</div>
+          <div className="font-mono text-sm font-semibold sim-accent-text tabular-nums">
             {activeVehicles}
           </div>
         </div>
         <div className="hidden xl:block text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Completed</div>
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Completed</div>
           <div className="font-mono text-sm font-semibold text-emerald-400 tabular-nums">
             {completedTrips}
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Avg Speed</div>
-          <div className="font-mono text-sm font-semibold text-slate-100 tabular-nums">
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Speed</div>
+          <div className="font-mono text-sm font-semibold tabular-nums whitespace-nowrap">
             {avgSpeedMps.toFixed(1)} m/s
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Max Queue</div>
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Max Q</div>
           <div
-            className={`font-mono text-sm font-semibold tabular-nums ${
-              maxQueue > 4 ? "text-amber-400" : "text-slate-100"
+            className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap ${
+              maxQueue > 4 ? "text-amber-400" : ""
             }`}
           >
             {maxQueue} veh
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Incidents</div>
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Incidents</div>
           <div
             className={`font-mono text-sm font-semibold tabular-nums ${
-              incidentCount > 0 ? "text-rose-400" : "text-slate-100"
+              incidentCount > 0 ? "text-rose-400" : ""
             }`}
           >
             {incidentCount}
@@ -182,14 +183,14 @@ export function BottomControlBar({
         <button
           onClick={onTogglePerfModal}
           title="Click for full performance breakdown"
-          className={`hidden lg:block text-right border-l border-slate-800 pl-3 rounded px-1.5 py-0.5 transition-colors ${
-            showPerfModal ? "bg-cyan-500/15" : "hover:bg-slate-800/60"
+          className={`sim-card hidden lg:block text-right rounded-xl px-2.5 py-1 transition-colors ${
+            showPerfModal ? "border-emerald-500/50" : "hover:opacity-90"
           }`}
         >
-          <div className="text-[10px] uppercase tracking-wider text-slate-400">Perf & Telemetry</div>
-          <div className="font-mono text-[11px] text-slate-300 tabular-nums">
-            step {stepMs.toFixed(0)}ms (p95 {stepP95Ms.toFixed(0)}) · {drawCalls}dc ·{" "}
-            <span className="text-emerald-400">{fps} FPS</span> · {wsLatencyMs.toFixed(0)}ms ws
+          <div className="sim-meta text-[9px] uppercase sim-muted-text">Perf &amp; Telemetry</div>
+          <div className="font-mono text-[11px] tabular-nums whitespace-nowrap">
+            {stepMs.toFixed(0)}ms (p95 {stepP95Ms.toFixed(0)}) · {drawCalls}dc ·{" "}
+            <span className="text-emerald-400">{fps} FPS</span>
           </div>
         </button>
       </div>

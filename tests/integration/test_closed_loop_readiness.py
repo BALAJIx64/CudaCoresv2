@@ -247,7 +247,8 @@ def test_emergency_priority_safety_envelope():
     assert validate_envelope(approved, snap, caps, {}) is None
 
 
-def test_live_app_creates_app_and_returns_503_when_sumo_missing():
+def test_live_app_creates_app_and_returns_503_when_sumo_missing(monkeypatch):
+    monkeypatch.setattr("simulation.engine.sumo_engine.SUMO_EXE", "missing_sumo.exe")
     app = create_live_app()
     with TestClient(app) as client:
         health = client.get("/api/v1/health").json()

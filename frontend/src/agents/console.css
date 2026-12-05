@@ -109,3 +109,4 @@
 .brain-tree li { position: relative; margin: 0.4rem 0; background: #16222c; padding: 0.35rem 0.55rem; border-radius: 0.25rem; }
 .brain-tree li::before { content: ""; position: absolute; left: -1.2rem; top: 0.85rem; width: 1.2rem; border-top: 2px solid #2b4c5e; }
 .brain-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.brain-console .brain-json { margin: 4px 0 0; padding: 8px; background: #0b1116; border: 1px solid #223544; border-radius: 4px; font-size: 11px; color: #cbd5e1; max-height: 150px; overflow: auto; white-space: pre-wrap; word-break: break-word; }

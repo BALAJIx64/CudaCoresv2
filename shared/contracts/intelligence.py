@@ -22,7 +22,7 @@ class AgentObservation(StrictModel):
 
     observation_id: str = Field(min_length=1, max_length=64)
     agent_id: str = Field(min_length=1, max_length=64)
-    junction_id: str = Field(min_length=1, max_length=64)
+    junction_id: str | None = Field(default=None, min_length=1, max_length=64)
     simulation_time_s: float = Field(ge=0.0)
     local_road_states: list[RoadState] = Field(default_factory=list)
     abnormal_measurements: list[str] = Field(default_factory=list)

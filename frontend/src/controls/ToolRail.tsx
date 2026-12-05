@@ -119,7 +119,7 @@ export function ToolRail({
 
   return (
     <div className="relative z-20 flex h-full shrink-0">
-      <div className="w-16 h-full bg-[#0b111e] border-r border-slate-800/90 flex flex-col items-center py-3 gap-2">
+      <div className="sim-rail w-16 h-full flex flex-col items-center py-3 gap-2">
         {TOOL_ITEMS.map((t) => {
           const active = activeTool === t.id && !showIncidentsDrawer;
           const isDanger = t.id === "blockage" || t.id === "accident";
@@ -132,23 +132,19 @@ export function ToolRail({
                 onSelectTool(t.id);
                 setOpenPopover(null);
               }}
-              className={`group relative w-11 h-11 rounded-lg flex items-center justify-center transition-all border ${
-                active
-                  ? isDanger
-                    ? "bg-rose-500/20 text-rose-300 border-rose-500/60 shadow-[0_0_12px_rgba(244,63,94,0.2)]"
-                    : "bg-cyan-500/20 text-cyan-300 border-cyan-500/60 shadow-[0_0_12px_rgba(34,211,238,0.2)]"
-                  : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:bg-slate-800/80 hover:border-slate-700"
+              className={`sim-tool-btn group relative w-11 h-11 rounded-xl flex items-center justify-center ${
+                active ? (isDanger ? "is-danger" : "is-active") : ""
               }`}
             >
               {t.icon}
-              <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] font-medium text-slate-100 shadow-lg z-40">
+              <span className="sim-popover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium shadow-lg z-40">
                 {t.label}
               </span>
             </button>
           );
         })}
 
-        <div className="w-9 h-px bg-slate-800 my-1" />
+        <div className="sim-divider w-9 h-px my-1" />
 
         <button
           title="Incident Management"
@@ -157,10 +153,8 @@ export function ToolRail({
             onToggleIncidentsDrawer();
             setOpenPopover(null);
           }}
-          className={`group relative w-11 h-11 rounded-lg flex items-center justify-center border transition-all ${
-            showIncidentsDrawer
-              ? "bg-amber-500/20 text-amber-300 border-amber-500/60"
-              : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:bg-slate-800/80"
+          className={`sim-tool-btn group relative w-11 h-11 rounded-xl flex items-center justify-center ${
+            showIncidentsDrawer ? "is-amber" : ""
           }`}
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -172,7 +166,7 @@ export function ToolRail({
               {incidentCount}
             </span>
           )}
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] font-medium text-slate-100 shadow-lg z-40">
+          <span className="sim-popover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium shadow-lg z-40">
             Active Incidents ({incidentCount})
           </span>
         </button>
@@ -181,17 +175,15 @@ export function ToolRail({
           title="Camera Presets"
           aria-label="Camera Presets"
           onClick={() => setOpenPopover((p) => (p === "camera" ? null : "camera"))}
-          className={`group relative w-11 h-11 rounded-lg flex items-center justify-center border transition-all ${
-            openPopover === "camera"
-              ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/60"
-              : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:bg-slate-800/80"
+          className={`sim-tool-btn group relative w-11 h-11 rounded-xl flex items-center justify-center ${
+            openPopover === "camera" ? "is-active" : ""
           }`}
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
             <rect x="2" y="6" width="14" height="12" rx="2" />
             <path d="M16 10l6-3v10l-6-3v-4z" strokeLinejoin="round" />
           </svg>
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] font-medium text-slate-100 shadow-lg z-40">
+          <span className="sim-popover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium shadow-lg z-40">
             Camera Controls
           </span>
         </button>
@@ -200,10 +192,8 @@ export function ToolRail({
           title="Map Layers & Overlays"
           aria-label="Map Layers & Overlays"
           onClick={() => setOpenPopover((p) => (p === "layers" ? null : "layers"))}
-          className={`group relative w-11 h-11 rounded-lg flex items-center justify-center border transition-all ${
-            openPopover === "layers"
-              ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/60"
-              : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:bg-slate-800/80"
+          className={`sim-tool-btn group relative w-11 h-11 rounded-xl flex items-center justify-center ${
+            openPopover === "layers" ? "is-active" : ""
           }`}
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -211,7 +201,7 @@ export function ToolRail({
             <path d="M2 12l10 5 10-5" />
             <path d="M2 17l10 5 10-5" />
           </svg>
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] font-medium text-slate-100 shadow-lg z-40">
+          <span className="sim-popover pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-14 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-medium shadow-lg z-40">
             Map Layers & Overlays
           </span>
         </button>
@@ -219,38 +209,38 @@ export function ToolRail({
 
       {/* Camera Popover */}
       {openPopover === "camera" && (
-        <div className="absolute left-[72px] bottom-16 w-56 bg-[#0f172a]/95 backdrop-blur-md border border-slate-700/90 rounded-lg shadow-2xl p-3 space-y-2 text-xs z-40">
-          <div className="font-semibold text-slate-200 border-b border-slate-800 pb-1.5">
+        <div className="sim-popover absolute left-[72px] bottom-16 w-56 rounded-2xl shadow-2xl p-3.5 space-y-2 text-xs z-40">
+          <div className="sim-serif sim-border-b text-sm font-medium pb-1.5">
             Camera Controls
           </div>
           <div className="grid grid-cols-1 gap-1.5">
             <button
               onClick={() => onCameraPreset("perspective")}
-              className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-left text-slate-200 transition-colors"
+              className="sim-control-btn px-3 py-1.5 rounded-lg text-left"
             >
               Elevated Perspective
             </button>
             <button
               onClick={() => onCameraPreset("top_down")}
-              className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-left text-slate-200 transition-colors"
+              className="sim-control-btn px-3 py-1.5 rounded-lg text-left"
             >
               Top-Down Tactical View
             </button>
             <button
               onClick={() => onCameraPreset("reset")}
-              className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-left text-slate-200 transition-colors"
+              className="sim-control-btn px-3 py-1.5 rounded-lg text-left"
             >
               Reset Default Camera
             </button>
             <button
               disabled={!canFollowVehicle}
               onClick={onToggleFollowVehicle}
-              className={`px-3 py-1.5 rounded-md text-left transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-left border transition-colors ${
                 !canFollowVehicle
-                  ? "bg-slate-900 text-slate-600 cursor-not-allowed"
+                  ? "sim-pill sim-muted-text opacity-50 cursor-not-allowed"
                   : followVehicle
-                  ? "bg-cyan-600 text-white"
-                  : "bg-slate-800 hover:bg-slate-700 text-slate-200"
+                  ? "bg-emerald-600 border-emerald-500 text-white"
+                  : "sim-control-btn"
               }`}
             >
               {followVehicle ? "Stop Following Vehicle" : "Follow Selected Vehicle"}
@@ -261,21 +251,21 @@ export function ToolRail({
 
       {/* Map Layers Popover */}
       {openPopover === "layers" && (
-        <div className="absolute left-[72px] bottom-4 w-60 bg-[#0f172a]/95 backdrop-blur-md border border-slate-700/90 rounded-lg shadow-2xl p-3 space-y-2 text-xs z-40">
-          <div className="font-semibold text-slate-200 border-b border-slate-800 pb-1.5">
-            Map Layers & Quality
+        <div className="sim-popover absolute left-[72px] bottom-4 w-60 rounded-2xl shadow-2xl p-3.5 space-y-2 text-xs z-40">
+          <div className="sim-serif sim-border-b text-sm font-medium pb-1.5">
+            Map Layers &amp; Quality
           </div>
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
-            <span className="text-slate-300">Graphics Quality</span>
+          <div className="sim-border-b flex items-center justify-between pb-1.5">
+            <span className="sim-muted-text">Graphics Quality</span>
             <div className="flex gap-1">
               {(["low", "medium", "high"] as GraphicsQuality[]).map((q) => (
                 <button
                   key={q}
                   onClick={() => onQualityChange(q)}
-                  className={`px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] uppercase font-semibold border ${
                     quality === q
-                      ? "bg-cyan-500/25 text-cyan-300 border border-cyan-500/50"
-                      : "bg-slate-800 text-slate-400 hover:text-slate-200"
+                      ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/45"
+                      : "sim-control-btn sim-muted-text"
                   }`}
                 >
                   {q}
@@ -296,13 +286,13 @@ export function ToolRail({
               ["shadows", "3D Soft Shadows"],
             ] as [keyof MapOverlaySettings, string][]
           ).map(([key, label]) => (
-            <label key={key} className="flex items-center justify-between cursor-pointer py-0.5 text-slate-300 hover:text-white">
+            <label key={key} className="flex items-center justify-between cursor-pointer py-0.5 hover:opacity-90">
               <span>{label}</span>
               <input
                 type="checkbox"
                 checked={overlays[key]}
                 onChange={() => onToggleOverlay(key)}
-                className="accent-cyan-400 w-3.5 h-3.5"
+                className="accent-emerald-500 w-3.5 h-3.5"
               />
             </label>
           ))}

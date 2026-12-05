@@ -52,10 +52,12 @@ def test_unavailable_production_network_fails_before_engine_initialization():
             return super().get_capabilities().model_copy(update={"is_mock":False})
     app = create_app(ProductionShape,":memory:",lambda:network(2),automatic_steps=False)
     with TestClient(app) as c:
+        # Agent count (8 specialized roles) is independent of junction count (2),
+        # so startup proceeds to provenance verification and rejects mock frames for is_mock=False.
         result = c.post("/api/v1/simulation/start")
-        assert result.status_code==409
-        assert "eight" in result.json()["detail"]
-        assert c.get("/api/v1/health").json()["state"]=="idle"
+        assert result.status_code == 409
+        assert "provenance" in result.json()["detail"].lower()
+        assert c.get("/api/v1/health").json()["state"] == "faulted"
 
 
 def test_cached_mode_transfer_waits_for_engine_frame():

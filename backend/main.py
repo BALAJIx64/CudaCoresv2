@@ -238,11 +238,10 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def matrices():
         rt = observed()
         data = rt.world.matrices()
-        models = {r:m for a in rt.control.agents.values() for r,m in a.approaches.items()}
-        data["predicted_storage_ratio"] = [models[r].forecast.predicted_storage_ratio if r in models and models[r].forecast else None
-                                            for r in rt.world.road_ids]
-        data["incident_evidence_score"] = [models[r].hypothesis["evidence_score"] if r in models and models[r].hypothesis else None
-                                          for r in rt.world.road_ids]
+        forecasts = rt.control.prediction_agent.storage_ratio_map()
+        risks = rt.control.incident_agent.risk_map()
+        data["predicted_storage_ratio"] = [forecasts.get(r) for r in rt.world.road_ids]
+        data["incident_evidence_score"] = [risks.get(r) for r in rt.world.road_ids]
         return data
 
     @app.get("/api/v1/agents")
@@ -255,7 +254,40 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
 
     @app.get("/api/v1/forecasts")
     async def forecasts():
-        return {r:a.report() for agent in observed().control.agents.values() for r,a in agent.approaches.items()}
+        return {r: tr.report() for r, tr in observed().control.prediction_agent.trackers.items()}
+
+    @app.get("/api/v1/junctions/observations")
+    async def junction_observations():
+        return list(observed().world.junction_observations.values())
+
+    @app.get("/api/v1/ml/status")
+    async def ml_status():
+        rt = runtime()
+        from intelligence.ml.registry import DEFAULT_ARTIFACTS_DIR, ModelRegistry
+
+        reg = ModelRegistry(DEFAULT_ARTIFACTS_DIR).load_index()
+        f_eval_p = DEFAULT_ARTIFACTS_DIR / "forecast_evaluation.json"
+        i_eval_p = DEFAULT_ARTIFACTS_DIR / "incident_evaluation.json"
+        m_path = ROOT / "data/ml/manifest.json"
+        return {
+            "registry": reg,
+            "dataset_manifest": json.loads(m_path.read_text(encoding="utf-8")) if m_path.is_file() else None,
+            "forecast_evaluation": json.loads(f_eval_p.read_text(encoding="utf-8")) if f_eval_p.is_file() else None,
+            "incident_evaluation": json.loads(i_eval_p.read_text(encoding="utf-8")) if i_eval_p.is_file() else None,
+            "live_prediction_ml": rt.control.prediction_agent.ml_forecaster.status_summary() if rt.control else None,
+            "live_incident_ml": rt.control.incident_agent.ml_classifier.status_summary() if rt.control else None,
+        }
+
+    @app.get("/api/v1/ml/records")
+    async def ml_records(limit: int = Query(500, ge=1, le=5000)):
+        rt = observed()
+        return {
+            "run_id": rt.world.run_id,
+            "ml_model_trained": False,
+            "horizons_s": list(rt.control.prediction_agent.horizons),
+            "accuracy_by_horizon": rt.control.prediction_agent.accuracy_summary(),
+            "records": rt.world.export_ml_records()[-limit:],
+        }
 
     @app.get("/api/v1/decisions")
     async def decisions():
@@ -303,6 +335,11 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
     async def comparisons():
         return runtime().journal.comparisons()
 
+    @app.get("/api/v1/benchmark/scientific")
+    async def scientific_benchmark():
+        p = ROOT / "data/results/phase9_benchmark.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
     @app.get("/api/v1/console")
     async def console():
         rt = runtime()
@@ -310,7 +347,8 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
         status["default_start"] = default_network is not None
         if not rt.world or not rt.world.snapshot:
             return dict(status=status, agents=[], messages=[], decisions=[], metrics=None, samples=[],
-                        network=None, matrices=None)
+                        network=None, matrices=None, junction_observations=[], incidents_observed=[],
+                        prediction_accuracy={}, ml_status=await ml_status())
         net = rt.world.network
         net_summary = {
             "network_id": net.network_id,
@@ -334,10 +372,30 @@ def create_app(engine_factory=MockSimulator, db_path=ROOT/"data/brain.sqlite3", 
                 for r in net.roads
             ],
         }
-        return dict(status=status, agents=await agents(), messages=list(rt.control.messages)[-64:],
-                    decisions=await traces(), metrics=rt.measure.report,
-                    samples=rt.journal.samples(rt.config.run_id,120),
-                    network=net_summary, matrices=await matrices())
+        inc_obs = [
+            {
+                "road_id": rid,
+                "lifecycle_stage": tr.lifecycle_stage,
+                "hypothesis": tr.hypothesis,
+                "recoveries": list(tr.recoveries),
+            }
+            for rid, tr in rt.control.incident_agent.trackers.items()
+            if tr.lifecycle_stage != "normal" or tr.recoveries
+        ]
+        return dict(
+            status=status,
+            agents=await agents(),
+            messages=list(rt.control.messages)[-64:],
+            decisions=await traces(),
+            metrics=rt.measure.report,
+            samples=rt.journal.samples(rt.config.run_id, 120),
+            network=net_summary,
+            matrices=await matrices(),
+            junction_observations=list(rt.world.junction_observations.values()),
+            incidents_observed=inc_obs,
+            prediction_accuracy=rt.control.prediction_agent.accuracy_summary(),
+            ml_status=await ml_status(),
+        )
 
     @app.websocket("/ws/v1/{channel}")
     async def stream(ws: WebSocket, channel: str, after: int=Query(0,ge=0),run_id: str | None=None):

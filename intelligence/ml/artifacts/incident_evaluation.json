@@ -1,0 +1,173 @@
+{
+  "split": {
+    "train_runs": [
+      "run_000_normal_s1000",
+      "run_001_low_demand_s1017",
+      "run_002_moderate_demand_s1034",
+      "run_003_high_demand_s1051",
+      "run_004_demand_surge_s1068",
+      "run_005_breakdown_s1085",
+      "run_006_accident_s1102",
+      "run_007_lane_obstruction_s1119",
+      "run_008_road_blockage_s1136",
+      "run_009_signal_failure_s1153",
+      "run_010_emergency_corridor_s1170",
+      "run_011_multi_disruption_s1187",
+      "run_012_normal_s1204",
+      "run_013_low_demand_s1221",
+      "run_014_moderate_demand_s1238",
+      "run_015_high_demand_s1255",
+      "run_016_demand_surge_s1272",
+      "run_017_breakdown_s1289",
+      "run_018_accident_s1306",
+      "run_019_lane_obstruction_s1323",
+      "run_020_road_blockage_s1340",
+      "run_021_signal_failure_s1357",
+      "run_022_emergency_corridor_s1374",
+      "run_023_multi_disruption_s1391"
+    ],
+    "val_runs": [
+      "run_024_normal_s1408",
+      "run_025_low_demand_s1425",
+      "run_026_moderate_demand_s1442",
+      "run_027_high_demand_s1459",
+      "run_028_demand_surge_s1476",
+      "run_029_breakdown_s1493",
+      "run_030_accident_s1510",
+      "run_031_lane_obstruction_s1527",
+      "run_032_road_blockage_s1544",
+      "run_033_signal_failure_s1561",
+      "run_034_emergency_corridor_s1578",
+      "run_035_multi_disruption_s1595"
+    ],
+    "test_runs": [
+      "run_036_normal_s1612",
+      "run_037_low_demand_s1629",
+      "run_038_moderate_demand_s1646",
+      "run_039_high_demand_s1663",
+      "run_040_demand_surge_s1680",
+      "run_041_breakdown_s1697",
+      "run_042_accident_s1714",
+      "run_043_lane_obstruction_s1731",
+      "run_044_road_blockage_s1748",
+      "run_045_signal_failure_s1765",
+      "run_046_emergency_corridor_s1782",
+      "run_047_multi_disruption_s1799"
+    ],
+    "train_rows": 56138,
+    "val_rows": 28069,
+    "test_rows": 28069
+  },
+  "test_sim_hours": 0.3,
+  "selected": "hist_gradient_boosting_raw",
+  "promoted": true,
+  "tuned_threshold": 0.85,
+  "candidates": {
+    "statistical_baseline": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          27874,
+          1
+        ],
+        [
+          194,
+          0
+        ]
+      ],
+      "false_alarms_per_sim_hour": 3.33,
+      "missed_disruption_rows": 194,
+      "event_metrics": {
+        "true_incident_events": 7,
+        "detected_incident_events": 0,
+        "missed_incident_events": 7,
+        "event_recall": 0.0,
+        "false_alarm_events_per_sim_hour": 3.33,
+        "mean_detection_latency_s": null
+      }
+    },
+    "hist_gradient_boosting_raw": {
+      "precision": 0.8409,
+      "recall": 0.3814,
+      "f1": 0.5248,
+      "confusion_matrix": [
+        [
+          27861,
+          14
+        ],
+        [
+          120,
+          74
+        ]
+      ],
+      "false_alarms_per_sim_hour": 46.67,
+      "missed_disruption_rows": 120,
+      "event_metrics": {
+        "true_incident_events": 7,
+        "detected_incident_events": 3,
+        "missed_incident_events": 4,
+        "event_recall": 0.4286,
+        "false_alarm_events_per_sim_hour": 16.67,
+        "mean_detection_latency_s": 0.67
+      },
+      "train_duration_s": 1.709,
+      "threshold": 0.85
+    },
+    "hist_gradient_boosting_hysteresis": {
+      "precision": 0.8875,
+      "recall": 0.366,
+      "f1": 0.5182,
+      "confusion_matrix": [
+        [
+          27866,
+          9
+        ],
+        [
+          123,
+          71
+        ]
+      ],
+      "false_alarms_per_sim_hour": 30.0,
+      "missed_disruption_rows": 123,
+      "event_metrics": {
+        "true_incident_events": 7,
+        "detected_incident_events": 3,
+        "missed_incident_events": 4,
+        "event_recall": 0.4286,
+        "false_alarm_events_per_sim_hour": 10.0,
+        "mean_detection_latency_s": 2.67
+      },
+      "train_duration_s": 1.709,
+      "threshold": 0.85,
+      "val_f1": 0.5723
+    },
+    "isolation_forest": {
+      "precision": 0.0153,
+      "recall": 0.1289,
+      "f1": 0.0274,
+      "confusion_matrix": [
+        [
+          26267,
+          1608
+        ],
+        [
+          169,
+          25
+        ]
+      ],
+      "false_alarms_per_sim_hour": 5360.0,
+      "missed_disruption_rows": 169,
+      "event_metrics": {
+        "true_incident_events": 7,
+        "detected_incident_events": 2,
+        "missed_incident_events": 5,
+        "event_recall": 0.2857,
+        "false_alarm_events_per_sim_hour": 450.0,
+        "mean_detection_latency_s": 25.0
+      },
+      "train_duration_s": 0.39
+    }
+  }
+}

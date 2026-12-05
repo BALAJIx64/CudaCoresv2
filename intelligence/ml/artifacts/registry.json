@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "models": {
+    "forecast_queue_10s": {
+      "model_id": "brain-queue-10s",
+      "model_version": "1.0.0",
+      "task": "queue_forecast",
+      "model_type": "random_forest",
+      "dataset_id": "sumo_urban_v2_48runs",
+      "feature_schema_version": "1.0.0",
+      "feature_columns": [
+        "vehicle_count",
+        "arrival_rate_veh_h",
+        "departure_rate_veh_h",
+        "queue_length_vehicles",
+        "mean_speed_mps",
+        "speed_std_mps",
+        "occupancy_ratio",
+        "waiting_time_s",
+        "residual_capacity",
+        "congestion_pressure",
+        "road_open_flag",
+        "signal_is_green",
+        "phase_elapsed_s",
+        "phase_remaining_s",
+        "lag_queue_1",
+        "lag_queue_3",
+        "rolling_mean_queue_5",
+        "rolling_std_queue_5",
+        "queue_growth_rate",
+        "speed_change_rate",
+        "arrival_departure_imbalance",
+        "discharge_change_rate",
+        "time_since_observable_disruption_s",
+        "upstream_demand_veh",
+        "downstream_max_occ",
+        "downstream_min_residual",
+        "neighbor_mean_speed_mps",
+        "in_degree",
+        "out_degree",
+        "road_length_m",
+        "lane_count",
+        "capacity_vehicles",
+        "heavy_vehicle_ratio",
+        "emergency_present",
+        "is_ai_injector",
+        "recent_applied_interventions",
+        "observation_valid"
+      ],
+      "horizons_s": [
+        10.0
+      ],
+      "training_seed": 42,
+      "metrics": {
+        "overall": {
+          "mae": 0.1693,
+          "rmse": 0.5192,
+          "samples": 28069
+        },
+        "normal": {
+          "mae": 0.1596,
+          "rmse": 0.4631,
+          "samples": 27768
+        },
+        "congested": {
+          "mae": 0.8586,
+          "rmse": 1.5768,
+          "samples": 1383
+        },
+        "incident": {
+          "mae": 0.7674,
+          "rmse": 1.2622,
+          "samples": 194
+        },
+        "train_duration_s": 3.13,
+        "inference_ms_52roads": 0.062,
+        "abs_mae_improvement_vs_persistence": 0.178,
+        "rel_mae_improvement_vs_persistence_pct": 51.25
+      },
+      "preprocessing": {},
+      "artifact_path": "intelligence/ml/artifacts/forecast_queue_10s.joblib",
+      "artifact_sha256": "455e90b964a09e91a3b74849a813d3ecebc57fe40c4823c61b2b2176c6e9da44",
+      "artifact_size_bytes": 2915513,
+      "inference_requirements": [
+        "scikit-learn",
+        "numpy"
+      ],
+      "created_at": "2026-12-04T19:56:54.349431+00:00"
+    },
+    "forecast_queue_30s": {
+      "model_id": "brain-queue-30s",
+      "model_version": "1.0.0",
+      "task": "queue_forecast",
+      "model_type": "random_forest",
+      "dataset_id": "sumo_urban_v2_48runs",
+      "feature_schema_version": "1.0.0",
+      "feature_columns": [
+        "vehicle_count",
+        "arrival_rate_veh_h",
+        "departure_rate_veh_h",
+        "queue_length_vehicles",
+        "mean_speed_mps",
+        "speed_std_mps",
+        "occupancy_ratio",
+        "waiting_time_s",
+        "residual_capacity",
+        "congestion_pressure",
+        "road_open_flag",
+        "signal_is_green",
+        "phase_elapsed_s",
+        "phase_remaining_s",
+        "lag_queue_1",
+        "lag_queue_3",
+        "rolling_mean_queue_5",
+        "rolling_std_queue_5",
+        "queue_growth_rate",
+        "speed_change_rate",
+        "arrival_departure_imbalance",
+        "discharge_change_rate",
+        "time_since_observable_disruption_s",
+        "upstream_demand_veh",
+        "downstream_max_occ",
+        "downstream_min_residual",
+        "neighbor_mean_speed_mps",
+        "in_degree",
+        "out_degree",
+        "road_length_m",
+        "lane_count",
+        "capacity_vehicles",
+        "heavy_vehicle_ratio",
+        "emergency_present",
+        "is_ai_injector",
+        "recent_applied_interventions",
+        "observation_valid"
+      ],
+      "horizons_s": [
+        30.0
+      ],
+      "training_seed": 42,
+      "metrics": {
+        "overall": {
+          "mae": 0.2867,
+          "rmse": 0.7198,
+          "samples": 28069
+        },
+        "normal": {
+          "mae": 0.2777,
+          "rmse": 0.6954,
+          "samples": 27768
+        },
+        "congested": {
+          "mae": 0.9274,
+          "rmse": 1.7874,
+          "samples": 1383
+        },
+        "incident": {
+          "mae": 1.0134,
+          "rmse": 1.651,
+          "samples": 194
+        },
+        "train_duration_s": 3.249,
+        "inference_ms_52roads": 0.063,
+        "abs_mae_improvement_vs_persistence": 0.574,
+        "rel_mae_improvement_vs_persistence_pct": 66.69
+      },
+      "preprocessing": {},
+      "artifact_path": "intelligence/ml/artifacts/forecast_queue_30s.joblib",
+      "artifact_sha256": "ab6c2ff1ae2a5ef761373b405449428056b3c53403feee656a054de217fdba21",
+      "artifact_size_bytes": 3461844,
+      "inference_requirements": [
+        "scikit-learn",
+        "numpy"
+      ],
+      "created_at": "2026-12-04T19:56:58.501600+00:00"
+    },
+    "forecast_queue_60s": {
+      "model_id": "brain-queue-60s",
+      "model_version": "1.0.0",
+      "task": "queue_forecast",
+      "model_type": "random_forest",
+      "dataset_id": "sumo_urban_v2_48runs",
+      "feature_schema_version": "1.0.0",
+      "feature_columns": [
+        "vehicle_count",
+        "arrival_rate_veh_h",
+        "departure_rate_veh_h",
+        "queue_length_vehicles",
+        "mean_speed_mps",
+        "speed_std_mps",
+        "occupancy_ratio",
+        "waiting_time_s",
+        "residual_capacity",
+        "congestion_pressure",
+        "road_open_flag",
+        "signal_is_green",
+        "phase_elapsed_s",
+        "phase_remaining_s",
+        "lag_queue_1",
+        "lag_queue_3",
+        "rolling_mean_queue_5",
+        "rolling_std_queue_5",
+        "queue_growth_rate",
+        "speed_change_rate",
+        "arrival_departure_imbalance",
+        "discharge_change_rate",
+        "time_since_observable_disruption_s",
+        "upstream_demand_veh",
+        "downstream_max_occ",
+        "downstream_min_residual",
+        "neighbor_mean_speed_mps",
+        "in_degree",
+        "out_degree",
+        "road_length_m",
+        "lane_count",
+        "capacity_vehicles",
+        "heavy_vehicle_ratio",
+        "emergency_present",
+        "is_ai_injector",
+        "recent_applied_interventions",
+        "observation_valid"
+      ],
+      "horizons_s": [
+        60.0
+      ],
+      "training_seed": 42,
+      "metrics": {
+        "overall": {
+          "mae": 0.4057,
+          "rmse": 1.149,
+          "samples": 28069
+        },
+        "normal": {
+          "mae": 0.3979,
+          "rmse": 1.1273,
+          "samples": 27768
+        },
+        "congested": {
+          "mae": 0.8905,
+          "rmse": 1.8591,
+          "samples": 1383
+        },
+        "incident": {
+          "mae": 0.8199,
+          "rmse": 1.4916,
+          "samples": 194
+        },
+        "train_duration_s": 3.331,
+        "inference_ms_52roads": 0.062,
+        "abs_mae_improvement_vs_persistence": 0.5816,
+        "rel_mae_improvement_vs_persistence_pct": 58.91
+      },
+      "preprocessing": {},
+      "artifact_path": "intelligence/ml/artifacts/forecast_queue_60s.joblib",
+      "artifact_sha256": "ebcf311dd11fe9ca98ecde999e613cd146ed0d751d5c7b5c8b4d64979c427928",
+      "artifact_size_bytes": 3220656,
+      "inference_requirements": [
+        "scikit-learn",
+        "numpy"
+      ],
+      "created_at": "2026-12-04T19:57:02.821014+00:00"
+    },
+    "incident_classifier": {
+      "model_id": "brain-incident-hgbc",
+      "model_version": "1.1.0",
+      "task": "incident_detection",
+      "model_type": "hist_gradient_boosting_raw",
+      "dataset_id": "sumo_urban_v2_48runs",
+      "feature_schema_version": "1.0.0",
+      "feature_columns": [
+        "vehicle_count",
+        "arrival_rate_veh_h",
+        "departure_rate_veh_h",
+        "queue_length_vehicles",
+        "mean_speed_mps",
+        "speed_std_mps",
+        "occupancy_ratio",
+        "waiting_time_s",
+        "residual_capacity",
+        "congestion_pressure",
+        "road_open_flag",
+        "signal_is_green",
+        "phase_elapsed_s",
+        "phase_remaining_s",
+        "lag_queue_1",
+        "lag_queue_3",
+        "rolling_mean_queue_5",
+        "rolling_std_queue_5",
+        "queue_growth_rate",
+        "speed_change_rate",
+        "arrival_departure_imbalance",
+        "discharge_change_rate",
+        "time_since_observable_disruption_s",
+        "upstream_demand_veh",
+        "downstream_max_occ",
+        "downstream_min_residual",
+        "neighbor_mean_speed_mps",
+        "in_degree",
+        "out_degree",
+        "road_length_m",
+        "lane_count",
+        "capacity_vehicles",
+        "heavy_vehicle_ratio",
+        "emergency_present",
+        "is_ai_injector",
+        "recent_applied_interventions",
+        "observation_valid"
+      ],
+      "horizons_s": [
+        0.0
+      ],
+      "training_seed": 42,
+      "metrics": {
+        "precision": 0.8409,
+        "recall": 0.3814,
+        "f1": 0.5248,
+        "confusion_matrix": [
+          [
+            27861,
+            14
+          ],
+          [
+            120,
+            74
+          ]
+        ],
+        "false_alarms_per_sim_hour": 46.67,
+        "missed_disruption_rows": 120,
+        "event_metrics": {
+          "true_incident_events": 7,
+          "detected_incident_events": 3,
+          "missed_incident_events": 4,
+          "event_recall": 0.4286,
+          "false_alarm_events_per_sim_hour": 16.67,
+          "mean_detection_latency_s": 0.67
+        },
+        "train_duration_s": 1.709,
+        "threshold": 0.85
+      },
+      "preprocessing": {
+        "threshold": 0.85,
+        "confirm_k": 1
+      },
+      "artifact_path": "intelligence/ml/artifacts/incident_classifier.joblib",
+      "artifact_sha256": "a6a49029af881f6e25a6460e418a60ade0b40b8df49b9f9ee23dd543117d62ec",
+      "artifact_size_bytes": 282645,
+      "inference_requirements": [
+        "scikit-learn",
+        "numpy"
+      ],
+      "created_at": "2026-12-04T20:20:56.285036+00:00"
+    }
+  }
+}

@@ -210,7 +210,7 @@ export function SimulationPage() {
     : 6;
 
   return (
-    <div className="h-full w-full flex flex-col overflow-hidden bg-[#090d16]">
+    <div className="h-full w-full flex flex-col overflow-hidden">
       {errorMsg && (
         <div className="bg-rose-950/90 text-rose-100 px-3 py-1 text-xs border-b border-rose-800 shrink-0">
           {errorMsg} — Run <code className="font-mono">python scripts/run_sim_server.py</code> to stream live SUMO telemetry.
@@ -284,32 +284,32 @@ export function SimulationPage() {
               <CameraRig command={cameraCmd} followTarget={followTarget} />
             </Canvas>
           ) : (
-            <div className="flex items-center justify-center h-full text-slate-400 text-sm">
+            <div className="flex items-center justify-center h-full sim-muted-text text-sm">
               Loading 1.5 km × 1.5 km urban traffic district...
             </div>
           )}
 
-          <div className="absolute top-3 left-3 pointer-events-none flex items-center gap-2 bg-[#0d1320]/85 backdrop-blur border border-slate-800 rounded-md px-2.5 py-1 text-[11px] text-slate-300">
-            <span className="text-cyan-400 font-semibold uppercase">{activeTool}</span>
-            <span className="text-slate-600">|</span>
-            <span>{managedCount} Managed Junctions · {passiveCount} Passive Intersections · LHT</span>
+          <div className="sim-popover absolute top-3 left-3 pointer-events-none flex items-center gap-2 rounded-full px-3 py-1 text-[11px] shadow-sm">
+            <span className="sim-accent-text sim-meta text-[10px] font-semibold uppercase">{activeTool}</span>
+            <span className="sim-muted-text">|</span>
+            <span className="sim-muted-text">{managedCount} Managed Junctions · {passiveCount} Passive Intersections · LHT</span>
           </div>
 
           {showPerfModal && (
-            <div className="absolute bottom-3 right-3 z-30 w-72 bg-[#0b111e]/95 backdrop-blur border border-slate-700 rounded-lg p-3 shadow-2xl text-[11px] font-mono space-y-1.5">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-1 font-sans font-semibold text-xs text-cyan-300">
-                <span>Live Telemetry & Perf Breakdown</span>
-                <button onClick={() => setShowPerfModal(false)} className="text-slate-400 hover:text-white">✕</button>
+            <div className="sim-popover absolute bottom-3 right-3 z-30 w-72 rounded-2xl p-3.5 shadow-2xl text-[11px] font-mono space-y-1.5">
+              <div className="sim-border-b flex items-center justify-between pb-1.5 font-sans font-semibold text-xs">
+                <span className="sim-serif text-sm">Live Telemetry &amp; Perf Breakdown</span>
+                <button onClick={() => setShowPerfModal(false)} className="sim-muted-text hover:opacity-80">✕</button>
               </div>
-              <div className="flex justify-between"><span className="text-slate-400">Browser FPS</span><span className="text-emerald-400">{renderPerf.fps}</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">Frame Avg / P95</span><span>{renderPerf.frameAvgMs} / {renderPerf.frameP95Ms} ms</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">Draw Calls / Geos</span><span>{renderPerf.drawCalls} / {renderPerf.geometries}</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">JS Heap</span><span>{renderPerf.jsHeapMb !== null ? `${renderPerf.jsHeapMb} MB` : "N/A"}</span></div>
-              <div className="border-t border-slate-800 my-1" />
-              <div className="flex justify-between"><span className="text-slate-400">Step Avg / P95 / Max</span><span className="text-cyan-300">{backendPerf.step_avg_ms} / {backendPerf.step_p95_ms} / {backendPerf.step_max_ms} ms</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">SUMO Physics / Build</span><span>{backendPerf.sumo_step_ms} / {backendPerf.telemetry_build_ms} ms</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">JSON Ser / WS Lat</span><span>{backendPerf.serialize_ms} / {renderPerf.wsLatencyMs} ms</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">Python CPU / RSS</span><span>{backendPerf.cpu_percent}% / {backendPerf.rss_mb} MB</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">Browser FPS</span><span className="text-emerald-400">{renderPerf.fps}</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">Frame Avg / P95</span><span>{renderPerf.frameAvgMs} / {renderPerf.frameP95Ms} ms</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">Draw Calls / Geos</span><span>{renderPerf.drawCalls} / {renderPerf.geometries}</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">JS Heap</span><span>{renderPerf.jsHeapMb !== null ? `${renderPerf.jsHeapMb} MB` : "N/A"}</span></div>
+              <div className="sim-border-t my-1" />
+              <div className="flex justify-between"><span className="sim-muted-text">Step Avg / P95 / Max</span><span className="sim-accent-text">{backendPerf.step_avg_ms} / {backendPerf.step_p95_ms} / {backendPerf.step_max_ms} ms</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">SUMO Physics / Build</span><span>{backendPerf.sumo_step_ms} / {backendPerf.telemetry_build_ms} ms</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">JSON Ser / WS Lat</span><span>{backendPerf.serialize_ms} / {renderPerf.wsLatencyMs} ms</span></div>
+              <div className="flex justify-between"><span className="sim-muted-text">Python CPU / RSS</span><span>{backendPerf.cpu_percent}% / {backendPerf.rss_mb} MB</span></div>
             </div>
           )}
         </div>

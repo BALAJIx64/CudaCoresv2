@@ -102,8 +102,8 @@ def compare(factory, config: SimulationConfig, experiment: Experiment, journal=N
                 cohort = (initial_active | set(arrivals)) - initial_done
                 durations = [t-rt.measure.first[v] for v,t in completed.items()]
                 exposure = [max(0,completed.get(v,rt.measure.last_seen[v])-max(start,rt.measure.first[v])) for v in cohort]
-                episodes = [h for a in rt.control.agents.values() for m in a.approaches.values()
-                            for h in [*m.recoveries,m.hypothesis] if h]
+                episodes = [h for m in rt.control.incident_agent.trackers.values()
+                            for h in [*m.recoveries, m.hypothesis] if h]
                 matches = []
                 for onset, roads in incidents:
                     match = next((h for h in sorted(episodes,key=lambda h:h["detected_at_s"])
