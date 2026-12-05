@@ -11,6 +11,8 @@ import type {
 } from "../types/contracts";
 import "./console.css";
 import "./urban.css";
+import { NavLink } from "react-router-dom";
+import { agentName } from "./messageText";
 
 export interface Agent {
   agent_id: string;
@@ -223,6 +225,13 @@ export function useConsole() {
   const [busy, setBusy] = useState(false);
   const [wsState, setWsState] = useState<"connecting" | "live" | "reconnecting">("connecting");
   const [wsMessages, setWsMessages] = useState<AgentMessage[]>([]);
+  const [lastUpdate, setLastUpdate] = useState<number | null>(null);
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 2000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -232,6 +241,7 @@ export function useConsole() {
         const next = await read<ConsoleData>("console", { signal: controller.signal });
         if (!controller.signal.aborted) {
           setData(next);
+          setLastUpdate(Date.now());
           setError("");
         }
       } catch (e) {
@@ -326,27 +336,25 @@ export function useConsole() {
     }
   }, []);
 
-  return { data, error: actionError || error, busy, act, wsState, wsMessages };
+  const connection = error ? "disconnected" : lastUpdate !== null && now - lastUpdate > 10000 ? "stale"
+    : wsState === "live" ? "connected" : wsState;
+  return { data, error: actionError || error, busy, act, wsState, wsMessages, connection };
 }
 
 export function Dashboard({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem("brain-dashboard-theme") === "light" ? "light" : "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("brain-editorial-theme") === "dark" ? "dark" : "light");
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    localStorage.setItem("brain-dashboard-theme", next);
+    localStorage.setItem("brain-editorial-theme", next);
     setTheme(next);
   };
   return <section className="brain-console" data-theme={theme}
-    onPointerMove={(event) => {
-      const target = (event.target as HTMLElement).closest<HTMLElement>(".brain-panel, .brain-stat, .urban-agent");
-      if (!target) return;
-      const box = target.getBoundingClientRect();
-      target.style.setProperty("--glow-x", `${event.clientX - box.left}px`);
-      target.style.setProperty("--glow-y", `${event.clientY - box.top}px`);
-    }}>
-    <button className="urban-theme" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
-      {theme === "dark" ? "☀  Light" : "☾  Dark"}
-    </button>{children}
+    >
+    <nav className="editorial-nav" aria-label="Main navigation">
+      <NavLink to="/" className="editorial-wordmark">brain<span>.</span></NavLink>
+      <div className="editorial-links">{[["/","Home"],["/simulation","Simulation"],["/agents","Intelligence"],["/analytics","Analytics"]].map(([to,label])=><NavLink end={to==="/"} key={to} to={to}>{label}</NavLink>)}</div>
+      <button className="editorial-theme" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? "Light" : "Midnight"} <span aria-hidden="true">◐</span></button>
+    </nav>{children}
   </section>;
 }
 
@@ -368,8 +376,8 @@ export function RunHeader({ title, session }: { title: string; session: ReturnTy
               </span>{" "}
               · {status.state}
               {status.mode && ` · ${status.mode} · ${format(status.simulation_time_s)} s`} ·{" "}
-              <span className={`brain-badge ${session.wsState === "live" ? "live" : "warn"}`}>
-                WS {session.wsState}
+              <span className={`brain-badge ${session.connection === "connected" ? "live" : "warn"}`}>
+                {session.connection}
               </span>
             </>
           ) : (
@@ -407,7 +415,7 @@ export function RunHeader({ title, session }: { title: string; session: ReturnTy
           )}
         </div>
       )}
-      {(session.error || status?.error) && <p role="alert">{session.error || status?.error}</p>}
+      {(session.error || status?.error) && <p role="alert">The service reported an error. Check the connection or try the action again.</p>}
     </header>
   );
 }
@@ -426,7 +434,7 @@ export function Trace({
   return (
     <details className="brain-trace">
       <summary>
-        {d.proposal.action_type.replace(/_/g, " ")} · {d.record.agent_id} · {format(d.record.simulation_time_s)} s ·{" "}
+        {d.proposal.action_type.replace(/_/g, " ")} · {agentName(d.record.agent_id)} · {format(d.record.simulation_time_s)} s ·{" "}
         <span className={`brain-badge ${d.record.outcome === "applied" ? "live" : d.record.outcome === "rejected" ? "alert" : "warn"}`}>
           {d.record.outcome}
         </span>
@@ -452,8 +460,8 @@ export function Trace({
       )}
       <div className="brain-tree" aria-label="Decision alternatives">
         <strong>
-          {d.record.agent_id} · observation at {format(d.record.simulation_time_s)} s · auth{" "}
-          {d.record.authorization_status}
+          {agentName(d.record.agent_id)} · observation at {format(d.record.simulation_time_s)} s · authorization{" "}
+          {d.record.authorization_status.replace(/_/g, " ")}
         </strong>
         <ul>
           {d.record.candidate_alternatives.map((name) => (
@@ -494,28 +502,13 @@ export function Trace({
           {d.acknowledgement.reason}
         </p>
       )}
-      <dl>
-        {Object.entries({
-          "Observed evidence": d.evidence,
-          "Proposal & constraints": {
-            benefit: d.proposal.expected_benefit,
-            downstream_impact: d.proposal.estimated_downstream_impact,
-            safety_constraints: d.proposal.safety_constraints,
-            target_parameters: d.proposal.target_parameters,
-          },
-          "Forecast queue (vehicles)": d.record.forecasts,
-          "Safety checks": d.record.safety_checks,
-          Rejections: d.record.rejection_reasons,
-          "Simulator acknowledgement": d.acknowledgement,
-          "Subsequent observation": d.measured,
-        }).map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>
-              <pre>{v == null ? "Awaiting observation" : JSON.stringify(v, null, 2)}</pre>
-            </dd>
-          </div>
-        ))}
+      <dl className="editorial-evidence">
+        <div><dt>Expected benefit</dt><dd>{d.proposal.expected_benefit}</dd></div>
+        <div><dt>Downstream assessment</dt><dd>{d.proposal.estimated_downstream_impact}</dd></div>
+        <div><dt>Safety checks</dt><dd>{d.record.safety_checks.length ? d.record.safety_checks.join(" · ").replace(/_/g, " ") : "Awaiting validation"}</dd></div>
+        {Object.entries(d.record.rejection_reasons).map(([name, reason]) => <div key={name}><dt>{name.replace(/_/g, " ")}</dt><dd>{reason}</dd></div>)}
+        {Object.entries(d.record.forecasts).length > 0 && <div><dt>Forecast queue</dt><dd>{Object.entries(d.record.forecasts).map(([road,value])=>`${road}: ${format(value)} vehicles`).join(" · ")}</dd></div>}
+        <div><dt>Outcome observation</dt><dd>{d.measured ? "A later traffic observation was recorded." : "Awaiting a later observation."}</dd></div>
       </dl>
     </details>
   );

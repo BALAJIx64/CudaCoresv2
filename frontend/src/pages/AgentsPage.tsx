@@ -37,9 +37,8 @@ export function AgentsPage() {
   ];
   return <Dashboard>
     <RunHeader title="Intelligence Centre" session={session}/>
-    <div className="urban-intro"><div><p className="urban-eyebrow">URBAN INTELLIGENCE / OPERATIONS</p>
-      <h2>One network. Eight perspectives.</h2><p>Live observations, coordinated decisions and the evidence behind every action.</p></div>
-      <div className="urban-orbit" aria-hidden="true"><span>◎</span></div></div>
+    <div className="urban-intro"><div><p className="urban-eyebrow">THE INTELLIGENCE CENTRE</p>
+      <h2>Intelligence in motion.</h2><p>Eight specialized agents observing the network and coordinating a considered response.</p></div></div>
     <div className="brain-stats">{stats.map(([label,value]) => <div className="brain-stat" key={label}><span>{label}</span><strong className="urban-value" key={String(value)}>{value}</strong></div>)}</div>
     {approvals.length > 0 && <article className="brain-panel urban-approval"><div className="urban-panel-head"><div><p className="urban-eyebrow">OPERATOR ACTION</p><h2>Approval requested</h2></div><span className="urban-count">{approvals.length} pending</span></div>
       <p>Approval is followed by a fresh safety check. Execution is confirmed separately.</p>{approvals.map(d => <Trace key={d.record.decision_id} decision={d} act={session.act} busy={session.busy}/>)}</article>}
@@ -53,8 +52,8 @@ export function AgentsPage() {
           <small>{agent ? agent.status.replace(/_/g," ") : "Awaiting connection"}</small></span><span className={`urban-dot ${agent?.status === "active" ? "online" : ""}`}/></button>;
       })}</div>
       {selectedAgent && <div className="urban-agent-detail"><strong>{selectedAgent.role}</strong><p>{selectedAgent.responsibility}</p><span>Last cycle {format(selectedAgent.last_run_s)} s · {format(selectedAgent.last_latency_ms,2)} ms</span>
-        {selectedAgent.last_error && <p role="alert">{selectedAgent.last_error}</p>}
-        <details><summary>Technical evidence</summary><pre>{JSON.stringify({inputs:selectedAgent.recent_inputs, outputs:selectedAgent.recent_outputs},null,2)}</pre></details></div>}
+        {selectedAgent.last_error && <p role="alert">This agent reported an error during its last cycle.</p>}
+        {selectedAgent.network_entities.length > 0 && <p>Currently observing {selectedAgent.network_entities.slice(0,6).join(", ")}.</p>}</div>}
     </article>
     <article className="brain-panel"><div className="urban-panel-head"><div><p className="urban-eyebrow">OBSERVABLE CONDITIONS</p><h2>Incidents & forecasts</h2></div><span className="urban-count">{incidents_observed.filter(i=>i.hypothesis).length} active</span></div>
       {incidents_observed.filter(i=>i.hypothesis).length ? incidents_observed.filter(i=>i.hypothesis).slice(0,8).map(i=><div className="urban-condition" key={i.road_id}><span className="urban-alert-dot"/><div><strong>{i.road_id}</strong><p>{i.lifecycle_stage.replace(/_/g," ")} · detected {format(i.hypothesis?.detected_at_s)} s</p></div></div>) : <p className="urban-muted">No active incident hypotheses in the latest observation.</p>}
@@ -68,7 +67,7 @@ export function AgentsPage() {
       <div className="urban-feed" ref={feed} aria-label="Agent communication">
         {filtered.length ? filtered.map(m=><div className="urban-message" key={m.message_id}><div className="urban-avatar">{agentName(m.sender_agent_id).slice(0,1)}</div><div className="urban-message-body">
           <div className="urban-message-meta"><strong>{agentName(m.sender_agent_id)}</strong><span>→ {agentName(m.recipient_id)}</span><time>{format(m.simulation_time_s)} s</time></div><p>{messageText(m)}</p>
-          <details><summary>Evidence</summary><pre>{JSON.stringify({type:m.message_type,correlation:m.correlation_id,payload:m.payload,evidence:m.evidence_refs},null,2)}</pre></details></div></div>) : <p className="urban-empty">{session.wsState === "live" ? "No messages match this filter." : "Waiting for a live connection and agent messages."}</p>}
+          <span className="editorial-category">{m.message_type.replace(/_/g," ")}</span></div></div>) : <p className="urban-empty">{session.wsState === "live" ? "No messages match this filter." : "Waiting for a live connection and agent messages."}</p>}
       </div></article></div>
     <article className="brain-panel"><div className="urban-panel-head"><div><p className="urban-eyebrow">DECISION HISTORY</p><h2>Interventions & outcomes</h2></div><span className="urban-count">{decisions.length} in view</span></div>
       {decisions.length ? <div className="brain-scroll">{decisions.slice(-30).reverse().map(d=><Trace key={d.record.decision_id} decision={d} act={session.act} busy={session.busy}/>)}</div> : <p className="urban-muted">No decisions recorded in this run.</p>}</article>

@@ -18,4 +18,9 @@ describe("messageText", () => {
     expect(messageText(message({kind: "forecast_update"}))).toBe("Shared a traffic forecast.");
     expect(messageText(message({kind: "incident_alert", road_id: "R1", stage: "recovery"}))).toContain("R1");
   });
+  it("keeps unknown and pending events distinct from applied actions", () => {
+    expect(messageText(message({kind: "unrecognized_event"}))).toBe("Reported unrecognized event.");
+    expect(messageText(message({kind: "execution_feedback", status: "failed"}))).toContain("failed");
+    expect(messageText(message({kind: "safety_validation"}))).toBe("Reported a safety assessment.");
+  });
 });

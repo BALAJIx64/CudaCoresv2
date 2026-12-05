@@ -1,5 +1,13 @@
 # Brain V2 agent handover
 
+## Editorial frontend checkpoint
+
+- The Home route now contains a generated illustrative city hero and navigation to Simulation, Intelligence and Analytics. The source image is `frontend/src/agents/assets/city-hero.png`; it was generated for this project and is not a depiction of the SUMO district.
+- Intelligence and Analytics use scoped, light-first editorial styling with a persisted Midnight alternative. Agent messages and decisions remain backend-driven. Raw payloads were removed from user-facing evidence panels. The simulation page and its existing header remain unchanged.
+- The separate editorial navigation avoids the shared header's stale off-page status. Operational pages display their own connection state. The simulation header still relies on the simulator-owned status store and was observed showing READY while telemetry was live.
+- The in-app browser displayed Home, Intelligence, Analytics and the existing Simulation page. The full disruption-to-recovery browser workflow has not been verified in this checkpoint. Existing real simulator decisions and acknowledgements were visible.
+- Instrument Serif and Inter are requested from Google Fonts with local system fallbacks. Offline operation uses those fallbacks. The Vite bundle retains a large-chunk warning.
+
 ## Urban Intelligence frontend checkpoint
 
 - Intelligence Centre and Performance Analytics use scoped dark and light themes, live operational metrics, readable event-derived messages, agent and category filters, approval controls, decision evidence, trend charts and time-range selection. The simulation-owned files and global styling were left unchanged.

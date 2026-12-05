@@ -1,11 +1,17 @@
-import { BrowserRouter, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SimulationPage } from "./pages/SimulationPage";
 import { AgentsPage } from "./pages/AgentsPage";
 import { AnalyticsPage } from "./pages/AnalyticsPage";
 import { useSimHeaderStatus } from "./simulation/simStatusStore";
+import { HomePage } from "./pages/HomePage";
 
 export function App() {
+  return <BrowserRouter><AppContent /></BrowserRouter>;
+}
+
+function AppContent() {
   const status = useSimHeaderStatus();
+  const simulation = useLocation().pathname === "/simulation";
 
   const simStateLabel = !status.running
     ? "READY"
@@ -19,10 +25,9 @@ export function App() {
     : "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
 
   return (
-    <BrowserRouter>
       <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#090d16] text-slate-100 select-none">
         {/* Fixed 56px Operations Header */}
-        <header className="h-14 shrink-0 flex items-center justify-between px-5 bg-[#0b111e] border-b border-slate-800/90 z-30">
+        {simulation && <header className="h-14 shrink-0 flex items-center justify-between px-5 bg-[#0b111e] border-b border-slate-800/90 z-30">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-cyan-400/40 flex items-center justify-center shadow-inner">
@@ -94,10 +99,11 @@ export function App() {
               <span className="text-slate-300">{status.connected ? "SUMO Live" : "Offline"}</span>
             </div>
           </div>
-        </header>
+        </header>}
 
         <main className="flex-1 min-h-0 w-full relative overflow-hidden">
           <Routes>
+            <Route path="/" element={<HomePage />} />
             <Route path="/simulation" element={<SimulationPage />} />
             <Route path="/agents" element={<AgentsPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
@@ -105,7 +111,6 @@ export function App() {
           </Routes>
         </main>
       </div>
-    </BrowserRouter>
   );
 }
 
