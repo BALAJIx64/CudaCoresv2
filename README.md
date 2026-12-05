@@ -1,8 +1,8 @@
-# BRAIN
+# A.T.L.A.S
 
-**Intelligent multi-agent traffic management and road safety**
+**Autonomous Traffic Learning and Adaptive System**
 
-BRAIN is a simulation-first urban mobility platform built by Team CudaCores for COMPUTE 50. An autonomous SUMO traffic network supplies observations to eight specialized agents, which forecast conditions, coordinate proposals and explain safety-gated interventions.
+A.T.L.A.S is a simulation-first urban mobility platform built by Team CudaCores for COMPUTE 50. An autonomous SUMO traffic network supplies observations to eight specialized agents, which forecast conditions, coordinate proposals and explain safety-gated interventions.
 
 ## Explore the application
 

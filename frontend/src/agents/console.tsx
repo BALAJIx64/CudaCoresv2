@@ -351,7 +351,7 @@ export function Dashboard({ children }: { children: React.ReactNode }) {
   return <section className="brain-console" data-theme={theme}
     >
     <nav className="editorial-nav" aria-label="Main navigation">
-      <NavLink to="/" className="editorial-wordmark">brain<span>.</span></NavLink>
+      <NavLink to="/" className="editorial-wordmark">A.T.L.A.S</NavLink>
       <div className="editorial-links">{[["/","Home"],["/simulation","Simulation"],["/agents","Intelligence"],["/analytics","Analytics"]].map(([to,label])=><NavLink end={to==="/"} key={to} to={to}>{label}</NavLink>)}</div>
       <button className="editorial-theme" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? "Light" : "Midnight"} <span aria-hidden="true">◐</span></button>
     </nav>{children}
@@ -381,7 +381,7 @@ export function RunHeader({ title, session }: { title: string; session: ReturnTy
               </span>
             </>
           ) : (
-            "Connecting to Brain…"
+            "Connecting to A.T.L.A.S…"
           )}
         </p>
       </div>

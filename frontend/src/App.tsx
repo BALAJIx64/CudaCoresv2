@@ -39,7 +39,7 @@ function AppContent() {
               </div>
               <div className="leading-tight">
                 <div className="font-semibold tracking-tight text-sm text-slate-100">
-                  BRAIN <span className="text-cyan-400 font-normal">V2</span>
+                  A.T.L.A.S
                 </div>
                 <div className="text-[10px] text-slate-400 tracking-wide">
                   Urban Traffic Operations
@@ -49,6 +49,7 @@ function AppContent() {
 
             <nav className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-800">
               {[
+                { to: "/", label: "Home" },
                 { to: "/simulation", label: "Simulation" },
                 { to: "/agents", label: "Agents" },
                 { to: "/analytics", label: "Analytics" },

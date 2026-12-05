@@ -1,5 +1,11 @@
 # Brain V2 agent handover
 
+## A.T.L.A.S identity checkpoint
+
+- The Home page, editorial navigation, simulation header, browser title and README use the A.T.L.A.S identity. The home hero has a responsive, illustrative eight-agent network on a neutral dark background; its animation is decorative and is not live telemetry. The favicon uses a geometric network mark.
+- The simulation header changed only its visible brand and navigation; simulator and 3D world files were not changed. The remaining simulation controls have not yet received a full visual redesign.
+- Python regression: 62 passed. Frontend: 5 tests passed and the production build succeeded with a bundle-size warning. The full live disruption-to-recovery rehearsal and the outstanding topology features below are not verified by those tests.
+
 ## Cyber Serif topology checkpoint
 
 - The intelligence page contains separate physical and logical topology views. Physical connections are straight schematic lines between backend junction coordinates, not the simulator's full road geometry. Route overlays distinguish proposals from simulator acknowledgements and omit failed/rejected commands.
