@@ -1,0 +1,174 @@
+/* Scoped Cyber Serif operational workspace tokens for the Simulation interface */
+.atlas-app-shell {
+  --sim-bg: #050505;
+  --sim-surface: rgba(13, 13, 13, 0.96);
+  --sim-surface-elevated: rgba(20, 20, 20, 0.96);
+  --sim-surface-alt: #161616;
+  --sim-surface-subtle: rgba(255, 255, 255, 0.03);
+  --sim-text: #ebebeb;
+  --sim-muted: #9b9b9b;
+  --sim-border: rgba(255, 255, 255, 0.11);
+  --sim-border-strong: rgba(255, 255, 255, 0.2);
+  --sim-accent: #10b981;
+  --sim-accent-text: #34d399;
+  --sim-accent-soft: rgba(16, 185, 129, 0.14);
+  --sim-accent-border: rgba(16, 185, 129, 0.42);
+  background-color: var(--sim-bg);
+  color: var(--sim-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.atlas-app-shell[data-theme="light"] {
+  --sim-bg: #f6f4ef;
+  --sim-surface: rgba(255, 252, 248, 0.97);
+  --sim-surface-elevated: #fffcf8;
+  --sim-surface-alt: #ecece6;
+  --sim-surface-subtle: rgba(15, 23, 42, 0.04);
+  --sim-text: #0f172a;
+  --sim-muted: #526174;
+  --sim-border: #dedcd5;
+  --sim-border-strong: #c7c4ba;
+  --sim-accent: #0f766e;
+  --sim-accent-text: #0f766e;
+  --sim-accent-soft: rgba(16, 185, 129, 0.12);
+  --sim-accent-border: rgba(15, 118, 110, 0.42);
+}
+
+.sim-serif {
+  font-family: "Newsreader", Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.sim-meta {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.sim-header {
+  background: var(--sim-surface);
+  border-bottom: 1px solid var(--sim-border);
+  color: var(--sim-text);
+  backdrop-filter: blur(12px);
+}
+
+.sim-nav-link {
+  color: var(--sim-muted);
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sim-nav-link:hover,
+.sim-nav-link.active {
+  color: var(--sim-text);
+}
+
+.sim-nav-link.active {
+  border-bottom-color: var(--sim-accent);
+}
+
+.sim-pill {
+  background: var(--sim-surface-alt);
+  border: 1px solid var(--sim-border);
+  color: var(--sim-text);
+}
+
+.sim-rail {
+  background: var(--sim-surface);
+  border-right: 1px solid var(--sim-border);
+}
+
+.sim-inspector {
+  background: var(--sim-surface);
+  border-left: 1px solid var(--sim-border);
+  color: var(--sim-text);
+}
+
+.sim-bottombar {
+  background: var(--sim-surface);
+  border-top: 1px solid var(--sim-border);
+  color: var(--sim-text);
+}
+
+.sim-card {
+  background: var(--sim-surface-alt);
+  border: 1px solid var(--sim-border);
+}
+
+.sim-card-subtle {
+  background: var(--sim-surface-subtle);
+  border: 1px solid var(--sim-border);
+}
+
+.sim-popover {
+  background: var(--sim-surface-elevated);
+  border: 1px solid var(--sim-border-strong);
+  color: var(--sim-text);
+  backdrop-filter: blur(12px);
+}
+
+.sim-tool-btn {
+  background: var(--sim-surface-alt);
+  border: 1px solid var(--sim-border);
+  color: var(--sim-muted);
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.sim-tool-btn:hover {
+  color: var(--sim-text);
+  border-color: var(--sim-border-strong);
+}
+
+.sim-tool-btn.is-active {
+  background: var(--sim-accent-soft);
+  border-color: var(--sim-accent-border);
+  color: var(--sim-accent-text);
+}
+
+.sim-tool-btn.is-danger {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fb7185;
+}
+
+.sim-tool-btn.is-amber {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.sim-control-btn {
+  background: var(--sim-surface-alt);
+  border: 1px solid var(--sim-border);
+  color: var(--sim-text);
+  transition: border-color 0.18s, background-color 0.18s;
+}
+
+.sim-control-btn:hover:not(:disabled) {
+  border-color: var(--sim-border-strong);
+}
+
+.sim-control-input {
+  background: var(--sim-bg);
+  border: 1px solid var(--sim-border-strong);
+  color: var(--sim-text);
+}
+
+.sim-accent-text {
+  color: var(--sim-accent-text);
+}
+
+.sim-muted-text {
+  color: var(--sim-muted);
+}
+
+.sim-divider {
+  background: var(--sim-border);
+}
+
+.sim-border-t {
+  border-top: 1px solid var(--sim-border);
+}
+
+.sim-border-b {
+  border-bottom: 1px solid var(--sim-border);
+}

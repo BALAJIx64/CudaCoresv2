@@ -347,6 +347,7 @@ export function Dashboard({ children }: { children: React.ReactNode }) {
     const next = theme === "dark" ? "light" : "dark";
     localStorage.setItem("brain-cyber-theme", next);
     setTheme(next);
+    window.dispatchEvent(new Event("atlas-theme-change"));
   };
   return <section className="brain-console" data-theme={theme}
     >

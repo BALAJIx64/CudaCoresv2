@@ -19,8 +19,15 @@ export function HomePage() {
         </div>
         <div className="atlas-network" role="img" aria-label="Illustration of eight specialized agents connected to a coordinator">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            {nodes.slice(0,7).map(([name,x,y],i)=><line key={name} x1={x} y1={y} x2={nodes[7][1]} y2={nodes[7][2]} stroke={colors[i]} strokeOpacity=".4" strokeWidth=".25"/>)}
-            {nodes.map(([name,x,y],i)=><g key={name}><circle cx={x} cy={y} r="2.1" fill={colors[i]}/><circle cx={x} cy={y} r="4" fill="none" stroke={colors[i]} strokeOpacity=".35" strokeWidth=".25"/><text x={x} y={y+7} textAnchor="middle" fill="#ddd" fontSize="2.5">{name}</text></g>)}
+            {nodes.slice(0,7).map(([name,x,y],i)=>(
+              <g key={name}>
+                <line x1={x} y1={y} x2={nodes[7][1]} y2={nodes[7][2]} stroke={colors[i]} strokeOpacity=".26" strokeWidth=".22"/>
+                <circle r=".55" fill={colors[i]} opacity=".55" className="atlas-particle">
+                  <animateMotion dur={`${3.2 + i * 0.35}s`} repeatCount="indefinite" path={`M${x},${y} L${nodes[7][1]},${nodes[7][2]}`} />
+                </circle>
+              </g>
+            ))}
+            {nodes.map(([name,x,y],i)=><g key={name}><circle cx={x} cy={y} r="2.0" fill={colors[i]}/><circle cx={x} cy={y} r="3.6" fill="none" stroke={colors[i]} strokeOpacity=".2" strokeWidth=".22"/><text x={x} y={y+7} textAnchor="middle" fill="#dedede" fontSize="2.5">{name}</text></g>)}
           </svg><span>ILLUSTRATIVE AGENT NETWORK</span>
         </div>
       </section>

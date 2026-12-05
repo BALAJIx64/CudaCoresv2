@@ -1,5 +1,14 @@
 # Brain V2 agent handover
 
+## Cyber Serif Simulation unification & UI polish checkpoint
+
+- **Simulation UI unification:** Synchronized the `/simulation` chrome (`App.tsx` header, `ToolRail.tsx`, `InspectionPanel.tsx`, `BottomControlBar.tsx`, and `SimulationPage.tsx` HUD pill / Telemetry & Perf modal) with the Cyber Serif design system using scoped styles in `frontend/src/controls/simulation-cyber.css` and neutral `#050505` / `#ebebeb` ground tokens in `frontend/src/index.css`.
+- **Shared theme sync:** Connected the `/simulation` header toggle and `Dashboard` (`console.tsx`) via `brain-cyber-theme` localStorage and the `atlas-theme-change` window event so Light (`#f6f4ef` / `#fffcf8`) and Midnight (`#050505` / `#0d0d0d`) themes stay synchronized across `/`, `/simulation`, `/agents`, and `/analytics`.
+- **Home hero refinement:** Retained the eight-agent SVG network visualization in `HomePage.tsx` and `urban.css` while restraining green glow/halo bloom (`box-shadow: none`, reduced stroke opacities) and adding subtle `<animateMotion>` particles along the seven spokes (disabled under `prefers-reduced-motion`).
+- **Protection of simulation & assets:** Strictly limited changes on `/simulation` to presentational styles/markup; `simulation/`, `frontend/src/world/`, `frontend/src/simulation/`, `CameraRig.tsx`, `frontend/public/`, and `data/networks/` remain completely untouched. Untracked local datasets (`data/ml/runs/`, `data/ml/incident_*`) are preserved.
+- **Pre-existing header quirk:** On `/simulation`, navigating back while SUMO is already running externally still initializes the local `running` pill as `READY` while `SUMO Live` and `SIM TIME` update live; left untouched to avoid modifying simulator control state.
+- **Verification:** Verified all 4 routes (`/`, `/simulation`, `/agents`, `/analytics`) in headless/live Chrome at both desktop (`1920x1080` request / `1710px` scaled layout) and `1366x768` viewports (`0` console errors, zero overlap/clipping, Light/Midnight toggle verified, Camera/Layers/Incident/Perf controls verified); `pytest` (62 passed), `vitest` (5 passed), `tsc --noEmit`, and `vite build` passed.
+
 ## A.T.L.A.S identity checkpoint
 
 - The Home page, editorial navigation, simulation header, browser title and README use the A.T.L.A.S identity. The home hero has a responsive, illustrative eight-agent network on a neutral dark background; its animation is decorative and is not live telemetry. The favicon uses a geometric network mark.

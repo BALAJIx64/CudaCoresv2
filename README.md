@@ -66,4 +66,4 @@ The project uses Python, FastAPI, Pydantic, NumPy, NetworkX, scikit-learn, SUMO 
 
 LOQ owns the simulator, city, vehicles and simulation controls. LEGION owns intelligence, backend, agent and analytics interfaces, and integration. Shared contracts require coordination. See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
-The platform is a hackathon simulation and is not certified for control of real-world traffic infrastructure. The generated city hero is an original illustrative image, not a view of the simulated district.
+The platform is a hackathon simulation and is not certified for control of real-world traffic infrastructure. The home eight-agent network diagram is an illustrative diagram, not a depiction of live simulator road geometry.
