@@ -471,12 +471,34 @@ export function InspectionPanel({
                 </div>
               </div>
 
-              <button
-                onClick={() => handleConfirmBlockage(selectedRoadDef)}
-                className="w-full py-1.5 rounded-full bg-rose-700 hover:bg-rose-600 text-white font-semibold"
-              >
-                Activate Blockage
-              </button>
+              {(() => {
+                const isFull = blockCategory === "full_road";
+                const lane =
+                  selectedRoadDef.lanes[Math.min(blockLaneIdx, selectedRoadDef.lanes.length - 1)] ??
+                  selectedRoadDef.lanes[0];
+                const alreadyActive = roadActiveIncidents.some((inc) =>
+                  isFull
+                    ? inc.incident_type === "road_blockage"
+                    : inc.incident_type === "road_blockage" || inc.affected_lane_ids.includes(lane.lane_id)
+                );
+                return (
+                  <button
+                    onClick={() => handleConfirmBlockage(selectedRoadDef)}
+                    disabled={alreadyActive}
+                    className="w-full py-1.5 rounded-full bg-rose-700 hover:bg-rose-600 disabled:opacity-45 disabled:cursor-not-allowed text-white font-semibold"
+                  >
+                    {alreadyActive ? "Blockage Already Active" : "Activate Blockage"}
+                  </button>
+                );
+              })()}
+              {roadActiveIncidents.length > 0 && (
+                <button
+                  onClick={() => roadActiveIncidents.forEach((inc) => onClearIncident(inc.incident_id))}
+                  className="w-full py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                >
+                  Resolve Road Incident ({roadActiveIncidents.length})
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -591,6 +613,11 @@ export function InspectionPanel({
           <div className="sim-serif text-sm flex items-center justify-between">
             <span>Active Incidents ({incidents.length})</span>
           </div>
+          {incidents.length > 0 && (
+            <div className="sim-muted-text text-[10px] leading-snug">
+              Physical blockages persist until resolved or expired; AI Injector routes traffic and adjusts signals around them.
+            </div>
+          )}
           {incidents.length === 0 && (
             <div className="sim-muted-text text-[11px]">No active incidents.</div>
           )}

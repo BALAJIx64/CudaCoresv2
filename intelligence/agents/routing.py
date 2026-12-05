@@ -127,7 +127,9 @@ class RoutingAgent(BaseSpecializedAgent):
                     item[0].proposal_id,
                 )
             )
-            proposals = candidates[: self.max_proposals_per_cycle]
+            any_blocked = any(world.road_open(r) is False for r in world.road_ids)
+            limit = max(16, self.max_proposals_per_cycle) if any_blocked else self.max_proposals_per_cycle
+            proposals = candidates[:limit]
             self.network_entities = sorted({r for p, _ in proposals for r in p.affected_road_ids})
             for prop, score in proposals:
                 messages.append(

@@ -21,6 +21,7 @@ class EmergencyAgent(BaseSpecializedAgent):
     def __init__(self) -> None:
         super().__init__()
         self.active_targets: dict[tuple[str, str], tuple[str, float | None]] = {}
+        self.rejected_cooldowns: dict[tuple[str, str], float] = {}
 
     def receive(self, msg) -> bool:
         if not super().receive(msg):
@@ -38,6 +39,11 @@ class EmergencyAgent(BaseSpecializedAgent):
                 "applied",
             ):
                 self.active_targets[key] = (msg.correlation_id, msg.payload.get("cooldown_until_s"))
+                self.rejected_cooldowns.pop(key, None)
+            elif status == "rejected":
+                if self.active_targets.get(key, (None, None))[0] == msg.correlation_id:
+                    del self.active_targets[key]
+                self.rejected_cooldowns[key] = msg.simulation_time_s + 8.0
             elif self.active_targets.get(key, (None, None))[0] == msg.correlation_id:
                 del self.active_targets[key]
         return True
@@ -49,12 +55,18 @@ class EmergencyAgent(BaseSpecializedAgent):
         forecasts: dict[str, float],
         risks: dict[str, float],
         reserved: dict[str, int],
+        busy_signals: set[str] | None = None,
     ) -> tuple[list[tuple[InterventionProposal, float]], list]:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
         self.active_targets = {
             k: owner for k, owner in self.active_targets.items() if owner[1] is None or owner[1] > s.simulation_time_s
         }
+        self.rejected_cooldowns = {
+            k: until for k, until in self.rejected_cooldowns.items() if until > s.simulation_time_s
+        }
+        proposed_signals_this_cycle: set[str] = set()
+        busy = busy_signals or set()
         proposals: list[tuple[InterventionProposal, float]] = []
         messages = []
         try:
@@ -105,7 +117,13 @@ class EmergencyAgent(BaseSpecializedAgent):
                     continue
                 jid = cur_road_def.to_junction_id
                 group = world.groups.get(jid)
-                if group is None or ("signal", jid) in self.active_targets:
+                if (
+                    group is None
+                    or jid in busy
+                    or jid in proposed_signals_this_cycle
+                    or ("signal", jid) in self.active_targets
+                    or ("signal", jid) in self.rejected_cooldowns
+                ):
                     continue
                 target_phase = next(
                     (
@@ -140,6 +158,7 @@ class EmergencyAgent(BaseSpecializedAgent):
                     expires_at_s=s.simulation_time_s + 10.0,
                 )
                 proposals.append((prop, 100.0))
+                proposed_signals_this_cycle.add(jid)
                 messages.append(
                     self.message(
                         "coordinator_agent",

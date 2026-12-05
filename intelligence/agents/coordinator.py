@@ -133,6 +133,7 @@ class CoordinatorAgent(BaseSpecializedAgent):
             pending=self.pending,
             reroute_cooldowns=self.reroute_cooldowns,
             resource_fn=self.resource,
+            blended_forecasts=getattr(self, "_cycle_blended_forecasts", None),
         )
 
     def feedback(self, review: Review, kind: str) -> None:
@@ -242,10 +243,21 @@ class CoordinatorAgent(BaseSpecializedAgent):
             forecasts = self.prediction_agent.storage_ratio_map(10.0)
             forecasts_30s = self.prediction_agent.storage_ratio_map(30.0)
             forecasts_60s = self.prediction_agent.storage_ratio_map(60.0)
+            self._cycle_blended_forecasts = {
+                r: round(0.50 * forecasts.get(r, 0.0) + 0.35 * forecasts_30s.get(r, 0.0) + 0.15 * forecasts_60s.get(r, 0.0), 4)
+                for r in set(forecasts) | set(forecasts_30s) | set(forecasts_60s)
+            }
             risks = self.incident_agent.risk_map()
             reserved = self.reservations()
+            busy_signals = {k[1] for k in self.cooldowns if k[0] == "signal"} | {
+                self.resource(r.proposal)[0][1]
+                for r in list(self.pending.values()) + list(self.approvals.values())
+                if self.resource(r.proposal)[0][0] == "signal"
+            }
 
-            em_props, em_msgs = self.emergency_agent.propose(self.world, self.caps, forecasts, risks, reserved)
+            em_props, em_msgs = self.emergency_agent.propose(
+                self.world, self.caps, forecasts, risks, reserved, busy_signals=busy_signals
+            )
             sig_props, sig_msgs = self.signal_agent.propose(
                 self.world, self.caps, forecasts, reserved, forecasts_30s=forecasts_30s, forecasts_60s=forecasts_60s
             )

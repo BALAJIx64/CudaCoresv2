@@ -37,6 +37,7 @@ class SafetyAgent(BaseSpecializedAgent):
         pending: dict[str, Any],
         reroute_cooldowns: dict[str, float],
         resource_fn: Any,
+        blended_forecasts: dict[str, float] | None = None,
     ) -> str | None:
         s = world.snapshot
         t0 = self.begin_cycle(s.simulation_time_s)
@@ -84,7 +85,7 @@ class SafetyAgent(BaseSpecializedAgent):
                             reason = "Receiving road lacks spare storage"
                 elif p.action_type == "reroute_vehicle":
                     v = next((v for v in s.vehicles if v.vehicle_id == params["vehicle_id"] and v.state != "arrived"), None)
-                    evaluator = RouteEvaluator(world, forecasts, risks)
+                    evaluator = RouteEvaluator(world, blended_forecasts or forecasts, risks)
                     if not capabilities.supports_vehicle_rerouting or not v or v.remaining_route != params["old_route"]:
                         reason = "Vehicle route or engine capability changed"
                     else:
@@ -93,7 +94,7 @@ class SafetyAgent(BaseSpecializedAgent):
                             reason = "Vehicle reroute cooldown active to prevent oscillation"
                         elif not evaluator.check_path(v, params["route"], reserved):
                             reason = "Route lacks legal continuous lanes or receiving capacity"
-                        else:
+                        elif not has_blocked:
                             fresh = evaluator.alternatives(v, reserved)
                             if not fresh or fresh["route"] != params["route"]:
                                 reason = "Route no longer meets improvement threshold"
