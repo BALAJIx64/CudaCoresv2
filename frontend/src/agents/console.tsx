@@ -10,6 +10,7 @@ import type {
   SimulatorCommand,
 } from "../types/contracts";
 import "./console.css";
+import "./urban.css";
 
 export interface Agent {
   agent_id: string;
@@ -256,6 +257,7 @@ export function useConsole() {
     let socket: WebSocket | null = null;
     let retryTimer: ReturnType<typeof setTimeout>;
     const seenIds = new Set<string>();
+    const recentIds: string[] = [];
 
     const connect = () => {
       if (disposed) return;
@@ -280,6 +282,8 @@ export function useConsole() {
             const msgId = parsed.payload.message_id || parsed.event_id || String(parsed.cursor);
             if (!seenIds.has(msgId)) {
               seenIds.add(msgId);
+              recentIds.push(msgId);
+              if (recentIds.length > 1000) seenIds.delete(recentIds.shift()!);
               setWsMessages((prev) => [...prev.slice(-199), parsed.payload!]);
             }
           }
@@ -325,8 +329,29 @@ export function useConsole() {
   return { data, error: actionError || error, busy, act, wsState, wsMessages };
 }
 
+export function Dashboard({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState(() => localStorage.getItem("brain-dashboard-theme") === "light" ? "light" : "dark");
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("brain-dashboard-theme", next);
+    setTheme(next);
+  };
+  return <section className="brain-console" data-theme={theme}
+    onPointerMove={(event) => {
+      const target = (event.target as HTMLElement).closest<HTMLElement>(".brain-panel, .brain-stat, .urban-agent");
+      if (!target) return;
+      const box = target.getBoundingClientRect();
+      target.style.setProperty("--glow-x", `${event.clientX - box.left}px`);
+      target.style.setProperty("--glow-y", `${event.clientY - box.top}px`);
+    }}>
+    <button className="urban-theme" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+      {theme === "dark" ? "☀  Light" : "☾  Dark"}
+    </button>{children}
+  </section>;
+}
+
 export function format(value: number | undefined | null, digits = 1) {
-  return value == null ? "Unavailable" : value.toLocaleString(undefined, { maximumFractionDigits: digits });
+  return value == null || !Number.isFinite(value) ? "Unavailable" : value.toLocaleString(undefined, { maximumFractionDigits: digits });
 }
 
 export function RunHeader({ title, session }: { title: string; session: ReturnType<typeof useConsole> }) {
@@ -361,16 +386,14 @@ export function RunHeader({ title, session }: { title: string; session: ReturnTy
           )}
           {["running", "paused"].includes(status.state) && (
             <>
-              <button
-                disabled={session.busy}
-                onClick={() =>
-                  session.act("simulation/mode", {
-                    mode: status.mode === "MANUAL" ? "AI_INJECTOR" : "MANUAL",
-                  })
-                }
-              >
-                {status.mode === "MANUAL" ? "Enable AI Injector" : "Switch to manual"}
-              </button>
+              <div className="urban-mode" aria-label="Management mode">
+                {(["MANUAL", "AI_INJECTOR"] as const).map(mode => <button key={mode}
+                  disabled={session.busy || status.mode === mode}
+                  aria-pressed={status.mode === mode}
+                  onClick={() => session.act("simulation/mode", { mode })}>
+                  {mode === "MANUAL" ? "Manual" : "AI Injector"}
+                </button>)}
+              </div>
               <button
                 disabled={session.busy}
                 onClick={() => session.act("simulation/" + (status.state === "running" ? "pause" : "resume"))}
@@ -455,7 +478,7 @@ export function Trace({
       )}
       {d.command?.command_type === "reroute_vehicle" && (
         <p>
-          Vehicle {d.command.vehicle_id} · {(d.proposal.target_parameters.old_route as string[]).join(" → ")} →{" "}
+          Vehicle {d.command.vehicle_id} · {(Array.isArray(d.proposal.target_parameters.old_route) ? d.proposal.target_parameters.old_route : []).join(" → ")} →{" "}
           {d.command.new_route_road_ids.join(" → ")}
         </p>
       )}

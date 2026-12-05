@@ -1,5 +1,12 @@
 # Brain V2 agent handover
 
+## Urban Intelligence frontend checkpoint
+
+- Intelligence Centre and Performance Analytics use scoped dark and light themes, live operational metrics, readable event-derived messages, agent and category filters, approval controls, decision evidence, trend charts and time-range selection. The simulation-owned files and global styling were left unchanged.
+- The in-app browser displayed live SUMO data on both redesigned pages, eight agents, applied decisions, forecast accuracy and both themes. The shared top navigation displayed Offline while the dashboard WebSocket indicator displayed live. The navigation belongs to shared infrastructure and was not changed.
+- The running application was observed in AI_INJECTOR mode. Preserve the operator-selected mode. The agent conversation is generated deterministically from structured messages. Unknown message types use a generic description and technical payloads remain expandable.
+- Frontend formatter tests and production build should be rerun after further edits. The Vite build emits a large JavaScript chunk warning.
+
 Brain is a SUMO-based traffic management simulation with eight specialized agents, a shared world model, deterministic safety validation, approval gates and simulator acknowledgements. LEGION owns intelligence, backend and analytics. Member 1 owns simulation, the 3D world, simulation controls, public assets and network data. Treat those files as read-only.
 
 ## Checkpoint and environment
